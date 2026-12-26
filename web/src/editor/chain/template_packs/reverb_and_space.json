@@ -1,0 +1,1290 @@
+{
+  "schema_version": 1,
+  "category": "reverb_and_space",
+  "display_name": "Reverb & Space",
+  "description": "Echo tails, natural rooms, halls, and cinematic spaces that let clips breathe and end smoothly.",
+  "templates": [
+    {
+      "id": "space-5s-echo-tail",
+      "name": "5-Second Echo Tail",
+      "description": "Adds a smooth five-second trailing echo to the end of your clip so music or hits ring out naturally.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "echo",
+        "tail",
+        "5s",
+        "outro"
+      ],
+      "keywords": [
+        "5 second",
+        "five second tail",
+        "end echo",
+        "outro ring",
+        "long tail",
+        "smooth ending"
+      ],
+      "use_cases": [
+        "YouTube music outro",
+        "Logo sting finish",
+        "Punchline end ring"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 0,
+          "param": "decay_s",
+          "label": "Decay"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.5,
+            "extra_s": 5.0,
+            "room_size_pct": 80.0,
+            "decay_s": 4.4,
+            "damping_pct": 40.0,
+            "wet_db": -9.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-8s-epic-tail",
+      "name": "8-Second Epic Tail",
+      "description": "Stretches the last beat or word into an expansive eight-second theatrical wash that fades into silence.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "epic",
+        "tail",
+        "8s",
+        "cinema"
+      ],
+      "keywords": [
+        "8 second",
+        "eight second tail",
+        "cinematic outro",
+        "vast echo",
+        "movie ending",
+        "big tail"
+      ],
+      "use_cases": [
+        "Short film title card",
+        "Dramatic video ending",
+        "Trailer final hit"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 0,
+          "param": "room_size_pct",
+          "label": "Hall Size"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.0,
+            "extra_s": 8.0,
+            "room_size_pct": 90.0,
+            "decay_s": 7.2,
+            "damping_pct": 36.0,
+            "wet_db": -8.0,
+            "seam_ms": 250.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-10s-abyss-tail",
+      "name": "10-Second Abyss Tail",
+      "description": "Creates a ten-second dark atmospheric decay that dissolves the end of a clip into floating ambience.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "10s",
+        "tail",
+        "ambient",
+        "dark"
+      ],
+      "keywords": [
+        "10 second",
+        "ten second tail",
+        "huge echo",
+        "atmospheric ending",
+        "abyss",
+        "long reverb"
+      ],
+      "use_cases": [
+        "Cliffhanger scene cut",
+        "Documentary chapter end",
+        "Ambient bed exit"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 0,
+          "param": "damping_pct",
+          "label": "Darkness"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.5,
+            "extra_s": 10.0,
+            "room_size_pct": 96.0,
+            "decay_s": 9.0,
+            "damping_pct": 52.0,
+            "wet_db": -7.5,
+            "seam_ms": 320.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 0.0,
+            "fade_out_ms": 1200.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-12s-infinite-runway",
+      "name": "12-Second Infinite Runway",
+      "description": "Pairs the maximum twelve-second runway with a ten-second filtered decay for a seamless fade to black.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "12s",
+        "infinite",
+        "cinema",
+        "tail"
+      ],
+      "keywords": [
+        "12 second",
+        "twelve second",
+        "max tail",
+        "endless reverb",
+        "fade to black",
+        "credits"
+      ],
+      "use_cases": [
+        "End credits sting",
+        "Huge cinematic reveal",
+        "Dreamy outro transition"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "damping_pct",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 3.0,
+            "extra_s": 12.0,
+            "room_size_pct": 100.0,
+            "decay_s": 10.0,
+            "damping_pct": 46.0,
+            "wet_db": -7.0,
+            "seam_ms": 400.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 0.0,
+            "fade_out_ms": 1500.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-small-room",
+      "name": "Small Dead Room",
+      "description": "Adds tight, natural bedroom or booth ambience so dry studio recordings feel grounded without obvious echo.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "room",
+        "natural",
+        "subtle",
+        "booth"
+      ],
+      "keywords": [
+        "bedroom",
+        "small room",
+        "dry room",
+        "close mic",
+        "adr",
+        "realistic"
+      ],
+      "use_cases": [
+        "ADR dialogue matching",
+        "Dry voiceover grounding",
+        "Foley realism"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "room_size_pct",
+          "label": "Room Size"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Room Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.5,
+            "extra_s": 0.8,
+            "room_size_pct": 22.0,
+            "decay_s": 0.4,
+            "damping_pct": 65.0,
+            "wet_db": -18.0,
+            "seam_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-warm-chamber",
+      "name": "Warm Wooden Chamber",
+      "description": "Surrounds voices, acoustic instruments, or foley with a smooth, cozy wooden-room glow.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "chamber",
+        "warm",
+        "wood",
+        "studio"
+      ],
+      "keywords": [
+        "wooden room",
+        "cozy",
+        "warm reverb",
+        "studio live",
+        "vintage room",
+        "acoustic"
+      ],
+      "use_cases": [
+        "Storytelling narration",
+        "Acoustic guitar polish",
+        "Period film dialogue"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "damping_pct",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Room Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 150.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 1.6,
+            "room_size_pct": 45.0,
+            "decay_s": 1.0,
+            "damping_pct": 58.0,
+            "wet_db": -14.0,
+            "seam_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-tiled-bathroom",
+      "name": "Tiled Bathroom",
+      "description": "Bright, reflective hard-wall echo that mimics a shower, restroom, or tiled locker room.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "bathroom",
+        "tile",
+        "bright",
+        "indoor"
+      ],
+      "keywords": [
+        "shower",
+        "restroom",
+        "locker room",
+        "bright echo",
+        "hard wall",
+        "comedy"
+      ],
+      "use_cases": [
+        "Comedy skits",
+        "Bathroom scene foley",
+        "Raw singing-in-shower gag"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Echo Ring"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Tile Level"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 220.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4500.0,
+              "gain_db": 3.5,
+              "q": 0.8,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 2.0,
+            "room_size_pct": 32.0,
+            "decay_s": 1.4,
+            "damping_pct": 15.0,
+            "wet_db": -9.5,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-concrete-hallway",
+      "name": "Concrete Hallway",
+      "description": "Hollow, metallic corridor reflections that place voices or footsteps down an empty hallway or stairwell.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "hallway",
+        "corridor",
+        "concrete",
+        "stairwell"
+      ],
+      "keywords": [
+        "school hall",
+        "empty building",
+        "staircase",
+        "echoey hall",
+        "corridor",
+        "thriller"
+      ],
+      "use_cases": [
+        "Thriller footsteps",
+        "Distant shouting",
+        "Horror corridor ambience"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "room_size_pct",
+          "label": "Hall Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.8,
+            "room_size_pct": 52.0,
+            "decay_s": 2.1,
+            "damping_pct": 22.0,
+            "wet_db": -10.0,
+            "seam_ms": 90.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-jazz-club",
+      "name": "Jazz Club Stage",
+      "description": "Intimate live-venue reflection with warm high-end roll-off and wider stereo presence for small gigs.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "club",
+        "stage",
+        "live",
+        "venue"
+      ],
+      "keywords": [
+        "small venue",
+        "bar gig",
+        "live stage",
+        "intimate hall",
+        "jazz",
+        "performance"
+      ],
+      "use_cases": [
+        "Live performance mockups",
+        "Indie film club scene",
+        "Acoustic drum room"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Room Mix"
+        },
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stage Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.5,
+            "room_size_pct": 58.0,
+            "decay_s": 1.9,
+            "damping_pct": 52.0,
+            "wet_db": -13.0,
+            "seam_ms": 120.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-concert-hall",
+      "name": "Concert Hall",
+      "description": "Lush, balanced symphonic hall space that envelops orchestral music, choirs, and cinematic hits without mud.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "hall",
+        "orchestra",
+        "concert",
+        "stage"
+      ],
+      "keywords": [
+        "symphony",
+        "theater",
+        "auditorium",
+        "grand hall",
+        "classical",
+        "score"
+      ],
+      "use_cases": [
+        "Orchestral swells",
+        "Stage performance edits",
+        "Dramatic score glue"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "room_size_pct",
+          "label": "Hall Size"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Hall Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 140.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.2,
+            "extra_s": 3.2,
+            "room_size_pct": 78.0,
+            "decay_s": 2.2,
+            "damping_pct": 42.0,
+            "wet_db": -11.0,
+            "seam_ms": 160.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-empty-gymnasium",
+      "name": "Empty Gymnasium",
+      "description": "Boomy, slap-filled school gym or indoor warehouse acoustic where voices ring across the room.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "gym",
+        "warehouse",
+        "boomy",
+        "indoor"
+      ],
+      "keywords": [
+        "basketball court",
+        "pool",
+        "school gym",
+        "empty warehouse",
+        "echoey room",
+        "arena"
+      ],
+      "use_cases": [
+        "Sports video scenes",
+        "PA announcement effects",
+        "Abandoned warehouse foley"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Echo Time"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Room Level"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 700.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.2,
+            "extra_s": 3.5,
+            "room_size_pct": 70.0,
+            "decay_s": 2.6,
+            "damping_pct": 28.0,
+            "wet_db": -9.0,
+            "seam_ms": 120.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-stone-cathedral",
+      "name": "Grand Stone Cathedral",
+      "description": "Vast, sacred stone-vault reverberation where chords, choirs, and dramatic lines bloom for over five seconds.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "cathedral",
+        "church",
+        "grand",
+        "choir"
+      ],
+      "keywords": [
+        "chapel",
+        "organ",
+        "sacred",
+        "vaulted",
+        "huge hall",
+        "majestic"
+      ],
+      "use_cases": [
+        "Choir and organ swells",
+        "Epic fantasy scenes",
+        "Solemn dramatic pauses"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Vault Decay"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Reverb Level"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 6.5,
+            "room_size_pct": 95.0,
+            "decay_s": 5.5,
+            "damping_pct": 38.0,
+            "wet_db": -9.5,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 150.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-deep-cavern",
+      "name": "Deep Underground Cavern",
+      "description": "Dark, cold rock-cave resonance with a long rolling decay and muted highs for subterranean scenes.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "cave",
+        "cavern",
+        "dark",
+        "underground"
+      ],
+      "keywords": [
+        "dungeon",
+        "mine",
+        "underground",
+        "dark echo",
+        "rock cave",
+        "fantasy"
+      ],
+      "use_cases": [
+        "Cave water drips",
+        "Cavern footsteps",
+        "Fantasy or horror exploration"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Darkness"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5200.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.0,
+            "extra_s": 7.5,
+            "room_size_pct": 98.0,
+            "decay_s": 6.8,
+            "damping_pct": 72.0,
+            "wet_db": -8.5,
+            "seam_ms": 260.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-open-canyon",
+      "name": "Open Canyon Slap",
+      "description": "Wide outdoor mountain valley space with natural high-frequency air loss and a distant trailing echo.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "canyon",
+        "outdoor",
+        "mountain",
+        "distant"
+      ],
+      "keywords": [
+        "valley",
+        "cliff",
+        "desert",
+        "outdoor echo",
+        "shout",
+        "western"
+      ],
+      "use_cases": [
+        "Shouts across a valley",
+        "Outdoor thunder or shots",
+        "Western exterior ambience"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Echo Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Valley Decay"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 200.0,
+              "slope": 24
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6800.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.8,
+            "extra_s": 5.5,
+            "room_size_pct": 100.0,
+            "decay_s": 4.2,
+            "damping_pct": 55.0,
+            "wet_db": -11.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-dark-plate",
+      "name": "Dark Plate Wash",
+      "description": "Dense, velvety vintage plate shimmer that adds depth behind vocals or snare hits without harsh sibilance.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "plate",
+        "vintage",
+        "dark",
+        "smooth"
+      ],
+      "keywords": [
+        "velvet",
+        "snare plate",
+        "warm plate",
+        "vocal plate",
+        "classic",
+        "ballad"
+      ],
+      "use_cases": [
+        "Ballad vocals",
+        "Retro snare hits",
+        "Cinematic voice polish"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "damping_pct",
+          "label": "Velvet Damp"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Plate Mix"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 250.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 3.0,
+            "room_size_pct": 64.0,
+            "decay_s": 2.4,
+            "damping_pct": 68.0,
+            "wet_db": -12.5,
+            "seam_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-airy-plate",
+      "name": "Airy Bright Plate",
+      "description": "Silky, open high-end plate sparkle that lifts acoustic strings, whispers, and bright transitions.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "plate",
+        "airy",
+        "bright",
+        "shimmer"
+      ],
+      "keywords": [
+        "sparkle",
+        "silky",
+        "pop vocal",
+        "open reverb",
+        "dreamy",
+        "chimes"
+      ],
+      "use_cases": [
+        "Pop vocals",
+        "Chimes and risers",
+        "Dreamy lifestyle vlog B-roll"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Air Lift"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Plate Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 300.0,
+              "slope": 24
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.8,
+            "room_size_pct": 68.0,
+            "decay_s": 2.2,
+            "damping_pct": 18.0,
+            "wet_db": -13.5,
+            "seam_ms": 110.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "space-dialogue-room",
+      "name": "Short Dialogue Room",
+      "description": "Barely-there 0.6-second room glue that helps dry voiceovers or ADR sit naturally inside indoor video footage.",
+      "category": "reverb_and_space",
+      "tags": [
+        "reverb",
+        "dialogue",
+        "adr",
+        "room",
+        "subtle"
+      ],
+      "keywords": [
+        "room match",
+        "indoor voice",
+        "subtle space",
+        "voice glue",
+        "overdub"
+      ],
+      "use_cases": [
+        "Blending VO with room footage",
+        "Podcast ambience",
+        "ADR voice matching"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "room_size_pct",
+          "label": "Room Size"
+        },
+        {
+          "module_index": 0,
+          "param": "wet_db",
+          "label": "Ambience"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.4,
+            "extra_s": 1.0,
+            "room_size_pct": 30.0,
+            "decay_s": 0.6,
+            "damping_pct": 58.0,
+            "wet_db": -20.0,
+            "seam_ms": 50.0
+          }
+        }
+      ]
+    }
+  ]
+}

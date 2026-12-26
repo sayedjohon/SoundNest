@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "pack_name": "SoundNest Studio Master Pack",
+  "generated_at": "2026-12-25",
+  "total_templates": 260,
+  "categories": [
+    {
+      "file": "reverb_and_space.json",
+      "category": "reverb_and_space",
+      "display_name": "Reverb & Space",
+      "description": "Echo tails, natural rooms, halls, and cinematic spaces that let clips breathe and end smoothly.",
+      "count": 17
+    },
+    {
+      "file": "voice_and_dialogue.json",
+      "category": "voice_and_dialogue",
+      "display_name": "Voice & Dialogue",
+      "description": "Clear, warm, natural voice chains for YouTube, podcasts, interviews, and films.",
+      "count": 17
+    },
+    {
+      "file": "filters_and_lofi.json",
+      "category": "filters_and_lofi",
+      "display_name": "Filters & Lo-Fi",
+      "description": "Phone calls, walkie-talkies, underwater, muffled walls, and vintage speaker effects.",
+      "count": 16
+    },
+    {
+      "file": "cinema_and_impacts.json",
+      "category": "cinema_and_impacts",
+      "display_name": "Cinema & Impacts",
+      "description": "Trailer booms, slow-motion hits, sub drops, whooshes, and cinematic sound-design polish.",
+      "count": 15
+    },
+    {
+      "file": "dynamics_and_punch.json",
+      "category": "dynamics_and_punch",
+      "display_name": "Dynamics & Punch",
+      "description": "Tight snares, drum smash, gentle bus glue, soft-clip warmth, and transient control.",
+      "count": 15
+    },
+    {
+      "file": "cleanup_and_repair.json",
+      "category": "cleanup_and_repair",
+      "display_name": "Cleanup & Repair",
+      "description": "Fast fixes for rumble, wind, harsh S sounds, room noise, muddiness, and wild volume spikes.",
+      "count": 15
+    },
+    {
+      "file": "fades_and_endings.json",
+      "category": "fades_and_endings",
+      "display_name": "Fades & Endings",
+      "description": "Click-free trims, musical fade-outs, slow swells, and seamless echo endings.",
+      "count": 14
+    },
+    {
+      "file": "music_and_transitions.json",
+      "category": "music_and_transitions",
+      "display_name": "Music & Transitions",
+      "description": "Voice-friendly background music beds, echo drops, ambient washes, and scene-change sweeps.",
+      "count": 15
+    },
+    {
+      "file": "creative_and_fx.json",
+      "category": "creative_and_fx",
+      "display_name": "Creative & FX",
+      "description": "Reverse swells, pitch transformations, stereo wideners, and spooky or playful character effects.",
+      "count": 16
+    },
+    {
+      "file": "loudness_and_mastering.json",
+      "category": "loudness_and_mastering",
+      "display_name": "Loudness & Mastering",
+      "description": "Platform-safe ceilings, gentle glue, punchy social masters, and clean peak normalization.",
+      "count": 16
+    },
+    {
+      "file": "foley_and_sound_effects.json",
+      "category": "foley_and_sound_effects",
+      "display_name": "Foley & Sound Effects",
+      "description": "UI clicks, pops, footsteps, weather beds, household foley, and crisp everyday sound effects.",
+      "count": 26
+    },
+    {
+      "file": "gaming_and_streaming.json",
+      "category": "gaming_and_streaming",
+      "display_name": "Gaming & Streaming",
+      "description": "Discord crystal mics, Twitch shout savers, headset rescues, squad comms, and hype gaming FX.",
+      "count": 26
+    },
+    {
+      "file": "horror_and_scifi.json",
+      "category": "horror_and_scifi",
+      "display_name": "Horror & Sci-Fi",
+      "description": "Paranormal whispers, analog horror tapes, cybernetic androids, spaceship hums, and futuristic FX.",
+      "count": 26
+    },
+    {
+      "file": "instruments_and_vocals.json",
+      "category": "instruments_and_vocals",
+      "display_name": "Instruments & Vocals",
+      "description": "Ready-to-mix chains for singing vocals, guitars, piano, drums, bass, strings, and synths.",
+      "count": 26
+    }
+  ]
+}

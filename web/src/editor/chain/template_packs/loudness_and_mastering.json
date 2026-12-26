@@ -1,0 +1,1062 @@
+{
+  "schema_version": 1,
+  "category": "loudness_and_mastering",
+  "display_name": "Loudness & Mastering",
+  "description": "Platform-safe ceilings, gentle glue, punchy social masters, and clean peak normalization.",
+  "templates": [
+    {
+      "id": "master-youtube-minus1",
+      "name": "YouTube Safe -1 dB",
+      "description": "Clean, punchy web master with a strict -1.0 dB peak ceiling tuned for everyday YouTube uploads.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "youtube",
+        "loudness",
+        "limiter",
+        "safe"
+      ],
+      "keywords": [
+        "-1 db",
+        "lufs",
+        "upload ready",
+        "web master",
+        "final export"
+      ],
+      "use_cases": [
+        "YouTube videos",
+        "Video essays",
+        "Creator tutorials"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Loudness Push"
+        },
+        {
+          "module_index": 2,
+          "param": "ceiling_db",
+          "label": "Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.0,
+            "attack_ms": 15.0,
+            "release_ms": 140.0,
+            "knee_db": 8.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 1.5,
+            "knee": 0.7,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 65.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-youtube-safe-2db",
+      "name": "YouTube Loud -2 dBTP",
+      "description": "Extra -2.0 dB peak headroom to stop lossy AAC/Opus streaming encoders from creating distortion overs.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "youtube",
+        "true-peak",
+        "safe",
+        "streaming"
+      ],
+      "keywords": [
+        "-2 db",
+        "aac safe",
+        "intersample",
+        "no distortion",
+        "music video"
+      ],
+      "use_cases": [
+        "Loud music videos",
+        "Heavily compressed mixes",
+        "Spotify/YouTube masters"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "reduction_db",
+          "label": "Peak Shave"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 50.0,
+            "reduction_db": 1.5,
+            "knee": 0.7,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -2.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-tiktok-reels-punch",
+      "name": "TikTok Reels Punch",
+      "description": "Loud, crisp, phone-speaker-ready social master that grabs attention immediately on mobile feeds.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "tiktok",
+        "reels",
+        "shorts",
+        "loud"
+      ],
+      "keywords": [
+        "instagram",
+        "social media",
+        "phone speaker",
+        "punchy",
+        "viral",
+        "bright"
+      ],
+      "use_cases": [
+        "TikTok clips",
+        "Instagram Reels",
+        "YouTube Shorts"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Punch"
+        },
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 2.0,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 3.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-podcast-apple-safe",
+      "name": "Podcast Apple Safe",
+      "description": "Natural spoken-word leveling targeting comfortable podcast volume with a clean -1.0 dB ceiling.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "podcast",
+        "apple",
+        "spotify",
+        "speech"
+      ],
+      "keywords": [
+        "-16 lufs",
+        "podcast master",
+        "even volume",
+        "episode final",
+        "clean"
+      ],
+      "use_cases": [
+        "Stereo podcast episodes",
+        "Audiobook promos",
+        "Interview exports"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Leveling"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 2.5,
+            "attack_ms": 12.0,
+            "release_ms": 150.0,
+            "knee_db": 8.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-broadcast-eu-r128",
+      "name": "Broadcast EU -1 dB",
+      "description": "Conservative dynamics and -1.0 dB ceiling aligned with European EBU R128 broadcast standards.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "broadcast",
+        "ebu",
+        "tv",
+        "europe"
+      ],
+      "keywords": [
+        "ebu r128",
+        "-23 lufs",
+        "tv deliverable",
+        "radio spec",
+        "safe peak"
+      ],
+      "use_cases": [
+        "European TV deliverables",
+        "Broadcast commercials",
+        "Radio spots"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Control"
+        },
+        {
+          "module_index": 2,
+          "param": "ceiling_db",
+          "label": "Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 2.0,
+            "attack_ms": 20.0,
+            "release_ms": 200.0,
+            "knee_db": 9.0,
+            "makeup_db": 1.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-broadcast-us-atsc",
+      "name": "Broadcast US -2 dB",
+      "description": "Strict -2.0 dB peak ceiling and smooth leveling aligned with US ATSC A/85 and streaming specs.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "broadcast",
+        "atsc",
+        "tv",
+        "netflix"
+      ],
+      "keywords": [
+        "calm act",
+        "-24 lkfs",
+        "us tv",
+        "streaming spec",
+        "strict ceiling"
+      ],
+      "use_cases": [
+        "US TV commercials",
+        "Streaming platform deliverables",
+        "Broadcast films"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Control"
+        },
+        {
+          "module_index": 2,
+          "param": "ceiling_db",
+          "label": "Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 2.2,
+            "attack_ms": 18.0,
+            "release_ms": 180.0,
+            "knee_db": 9.0,
+            "makeup_db": 1.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-gentle-glue-limiter",
+      "name": "Gentle Glue Limiter",
+      "description": "Transparent bus glue and soft peak limiting that preserves full dynamic life on acoustic or film mixes.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "gentle",
+        "limiter",
+        "transparent",
+        "glue"
+      ],
+      "keywords": [
+        "natural master",
+        "soft limit",
+        "no pumping",
+        "dynamic",
+        "clean finish"
+      ],
+      "use_cases": [
+        "Acoustic recordings",
+        "Film dialogue/SFX mixes",
+        "Subtle final polish"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Gentle Glue"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Boost"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 1.8,
+            "attack_ms": 25.0,
+            "release_ms": 180.0,
+            "knee_db": 10.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 6.0,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-warm-tape-style",
+      "name": "Warm Tape-Style Master",
+      "description": "Adds subtle low-end weight, gentle high sheen, and soft-clip warmth before limiting for an analog finish.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "warm",
+        "tape",
+        "analog",
+        "music"
+      ],
+      "keywords": [
+        "vintage master",
+        "warmth",
+        "fat",
+        "cohesive",
+        "lo-fi polish"
+      ],
+      "use_cases": [
+        "Indie music tracks",
+        "Lo-fi beats",
+        "Warm documentary scores"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Tape Warmth"
+        },
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 30.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 100.0,
+              "gain_db": 1.2,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "gain_db": -0.8,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 2.0,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 95.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-loud-trailer",
+      "name": "Loud Trailer Master",
+      "description": "Maximum modern impact combining tight sub-cleanup, clipper peak shaving, and assertive brickwall limiting.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "trailer",
+        "loud",
+        "cinema",
+        "impact"
+      ],
+      "keywords": [
+        "maximum loudness",
+        "epic master",
+        "promo",
+        "hype",
+        "brickwall"
+      ],
+      "use_cases": [
+        "Movie trailers",
+        "Gaming hype reels",
+        "High-impact ads"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Clip Shave"
+        },
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 32.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 3.0,
+            "knee": 0.5,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 4.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 55.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-quiet-speech-lift",
+      "name": "Quiet Speech Lift",
+      "description": "Safely boosts overly quiet voice recordings by +6 dB with gentle peak protection so nothing clips.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "boost",
+        "quiet",
+        "voice",
+        "gain"
+      ],
+      "keywords": [
+        "too quiet",
+        "make louder",
+        "volume boost",
+        "low mic",
+        "gain up"
+      ],
+      "use_cases": [
+        "Quiet phone recordings",
+        "Low-gain mic clips",
+        "Quick volume rescue"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "gain_db",
+          "label": "Volume Boost"
+        },
+        {
+          "module_index": 1,
+          "param": "ceiling_db",
+          "label": "Safe Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": 6.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-mono-check",
+      "name": "Mono Compatibility Check",
+      "description": "Sums your audio cleanly to mono with DC removal so you can spot phase cancellation before exporting.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "mono",
+        "check",
+        "phase",
+        "utility"
+      ],
+      "keywords": [
+        "phase check",
+        "phone check",
+        "club mono",
+        "verify mix",
+        "test"
+      ],
+      "use_cases": [
+        "Pre-export phase check",
+        "Mono club/PA check",
+        "Phone speaker test"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Mono / Stereo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-safe-headroom-3db",
+      "name": "Safe Headroom -3 dB",
+      "description": "Normalizes peaks cleanly to -3.0 dBFS leaving generous headroom for further video-editor mixing.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "headroom",
+        "normalize",
+        "safe",
+        "export"
+      ],
+      "keywords": [
+        "-3 db",
+        "pre-mix",
+        "stem export",
+        "clean level",
+        "no clip"
+      ],
+      "use_cases": [
+        "Exporting SFX stems",
+        "Pre-mix handoff",
+        "Audiobook peak safety"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "peak_dbfs",
+          "label": "Peak Target"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-music-bed-level",
+      "name": "Music Bed Master",
+      "description": "Pre-levels background music tracks to a steady, non-fatiguing -6 dB peak ready to drop under voiceovers.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "music",
+        "bed",
+        "steady",
+        "level"
+      ],
+      "keywords": [
+        "background level",
+        "pre-ducked",
+        "steady music",
+        "vlog bed",
+        "safe"
+      ],
+      "use_cases": [
+        "Prepping B-roll music",
+        "Podcast bed library",
+        "Tutorial tracks"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Evenness"
+        },
+        {
+          "module_index": 1,
+          "param": "ceiling_db",
+          "label": "Max Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.5,
+            "attack_ms": 15.0,
+            "release_ms": 150.0,
+            "knee_db": 8.0,
+            "auto_makeup": false,
+            "makeup_db": 0.0,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -6.0,
+            "attack_ms": 5.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-crisp-social-master",
+      "name": "Crisp Social Master",
+      "description": "Adds subtle high-frequency air and tight limiting so music and voice clips sparkle on earbuds and phones.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "social",
+        "crisp",
+        "bright",
+        "earbuds"
+      ],
+      "keywords": [
+        "airpods",
+        "bright master",
+        "clear",
+        "modern",
+        "instagram",
+        "youtube"
+      ],
+      "use_cases": [
+        "Product promos",
+        "Travel reels",
+        "Modern pop clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Air Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 35.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 90.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 1.8,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-clean-peak-normalize",
+      "name": "Clean Peak Normalize",
+      "description": "Removes DC offset and brings the loudest peak cleanly to -1.0 dBFS with zero compression or coloration.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "normalize",
+        "clean",
+        "pure",
+        "level"
+      ],
+      "keywords": [
+        "maximize",
+        "pure volume",
+        "no compress",
+        "transparent",
+        "exact peak"
+      ],
+      "use_cases": [
+        "SFX library exports",
+        "Raw foley delivery",
+        "Pure volume match"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "peak_dbfs",
+          "label": "Target Peak"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-streaming-final-polish",
+      "name": "Streaming Final Polish",
+      "description": "Balanced full-chain master with sub cleanup, subtle stereo opening, soft clip, and -1.0 dB true-peak safety.",
+      "category": "loudness_and_mastering",
+      "tags": [
+        "mastering",
+        "streaming",
+        "polish",
+        "final",
+        "pro"
+      ],
+      "keywords": [
+        "spotify",
+        "apple music",
+        "full master",
+        "pro finish",
+        "balanced"
+      ],
+      "use_cases": [
+        "Finished music tracks",
+        "Podcast theme masters",
+        "Client deliverables"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Width"
+        },
+        {
+          "module_index": 3,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 28.0,
+              "slope": 24
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 108.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 1.5,
+            "knee": 0.75,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 75.0
+          }
+        }
+      ]
+    }
+  ]
+}

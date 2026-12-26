@@ -1,0 +1,182 @@
+---
+name: soundnest
+description: Search, organize and process the user's local sound-effects library with the `soundnest` CLI. Use when the user asks to find sounds (by description, keywords, duration, loudness, loopability or tags), find sounds like another one, favorite, tag or annotate sounds, apply effects (gain, normalize, EQ, compression, fades, pitch...) to sounds or folders, convert or export sounds, or check what is in their library.
+---
+
+# SoundNest
+
+SoundNest is the user's local, offline search engine and effects processor for their sound
+library. The `soundnest` command searches it by meaning (an audio-text model) and by keywords at
+once, keeps the user's favorites, tags and notes, and renders effects chains to new files. It
+never changes or overwrites the user's original files.
+
+`reference.md` in this folder lists every command, option, JSON field and effect module, generated
+from the installed version. Read it when a recipe here does not cover what you need.
+
+## Working with it
+
+- Pipe the output, or pass `--json`: you get one JSON document on stdout. Progress and warnings go
+  to stderr.
+- On failure stdout holds `{"error": {"code": ..., "message": ...}}`. The exit code tells you
+  what happened: 0 ok, 1 failed, 2 bad usage or argument, 3 not found, 4 model or index mismatch,
+  5 server unavailable. Read the message: it says what to do. Lines on stderr with exit code 0
+  (such as the model running on the CPU) are information, not failures.
+- A sound is named by its `file_id` (24 hex characters, stable for the file) or by its path in the
+  library. Use `file_id`s between commands.
+- Commands that take many sounds accept `-` to read them from stdin, one per line.
+- If the user runs `soundnest serve` (the web app), commands use it automatically: searches
+  are faster because the model is already loaded, and library changes go through it. Without it
+  the first search in a command loads the model, which can take a minute on a CPU machine.
+- Do not run `soundnest index`, `soundnest serve` or `soundnest eval` unless the user asks:
+  indexing is long, and the server is the user's to start.
+
+## Find sounds
+
+```
+soundnest search "heavy wooden door slam" --json
+soundnest search "rain on a tin roof" --max-dur 30 --min-loop 0.6 -k 20 --json
+soundnest search "whoosh" -q "swish" -q "swoosh" --format wav --json
+```
+
+- Write the query as a description of the sound; keywords work too. Inline filters go in the
+  query: `dur:<2`, `fmt:wav`, `loop:true`, `fav:true`, `tag:<user tag>`, `-word` excludes,
+  `"exact phrase"`.
+- `-q` adds more queries with the same filters, one result list each: use it to try phrasings
+  in one call.
+- Results are in `.searches[i].results`, best first. Each has `file_id`, `path`, `filename`,
+  `duration_s`, `lufs_integrated` (loudness), `loop_score` (0 to 1, how cleanly it loops),
+  `tags_summary` (the file's own metadata), `best_offset_s`/`best_end_s` (where in the file the
+  best match is), `favorite` and `user_tags`.
+- `--mode keyword_only` for exact names and catalog codes, `--mode audio_only` for pure sound
+  description.
+- `-k` sets how many results each query returns; each search also gives `.total`, so page on
+  with `--offset`. `--sort` orders by name, duration or loudness instead of relevance, and
+  `--folder` keeps to one folder (repeat it for several).
+- `soundnest similar <file_id or any audio file> -k 10 --json` finds sounds that sound like
+  it, best first, without the reference itself.
+
+## Choose without listening
+
+You cannot hear the sounds, so choose from the metadata and say so to the user:
+
+- Duration, loudness and loop score are measured, so filter on them rather than guess.
+- `tags_summary` and `filename` usually carry the library's own description. For every stored
+  tag, use `--detail` on a search or `soundnest detail <file_id> --json`.
+- When the user has to judge by ear, give them a short list with paths and the best-matching
+  span (`best_offset_s` to `best_end_s`) instead of one pick.
+
+## Browse without a query
+
+```
+soundnest browse --favorites --json
+soundnest browse --user-tag "door" --sort duration_asc -n 100 --json
+soundnest browse --root "D:/SFX/Ambience" --min-dur 60 --json
+```
+
+`browse` returns `.sounds`, `.total` and paging (`--offset`, `-n`).
+
+## Organize: favorites, tags, notes
+
+```
+soundnest favorite <file_id> <file_id> --json
+soundnest favorite <file_id> --off --json
+soundnest tag <file_id> ... --add "boss fight" --add impact --json
+soundnest tag <file_id> --remove impact --json
+soundnest note <file_id> "Use the second hit" --json
+```
+
+These change the user's library data (not the files), so do them only when asked. `favorite`
+sets (it does not toggle); each command answers with the sounds' state after the change. An
+unknown sound fails the whole command and changes nothing.
+
+## Process with effects
+
+1. `soundnest fx modules --json` lists the modules, their parameters (ranges, defaults,
+   units) and presets. `reference.md` has the same as tables.
+2. Write a chain file, modules in order:
+
+   ```json
+   {"version": 1, "modules": [
+     {"id": "clean", "type": "eq", "version": 1, "params": {"hp": {"on": true, "freq_hz": 100, "slope": 24}}},
+     {"id": "level", "type": "normalize", "version": 1, "params": {"peak_dbfs": -1}}
+   ]}
+   ```
+
+   Leave out parameters you do not change. Use each module's current `version`.
+3. One sound: `soundnest fx render chain.json <file_id or file> -o out.wav --json`
+4. Many: `soundnest fx apply chain.json <sounds, files or folders> --to <folder> --suffix _proc --format flac --json`.
+   Add `-r` for subfolders. One failing file does not stop the rest: check `.failed` and each
+   entry's `error`.
+5. Part of a sound: `fx render ... --start 1.2 --end 3.5` (seconds; a search hit's
+   `best_offset_s` and `best_end_s` fit). `--trim-silence` (on `render` and `apply`) cuts the
+   silence from both ends, inside `--start`/`--end` when given.
+6. Check a compressor, gate, de-esser or limiter: `soundnest fx trace chain.json <sound> -m <module id>
+   --json` gives the most it turns the sound down and where, and the reduction over time
+   (`reduction_db`, one value per `step_s`). Same `--start`/`--end` as `render`.
+
+Output format follows the file extension or `--format` (wav, flac, mp3, ogg, opus), with
+`--bit-depth`, `--bitrate` and `--sample-rate`. Existing files are never overwritten: `render`
+refuses (exit 2), `apply` adds " (2)". Outputs written inside a library folder are indexed right
+away, so they are searchable (`--no-index` skips that): the result's `in_library` says whether
+they were, and `indexed` holds what indexing did. An empty chain converts the format only.
+
+## Round-robin takes
+
+`soundnest variations generate <file_id or file> --to <folder> -n 6 --json` writes takes of one
+sound spread evenly in pitch (`--pitch`, ± cents), level (`--level`, ± dB), tone, attack and
+timing, each with its own tail (`<name>_var_01` and on), for sounds that play many times.
+`--style fixed_length` keeps every take as long as the source; `--snap-to-notes` keeps a tonal
+sound on whole semitones; `--chain chain.json` processes the sound first. The result's `seed`
+with the same sound and settings makes the same takes again; another seed makes new ones.
+Output formats and indexing work as for `fx render`.
+
+## Split a long recording
+
+`soundnest split plan <file_id or file> --json` lists where a long recording (a dialogue
+session, a run of takes) splits into pieces at its pauses: each piece's span and name
+(`<name>_01` and on) and every cut. Adjust it with `--threshold`, `--min-pause` (longer than the
+short pauses inside a line), `--padding` and `--min-piece`; `--join <s>` joins the pieces at a
+cut (its `at_s`), `--cut <s>` adds a cut, `--name <n>=<name>` names piece n (its file name, and
+its marker label in one file). Then `soundnest split write` with the same options
+and `--to <folder>` writes the pieces; `--leave-out <n>` skips a piece by its number, `--one-file`
+writes one WAV with a marker per piece, with each piece faded in and out at its cut edges (`--fade-ms <ms>` sets the length, `--no-fade` turns it off). Output formats and indexing work as for `fx render`.
+
+## Loop a sound
+
+`soundnest loop find <file_id or file> --json` suggests where a sound loops cleanly: start and
+end times, best first, each with how cleanly its end joins its start (`score`) and whether the
+length is the sound's own repetition (`period`). `--min-length` sets the shortest loop; `--end`
+keeps the end and finds starts for it. Then `soundnest loop write --start <s> --end <s> --to
+<folder>` writes `<name>.loop`, its end crossfaded into its start (`--fade` ms, `--curve`,
+`--placement`); the result gives the seam score. A WAV gets loop points a sampler reads. Output
+formats and indexing work as for `fx render`.
+
+## Deliver files
+
+```
+soundnest export <file_id> ... --to "D:/Project/Audio" --json
+soundnest export <file_id> ... --zip picks.zip --json
+soundnest paths <file_id> ... --json
+```
+
+`export` copies the original files, keeping existing ones (it adds " (2)"). `paths` gives each
+sound's file on disk and whether it exists.
+
+## The library itself
+
+- `soundnest status --json`: the library folders (roots), whether each is reachable, indexing
+  progress and file counts. `soundnest stats --json`: totals, formats and the embedding model.
+- `soundnest roots add <folder>` / `roots remove <folder>` change which folders are in the
+  library; ask the user first.
+- `soundnest rescan --wait` indexes new and changed files on the running server.
+
+## Chaining commands
+
+Search, then act on the results. In a POSIX shell with `jq`:
+
+```
+soundnest search "glass break" --max-dur 3 -k 5 --json | jq -r '.searches[0].results[].file_id' | soundnest tag - --add glass
+```
+
+Without `jq` (Windows PowerShell), parse the JSON in your own code, or pass the `file_id`s as
+arguments.

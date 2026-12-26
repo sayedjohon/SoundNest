@@ -1,0 +1,151 @@
+/* Neutral Apple iOS gray scale — pure, zero purple/indigo cast. */
+:root {
+  --gray-950: #111113;
+  --gray-900: #1C1C1E;
+  --gray-850: #242426;
+  --gray-800: #2C2C2E;
+  --gray-700: #3A3A3C;
+  --gray-600: #48484A;
+  --gray-500: #636366;
+  --gray-400: #8E8E93;
+  --gray-300: #AEAEB2;
+  --gray-200: #D1D1D6;
+  --gray-100: #E5E5EA;
+  --gray-50: #F2F2F7;
+
+  /* ============================================================
+     IDENTITY COLORS — Apple iOS Accents Only.
+     Stars/favorites use --star-color (#FFCC00).
+     ============================================================ */
+  --primary-seed:  #007AFF;   /* iOS Blue   */
+  --accent-1-seed: #FF9500;   /* iOS Orange */
+  --accent-2-seed: #34C759;   /* iOS Green  */
+  --accent-3-seed: #007AFF;   /* iOS Blue (keeps search/score chips crisp, never neon yellow) */
+  --star-color:    #FFCC00;   /* iOS Yellow (strictly for stars/favorites) */
+
+  /* Derived ramps — perceptually even steps off each seed. */
+  --primary-700: oklch(from var(--primary-seed) calc(l - 0.14) c h);
+  --primary-600: oklch(from var(--primary-seed) calc(l - 0.06) c h);
+  --primary-500: var(--primary-seed);
+  --primary-400: oklch(from var(--primary-seed) calc(l + 0.10) calc(c - 0.02) h);
+  --primary-300: oklch(from var(--primary-seed) calc(l + 0.20) calc(c - 0.06) h);
+
+  --accent-1-600: oklch(from var(--accent-1-seed) calc(l - 0.08) c h);
+  --accent-1-500: var(--accent-1-seed);
+  --accent-1-400: oklch(from var(--accent-1-seed) calc(l + 0.08) calc(c - 0.02) h);
+
+  --accent-2-600: oklch(from var(--accent-2-seed) calc(l - 0.08) c h);
+  --accent-2-500: var(--accent-2-seed);
+  --accent-2-400: oklch(from var(--accent-2-seed) calc(l + 0.08) calc(c - 0.02) h);
+
+  --accent-3-600: oklch(from var(--accent-3-seed) calc(l - 0.08) c h);
+  --accent-3-500: var(--accent-3-seed);
+  --accent-3-400: oklch(from var(--accent-3-seed) calc(l + 0.08) calc(c - 0.02) h);
+
+  /* Signature neutral — subtle hairline accent. */
+  --signature-600: rgba(142, 142, 147, 0.32);
+  --signature-500: rgba(142, 142, 147, 0.22);
+  --signature-400: rgba(142, 142, 147, 0.14);
+
+  /* Functional semantic colors — Apple iOS. */
+  --success-500: #34C759;
+  --danger-500: #FF3B30;
+  --danger-400: #FF6961;
+  --warning-500: #FF9500;
+
+  /* Muted fills for the functional hues. */
+  --success-muted-bg: rgba(52, 199, 89, 0.16);
+  --danger-muted-bg:  rgba(255, 59, 48, 0.18);
+  --warning-muted-bg: rgba(255, 149, 0, 0.16);
+}
+
+:root,
+[data-theme="dark"] {
+  --surface-app: #0F0F11;
+  --surface-panel: #1C1C1E;
+  --surface-raised: #262629;
+  --surface-overlay: rgba(44, 44, 46, 0.90);
+  --surface-sunken: rgba(118, 118, 128, 0.22);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --surface-active: rgba(255, 255, 255, 0.13);
+
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #F2F2F7;
+  --text-secondary: rgba(235, 235, 245, 0.76);
+  --text-tertiary: #98989D;
+  --text-on-accent: #FFFFFF;
+  --text-disabled: #636366;
+
+  --primary: #64A8FF;
+  --primary-hover: #8DC2FF;
+  --primary-active: #007AFF;
+  --primary-400: #64A8FF;
+  --primary-300: #8DC2FF;
+  --accent-1-400: #FFAD33;
+  --accent-2-400: #34D058;
+  --accent-3-400: #64A8FF;
+  --star-color: #FFD60A;
+
+  --primary-muted-bg:  rgba(10, 132, 255, 0.20);
+  --accent-1-muted-bg: rgba(255, 159, 10, 0.18);
+  --accent-2-muted-bg: rgba(48, 209, 88, 0.18);
+  --accent-3-muted-bg: rgba(10, 132, 255, 0.20);
+  --signature-muted-bg: rgba(255, 255, 255, 0.06);
+  /* Side-panel tint kept ultra-neutral (no purple wash). */
+  --panel-tint: rgba(255, 255, 255, 0.02);
+
+  --success-500: #30D158;
+  --warning-500: #FF9F0A;
+  --danger-500: #FF453A;
+  --danger-400: #FF6961;
+
+  --scrim: rgba(0, 0, 0, 0.56);
+  --control-track: rgba(118, 118, 128, 0.34);
+}
+
+[data-theme="light"] {
+  --surface-app: #EFEFF4;
+  --surface-panel: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-overlay: rgba(255, 255, 255, 0.92);
+  --surface-sunken: #F4F4F6;
+  --surface-hover: rgba(0, 0, 0, 0.045);
+  --surface-active: rgba(0, 0, 0, 0.08);
+
+  --border-subtle: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.16);
+
+  --text-primary: #1C1C1E;
+  --text-secondary: #3C3C43;
+  --text-tertiary: #6E6E73;
+  --text-on-accent: #FFFFFF;
+  --text-disabled: #AEAEB2;
+
+  /* Rich high-contrast ink steps for Light Mode so tags, chips, and icons stay crisp. */
+  --primary: #0066D6;
+  --primary-hover: #0050B0;
+  --primary-active: #004494;
+  --primary-400: #0066D6;
+  --primary-300: #004A9E;
+  --accent-1-400: #C25900;
+  --accent-2-400: #1D8338;
+  --accent-3-400: #0066D6;
+  --star-color: #D99B00;
+
+  --primary-muted-bg:  rgba(0, 122, 255, 0.12);
+  --accent-1-muted-bg: rgba(255, 149, 0, 0.13);
+  --accent-2-muted-bg: rgba(52, 199, 89, 0.13);
+  --accent-3-muted-bg: rgba(0, 122, 255, 0.12);
+  --signature-muted-bg: rgba(0, 0, 0, 0.04);
+  --panel-tint: rgba(0, 0, 0, 0.015);
+
+  --success-500: #34C759;
+  --warning-500: #FF9500;
+  --danger-500: #FF3B30;
+  --danger-400: #D70015;
+
+  --scrim: rgba(0, 0, 0, 0.28);
+  --control-track: rgba(118, 118, 128, 0.24);
+}

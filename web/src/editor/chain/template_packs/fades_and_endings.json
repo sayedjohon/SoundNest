@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "category": "fades_and_endings",
+  "display_name": "Fades & Endings",
+  "description": "Click-free trims, musical fade-outs, slow swells, and seamless echo endings.",
+  "templates": [
+    {
+      "id": "fade-smooth-music-out",
+      "name": "Smooth Music Fade Out",
+      "description": "Natural four-second musical fade-out using an equal-power curve so songs end without a sudden drop.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "music",
+        "outro",
+        "smooth",
+        "ending"
+      ],
+      "keywords": [
+        "song ending",
+        "fade out",
+        "4s fade",
+        "natural end",
+        "video outro"
+      ],
+      "use_cases": [
+        "YouTube video outros",
+        "Ending background tracks",
+        "Montage finishes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Fade Out (ms)"
+        },
+        {
+          "module_index": 0,
+          "param": "curve",
+          "label": "Curve"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 30.0,
+            "fade_out_ms": 4000.0,
+            "curve": "equal-power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-quick-click-free",
+      "name": "Quick Click-Free Edges",
+      "description": "Adds ultra-short 15 ms cosine ramps at both ends to silence harsh cut clicks without audibly fading.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "declick",
+        "quick",
+        "clean",
+        "sfx"
+      ],
+      "keywords": [
+        "remove click",
+        "pop at start",
+        "pop at end",
+        "micro fade",
+        "clean trim"
+      ],
+      "use_cases": [
+        "Tight SFX trims",
+        "Dialogue cut cleanup",
+        "Sample loop prep"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Start Ramp"
+        },
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "End Ramp"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 15.0,
+            "fade_out_ms": 15.0,
+            "curve": "cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-slow-swell-in",
+      "name": "Slow Cinematic Swell In",
+      "description": "Gently blooms audio in over three seconds so ambient pads, drones, or scores enter effortlessly.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "swell",
+        "intro",
+        "slow",
+        "cinema"
+      ],
+      "keywords": [
+        "fade in",
+        "3s intro",
+        "rise in",
+        "gentle start",
+        "gradual"
+      ],
+      "use_cases": [
+        "Opening scene music",
+        "Ambient pad intros",
+        "Documentary transitions"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Swell In (ms)"
+        },
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Tail Out (ms)"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 3000.0,
+            "fade_out_ms": 300.0,
+            "curve": "equal-power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-hard-stop-echo",
+      "name": "Hard Stop Echo Tail",
+      "description": "Cuts the dry music abruptly and lets a clean 3.5-second hall echo carry the moment into silence.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "echo",
+        "stop",
+        "tail",
+        "outro"
+      ],
+      "keywords": [
+        "record stop feel",
+        "abrupt echo",
+        "beat stop",
+        "dramatic cut",
+        "ring out"
+      ],
+      "use_cases": [
+        "Comedic beat cuts",
+        "Podcast segment endings",
+        "Dramatic dialogue pauses"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Echo Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 10.0,
+            "fade_out_ms": 35.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.7,
+            "extra_s": 3.5,
+            "room_size_pct": 78.0,
+            "decay_s": 2.9,
+            "damping_pct": 42.0,
+            "wet_db": -8.5,
+            "seam_ms": 60.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-3s-dramatic-outro",
+      "name": "3-Second Dramatic Outro",
+      "description": "Blends a smooth three-second fade with a dark cinema tail for polished chapter or episode endings.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "dramatic",
+        "outro",
+        "3s",
+        "cinema"
+      ],
+      "keywords": [
+        "chapter end",
+        "ending",
+        "smooth tail",
+        "video finish",
+        "cinematic fade"
+      ],
+      "use_cases": [
+        "Video essay chapters",
+        "Short film endings",
+        "Trailer outros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "fade_out_ms",
+          "label": "Fade Time"
+        },
+        {
+          "module_index": 0,
+          "param": "decay_s",
+          "label": "Outro Echo"
+        },
+        {
+          "module_index": 0,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.6,
+            "extra_s": 4.2,
+            "room_size_pct": 82.0,
+            "decay_s": 3.4,
+            "damping_pct": 55.0,
+            "wet_db": -10.0,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 20.0,
+            "fade_out_ms": 3000.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-instant-declick-trim",
+      "name": "Instant De-Click Trim",
+      "description": "Removes DC offset and adds a microscopic 5 ms fade so razor-tight cuts never click or pop.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "declick",
+        "micro",
+        "trim",
+        "clean"
+      ],
+      "keywords": [
+        "5ms fade",
+        "zero click",
+        "sample prep",
+        "tight edit",
+        "pop removal"
+      ],
+      "use_cases": [
+        "Drum one-shots",
+        "UI sound exports",
+        "Fast dialogue edits"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "fade_out_ms",
+          "label": "End Micro-Fade"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 5.0,
+            "fade_out_ms": 5.0,
+            "curve": "cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-equal-power-crossfade-prep",
+      "name": "Crossfade Edge Prep",
+      "description": "Shapes half-second equal-power fades on both edges so clips blend smoothly when overlapped in an editor.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "crossfade",
+        "equal-power",
+        "edit",
+        "smooth"
+      ],
+      "keywords": [
+        "blend clips",
+        "overlap",
+        "seamless",
+        "nle",
+        "premiere",
+        "resolve"
+      ],
+      "use_cases": [
+        "Ambience bed loops",
+        "B-roll audio overlaps",
+        "Seamless scene cuts"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "In Blend"
+        },
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Out Blend"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 500.0,
+            "fade_out_ms": 500.0,
+            "curve": "equal-power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-fast-dialogue-edges",
+      "name": "Fast Dialogue Fade",
+      "description": "Natural 80 ms fade-in and 220 ms fade-out tailored for clean spoken-word clips without cutting breaths abruptly.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "dialogue",
+        "voice",
+        "clean",
+        "podcast"
+      ],
+      "keywords": [
+        "voice clip",
+        "speech fade",
+        "interview cut",
+        "smooth voice",
+        "natural"
+      ],
+      "use_cases": [
+        "Podcast soundbites",
+        "Interview pull-quotes",
+        "Voiceover exports"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Voice In"
+        },
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Voice Out"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 80.0,
+            "fade_out_ms": 220.0,
+            "curve": "cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-long-ambient-out",
+      "name": "Long Ambient Fade Out",
+      "description": "Ultra-gradual eight-second fade-out for sleep tracks, nature soundscapes, and meditative outros.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "ambient",
+        "long",
+        "8s",
+        "sleep"
+      ],
+      "keywords": [
+        "slow fade",
+        "8 second fade",
+        "meditation",
+        "rain",
+        "nature",
+        "gradual"
+      ],
+      "use_cases": [
+        "Nature soundscapes",
+        "Meditation apps",
+        "Slow documentary credits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Fade Out (ms)"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 1000.0,
+            "fade_out_ms": 8000.0,
+            "curve": "cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-gentle-intro-rise",
+      "name": "Gentle Intro Rise",
+      "description": "Soft 1.5-second rise with clean -1 dB peak normalization for polished music or vlog intros.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "intro",
+        "rise",
+        "music",
+        "vlog"
+      ],
+      "keywords": [
+        "fade in",
+        "smooth start",
+        "opening",
+        "gentle",
+        "vlog music"
+      ],
+      "use_cases": [
+        "Vlog music starts",
+        "Podcast intro beds",
+        "Presentation openers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Intro Time"
+        },
+        {
+          "module_index": 1,
+          "param": "peak_dbfs",
+          "label": "Output Peak"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 1500.0,
+            "fade_out_ms": 120.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-podcast-outro-dip",
+      "name": "Podcast Outro Dip",
+      "description": "Gently lowers and fades out closing theme music over 2.5 seconds with a clean, radio-ready feel.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "podcast",
+        "outro",
+        "music",
+        "dip"
+      ],
+      "keywords": [
+        "closing theme",
+        "end music",
+        "radio fade",
+        "episode end",
+        "gentle out"
+      ],
+      "use_cases": [
+        "Podcast closing themes",
+        "YouTube end-screen music",
+        "Radio sign-offs"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "gain_db",
+          "label": "Bed Level"
+        },
+        {
+          "module_index": 1,
+          "param": "fade_out_ms",
+          "label": "Fade Out"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -3.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 150.0,
+            "fade_out_ms": 2500.0,
+            "curve": "cosine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-trailer-cut-echo",
+      "name": "Trailer Cut to Echo",
+      "description": "Crisp cut into a massive six-second hall ring-out so trailer music stops on a dime before a punchline.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "trailer",
+        "echo",
+        "cut",
+        "cinema"
+      ],
+      "keywords": [
+        "stop on a dime",
+        "trailer button",
+        "joke cut",
+        "big echo",
+        "dramatic stop"
+      ],
+      "use_cases": [
+        "Trailer title reveal",
+        "Comedy button line",
+        "Teaser cliffhanger"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Echo Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 10.0,
+            "fade_out_ms": 40.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.2,
+            "extra_s": 6.0,
+            "room_size_pct": 92.0,
+            "decay_s": 5.2,
+            "damping_pct": 38.0,
+            "wet_db": -7.5,
+            "seam_ms": 90.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-soft-loop-boundary",
+      "name": "Soft Loop Boundary",
+      "description": "Applies symmetric 120 ms equal-power edges to help ambient loops cycle cleanly without clicks.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "loop",
+        "ambient",
+        "clean",
+        "edges"
+      ],
+      "keywords": [
+        "seamless loop",
+        "background loop",
+        "no pop",
+        "game audio",
+        "bed"
+      ],
+      "use_cases": [
+        "Game ambience loops",
+        "Background room tone",
+        "Music bed loops"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Loop In"
+        },
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Loop Out"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 120.0,
+            "fade_out_ms": 120.0,
+            "curve": "equal-power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fade-quick-stinger-out",
+      "name": "Quick Stinger Tail Out",
+      "description": "Tight 600 ms cosine fade-out for short logo stingers, jingles, and transition hits.",
+      "category": "fades_and_endings",
+      "tags": [
+        "fade",
+        "stinger",
+        "jingle",
+        "short",
+        "logo"
+      ],
+      "keywords": [
+        "brand sting",
+        "quick out",
+        "short fade",
+        "logo sound",
+        "bumper"
+      ],
+      "use_cases": [
+        "Brand logo stingers",
+        "Podcast bumpers",
+        "Short transition jingles"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_out_ms",
+          "label": "Stinger Out"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 15.0,
+            "fade_out_ms": 600.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    }
+  ]
+}

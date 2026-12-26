@@ -1,0 +1,1198 @@
+# SoundNest command reference
+
+Generated from the code: `soundnest skill install` writes it next to SKILL.md for the installed version (reinstall after updating), and `docs/cli-reference.md` is the repository's copy (`python -m soundnest.skill docs/cli-reference.md` regenerates it). SKILL.md has the workflows; this file has every command, option, result field and effect module.
+
+## Output contract
+
+- Results go to stdout, progress and logs to stderr.
+- Output is JSON when stdout is not a terminal, or with `--json`; `--no-json` forces the table view. Every JSON result has an `execution` field: `server` (a running `soundnest serve` answered) or `in-process`.
+- On failure stdout holds `{"error": {"code", "message"}}` and the exit code is:
+
+| Exit | Error codes |
+|---|---|
+| 1 | `failed`, `internal` |
+| 2 | `usage`, `invalid_argument` |
+| 3 | `not_found` |
+| 4 | `model_mismatch` |
+| 5 | `backend_unavailable` |
+
+Options most commands take, described here once:
+
+- `--json` / `--no-json`: JSON or table output (default: JSON when piped).
+- `--server` / `--in-process`: where to run. Default: a `soundnest serve` on this machine for the same library, if one runs (faster: the model is already loaded); else in this process. Library changes always go through that server when it runs.
+- `--config` / `-c` PATH: the config.toml to use.
+
+## Commands
+
+### `search`
+
+`soundnest search [WORDS...] [OPTIONS]`
+
+Search the library by description, keywords and filters.
+
+Runs `search` (a running server answers when there is one, else it runs here). JSON result: `SearchResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `WORDS` | The query; unquoted words form one query. Inline filters work too (dur:<2, fmt:wav, loop:true, fav:true, tag:x, -exclude, "phrase"). |
+| `--query` / `-q` STR (repeatable) | Another query, run with the same filters (repeatable). |
+| `-k` / `--top-k` INT | Results per query (default: config default_k). |
+| `--mode` / `-m` hybrid\|audio_only\|keyword_only | hybrid, audio_only or keyword_only. Default: `hybrid`. |
+| `--min-dur` FLOAT | Minimum seconds. |
+| `--max-dur` FLOAT | Maximum seconds. |
+| `--min-lufs` FLOAT | Minimum LUFS. |
+| `--max-lufs` FLOAT | Maximum LUFS. |
+| `--sample-rate` INT | Only this sample rate (Hz). |
+| `--channels` INT | Only this channel count. |
+| `--format` STR | Only this format (wav, flac, ...). |
+| `--root` STR | Only files under this library root. |
+| `--favorites` | Only favorites. |
+| `--user-tag` STR | Only sounds with this user tag. |
+| `--min-loop` FLOAT | Minimum loop score (0 to 1). |
+| `--folder` STR (repeatable) | Only files under this folder; given more than once, under any of them. |
+| `--sort` relevance\|name_asc\|name_desc\|duration_asc\|duration_desc\|lufs_desc\|lufs_asc | Order of the results: relevance, or by name, duration or loudness. Default: `relevance`. |
+| `--offset` INT | Skip this many (paging). Default: `0`. |
+| `--detail` | Every stored field and the full tag set per result. |
+
+### `similar`
+
+`soundnest similar REFERENCE [OPTIONS]`
+
+Find sounds that sound like a reference file.
+
+Runs `similar` (a running server answers when there is one, else it runs here). JSON result: `SimilarResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `REFERENCE` (required) | A file_id, an indexed path, or any audio file. |
+| `-k` / `--top-k` INT | Results per query (default: config default_k). |
+| `--detail` | Every stored field and the full tag set per result. |
+
+### `detail`
+
+`soundnest detail SOUND [OPTIONS]`
+
+Everything stored about one sound: metadata, tags, analysis windows, user data.
+
+Runs `detail` (a running server answers when there is one, else it runs here). JSON result: `SoundDetail`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id or an indexed file path. |
+
+### `stats`
+
+`soundnest stats [OPTIONS]`
+
+Library counts, total duration, the embedding model and the values filters can take.
+
+Runs `stats` (a running server answers when there is one, else it runs here). JSON result: `StatsResult`.
+
+### `index`
+
+`soundnest index [ROOTS...] [OPTIONS]`
+
+Scan library folders and index new or changed sounds.
+
+Runs `index` (changes the library; runs here, and is refused while a server serves it). JSON result: `IndexResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `ROOTS` | Library folders to scan. Default: the configured roots. |
+| `--limit` INT | Scan at most N files. |
+| `--reindex` | Re-index every file, and rebuild if the model changed. |
+| `--model` STR | Embedding model ID (overrides config). |
+| `--fp16` / `--fp32` | GPU precision. |
+
+### `eval`
+
+`soundnest eval QUERIES_FILE [OPTIONS]`
+
+Measure search quality on a YAML query set and save a report.
+
+Runs `eval` (always runs here). JSON result: `EvalResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `QUERIES_FILE` (required) | The YAML query set to evaluate. |
+| `--config-variant` / `-v` STR (repeatable) | Search modes or config [variants] to compare (default: all three modes). |
+| `--show-misses` | List top results of low-recall queries. |
+| `--recall-threshold` FLOAT | Recall@10 threshold for misses. Default: `0.5`. |
+| `--output-dir` PATH | Where the reports are saved. Default: `eval/runs`. |
+
+### `serve`
+
+`soundnest serve [OPTIONS]`
+
+Start the web server and UI (`soundnest mcp` is the MCP server).
+
+| Argument or option | What it does |
+|---|---|
+| `--host` STR | Bind host. |
+| `--port` INT | Bind port. |
+| `--open` / `--no-open` | Open the web UI in the default browser once the server answers. |
+
+### `mcp`
+
+`soundnest mcp [OPTIONS]`
+
+Serve the commands as MCP tools, for agents that cannot run shell commands. Searches and library changes go through a running `soundnest serve` when there is one.
+
+| Argument or option | What it does |
+|---|---|
+| `--transport` / `-t` stdio\|streamable-http | stdio for a local client; streamable-http to serve. Default: `stdio`. |
+| `--host` STR | HTTP bind host. Beyond this machine (e.g. 0.0.0.0) only tools that change nothing are served. Default: `127.0.0.1`. |
+| `--port` INT | HTTP port. Default: `8766`. |
+
+### `favorite`
+
+`soundnest favorite SOUNDS... [OPTIONS]`
+
+Mark sounds as favorites (or unmark them with --off).
+
+Runs `favorite` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `UserDataResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUNDS` (required) | Sounds by file_id or indexed path; '-' reads them from stdin, one per line. |
+| `--off` | Unmark them instead. |
+
+### `tag`
+
+`soundnest tag SOUNDS... [OPTIONS]`
+
+Add or remove user tags on sounds.
+
+Runs `tag` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `UserDataResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUNDS` (required) | Sounds by file_id or indexed path; '-' reads them from stdin, one per line. |
+| `--add` / `-a` STR (repeatable) | A user tag to add (repeatable). |
+| `--remove` / `-r` STR (repeatable) | A user tag to remove (repeatable). |
+
+### `note`
+
+`soundnest note SOUND TEXT [OPTIONS]`
+
+Set or clear the note on a sound.
+
+Runs `note` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `UserDataResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id or an indexed file path. |
+| `TEXT` (required) | The note; an empty string clears it. |
+
+### `browse`
+
+`soundnest browse [OPTIONS]`
+
+List sounds by filters alone, without a query (favorites, a user tag, a root...).
+
+Runs `browse` (a running server answers when there is one, else it runs here). JSON result: `BrowseResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `--favorites` | Only favorites. |
+| `--user-tag` STR | Only sounds with this user tag. |
+| `--root` STR | Only files under this library root. |
+| `--format` STR | Only this format (wav, flac, ...). |
+| `--min-dur` FLOAT | Minimum seconds. |
+| `--max-dur` FLOAT | Maximum seconds. |
+| `--min-loop` FLOAT | Minimum loop score (0 to 1). |
+| `--folder` STR (repeatable) | Only files under this folder; given more than once, under any of them. |
+| `--sort` STR | name_asc, name_desc, duration_asc, duration_desc, lufs_asc or lufs_desc. Default: `name_asc`. |
+| `--offset` INT | Skip this many (paging). Default: `0`. |
+| `--limit` / `-n` INT | At most this many. Default: `50`. |
+
+### `paths`
+
+`soundnest paths SOUNDS... [OPTIONS]`
+
+The files on disk behind sounds (one native path per line on a terminal).
+
+Runs `paths` (a running server answers when there is one, else it runs here). JSON result: `PathsResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUNDS` (required) | Sounds by file_id or indexed path; '-' reads them from stdin, one per line. |
+
+### `export`
+
+`soundnest export SOUNDS... [OPTIONS]`
+
+Copy the original files of sounds into a folder or a zip; existing files are kept.
+
+Runs `export` (always runs here). JSON result: `ExportResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUNDS` (required) | Sounds by file_id or indexed path; '-' reads them from stdin, one per line. |
+| `--to` PATH | Copy the original files into this folder (created if needed). |
+| `--zip` PATH | Write them into this new .zip file instead. |
+
+### `status`
+
+`soundnest status [OPTIONS]`
+
+Library roots, the background indexer's progress and file counts.
+
+Runs `status` (a running server answers when there is one, else it runs here). JSON result: `StatusResult`.
+
+### `rescan`
+
+`soundnest rescan [OPTIONS]`
+
+Index every root in the background on the running server (`index` runs in this shell).
+
+Runs `rescan` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `StatusResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `--reindex` | Re-index every file, not only new and changed. |
+| `--wait` | Wait for the run to end, progress on stderr. |
+
+### `roots list`
+
+`soundnest roots list [OPTIONS]`
+
+The library roots and whether each is reachable.
+
+Runs `status` (a running server answers when there is one, else it runs here). JSON result: `StatusResult`.
+
+### `roots add`
+
+`soundnest roots add PATH [OPTIONS]`
+
+Add a folder to the library and index it (on the running server).
+
+Runs `roots_add` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `RootsResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `PATH` (required) | The folder to add. |
+| `--no-index` | Do not start indexing it. |
+
+### `roots remove`
+
+`soundnest roots remove PATH [OPTIONS]`
+
+Remove a folder from the library and drop its sounds from the index.
+
+Runs `roots_remove` (changes the library; goes through the server serving it when one runs, else runs here). JSON result: `RootsResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `PATH` (required) | A configured root. |
+| `--keep-files` | Keep its sounds in the index. |
+
+### `fx modules`
+
+`soundnest fx modules [OPTIONS]`
+
+Every effect module, its parameters (range, default, unit) and the chain file format.
+
+Runs `fx_modules` (always runs here). JSON result: `FxModulesResult`.
+
+### `fx formats`
+
+`soundnest fx formats [OPTIONS]`
+
+Output formats with their bit depths, bitrates and sample rates (`render`, `apply`).
+
+Runs `output_formats` (always runs here). JSON result: `OutputFormatsResult`.
+
+### `fx render`
+
+`soundnest fx render CHAIN SOUND [OPTIONS]`
+
+Run an effects chain over one sound and write the result.
+
+Runs `fx_render` (always runs here). JSON result: `FxRenderResult`.
+
+Then runs `index_files` (changes the library; goes through the server serving it when one runs, else runs here).
+
+| Argument or option | What it does |
+|---|---|
+| `CHAIN` (required) | A chain JSON file (`soundnest fx modules` shows the format). |
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--output` / `-o` PATH (required) | The file to write; must not exist. |
+| `--start` FLOAT | Render from this time (seconds). Default: the start. |
+| `--end` FLOAT | Render up to this time (seconds). Default: the end. |
+| `--trim-silence` | Cut the silence (below -50 dBFS) from the start and end of the sound. |
+| `--format` / `-f` STR | wav, flac, mp3, ogg or opus. Default: from the name. |
+| `--bit-depth` INT | WAV 16/24/32 (float), FLAC 16/24. Default: the source's. |
+| `--bitrate` INT | MP3, Ogg, Opus bitrate in kbps. Default 192. |
+| `--sample-rate` INT | Resample the output (Hz). |
+| `--no-index` | Do not index outputs written inside a library folder (they are by default). |
+
+### `fx trace`
+
+`soundnest fx trace CHAIN SOUND [OPTIONS]`
+
+How much a compressor, gate, de-esser or limiter in a chain turns the sound down over time.
+
+Runs `fx_trace` (always runs here). JSON result: `FxTraceResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `CHAIN` (required) | A chain JSON file (`soundnest fx modules` shows the format). |
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--module` / `-m` STR (required) | The id of the dynamics module to trace, as the chain names it. |
+| `--step` FLOAT | Milliseconds per value in the series (--json). Default: `10.0`. |
+| `--start` FLOAT | Render from this time (seconds). Default: the start. |
+| `--end` FLOAT | Render up to this time (seconds). Default: the end. |
+| `--trim-silence` | Cut the silence (below -50 dBFS) from the start and end of the sound. |
+
+### `fx apply`
+
+`soundnest fx apply CHAIN SOUNDS... [OPTIONS]`
+
+Run an effects chain over many sounds or folders, one file each; existing files are kept. One failing file does not stop the rest: it is listed with its error.
+
+Runs `fx_apply` (always runs here). JSON result: `FxApplyResult`.
+
+Then runs `index_files` (changes the library; goes through the server serving it when one runs, else runs here).
+
+| Argument or option | What it does |
+|---|---|
+| `CHAIN` (required) | A chain JSON file (`soundnest fx modules` shows the format). |
+| `SOUNDS` (required) | Sounds (file_id or path), audio files or folders; '-' reads them from stdin. |
+| `--to` PATH (required) | The folder to write into. |
+| `--recursive` / `-r` | Include subfolders of folders. |
+| `--suffix` STR | Added to each name before the extension. Default: `""`. |
+| `--trim-silence` | Cut the silence (below -50 dBFS) from the start and end of the sound. |
+| `--format` / `-f` STR | wav, flac, mp3, ogg or opus. Default: from the name. |
+| `--bit-depth` INT | WAV 16/24/32 (float), FLAC 16/24. Default: the source's. |
+| `--bitrate` INT | MP3, Ogg, Opus bitrate in kbps. Default 192. |
+| `--sample-rate` INT | Resample the output (Hz). |
+| `--no-index` | Do not index outputs written inside a library folder (they are by default). |
+
+### `variations generate`
+
+`soundnest variations generate SOUND [OPTIONS]`
+
+Make round-robin takes of one sound, one file each (<name>_var_01 and on). Settings left out keep their defaults; existing files are kept (a new name gets " (2)").
+
+Runs `variations_generate` (always runs here). JSON result: `VariationsResult`.
+
+Then runs `index_files` (changes the library; goes through the server serving it when one runs, else runs here).
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--to` PATH (required) | The folder to write the takes into. |
+| `--count` / `-n` INT | Takes in a batch. Default 6. |
+| `--style` STR | natural: pitch and length move together, as with a lighter or heavier object. fixed_length: every take keeps the source's length; only the body is stretched. Default natural. |
+| `--pitch` FLOAT | Pitch spread, ± cents (100 is a semitone). Default 100. |
+| `--snap-to-notes` | Every take lands on a whole semitone from the source, so a tonal sound stays on notes; the pitch spread is then rounded down to whole semitones. Default False. |
+| `--movement` FLOAT | Slow pitch drift over the body, ± cents. Default 0. |
+| `--level` FLOAT | Level spread, ± dB. Default 1.5. |
+| `--tone` FLOAT | Bright/dark tilt spread, ± dB; leans with the level. Default 2. |
+| `--attack` FLOAT | Level of the hit against the body, ± dB. Default 2. |
+| `--timing` FLOAT | The body moved against the hit, ± ms. Default 2. |
+| `--tail` FLOAT | How far each take's tail gets its own fine structure, so overlapping tails do not comb against each other (%). Default 50. |
+| `--seed` INT | Batch seed: the same sound, settings and seed give the same takes. |
+| `--chain` PATH | A chain JSON file run over the sound first. |
+| `--format` / `-f` STR | wav, flac, mp3, ogg or opus. Default wav. |
+| `--bit-depth` INT | WAV 16/24/32 (float), FLAC 16/24. Default: the source's. |
+| `--bitrate` INT | MP3, Ogg, Opus bitrate in kbps. Default 192. |
+| `--sample-rate` INT | Resample the output (Hz). |
+| `--no-index` | Do not index outputs written inside a library folder (they are by default). |
+
+### `split plan`
+
+`soundnest split plan SOUND [OPTIONS]`
+
+List the pieces and cuts a split would make, without writing anything.
+
+Runs `split_plan` (always runs here). JSON result: `SplitPlanResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--threshold` FLOAT | Quieter than this (dBFS) counts as silence. Default -45. |
+| `--min-pause` FLOAT | A silence must last this long (ms) to become a cut; set it longer than the short pauses inside a line. Default 600. |
+| `--padding` FLOAT | Pause kept before and after each piece (ms), never more than half the pause. Default 150. |
+| `--min-piece` FLOAT | Pieces shorter than this (ms) merge into the neighbour across the shorter pause. Default 400. |
+| `--join` FLOAT (repeatable) | Join the pieces at the cut whose pause holds this time (s), e.g. a cut's time from `split plan`. Repeat for more. |
+| `--cut` FLOAT (repeatable) | Also cut at this time (s), moved onto the nearest zero crossing. Repeat for more. |
+| `--name` STR (repeatable) | Name a piece: NUMBER=NAME (the number from `split plan`), e.g. 3=door-slam. The name is its file name and its marker label. Repeat for more. |
+| `--chain` PATH | A chain JSON file run over the sound first. |
+
+### `split write`
+
+`soundnest split write SOUND [OPTIONS]`
+
+Split a sound at its pauses and write the pieces, one file each (<name>_01 and on). Settings left out keep their defaults; existing files are kept (a new name gets " (2)").
+
+Runs `split_write` (always runs here). JSON result: `SplitWriteResult`.
+
+Then runs `index_files` (changes the library; goes through the server serving it when one runs, else runs here).
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--to` PATH (required) | The folder to write into. |
+| `--threshold` FLOAT | Quieter than this (dBFS) counts as silence. Default -45. |
+| `--min-pause` FLOAT | A silence must last this long (ms) to become a cut; set it longer than the short pauses inside a line. Default 600. |
+| `--padding` FLOAT | Pause kept before and after each piece (ms), never more than half the pause. Default 150. |
+| `--min-piece` FLOAT | Pieces shorter than this (ms) merge into the neighbour across the shorter pause. Default 400. |
+| `--join` FLOAT (repeatable) | Join the pieces at the cut whose pause holds this time (s), e.g. a cut's time from `split plan`. Repeat for more. |
+| `--cut` FLOAT (repeatable) | Also cut at this time (s), moved onto the nearest zero crossing. Repeat for more. |
+| `--name` STR (repeatable) | Name a piece: NUMBER=NAME (the number from `split plan`), e.g. 3=door-slam. The name is its file name and its marker label. Repeat for more. |
+| `--leave-out` INT (repeatable) | Don't write this piece (its number in `split plan`). Repeat for more. |
+| `--one-file` | One WAV (<name>.split.wav) with a marker per piece; a left-out piece is cut out of it with the pause after it. |
+| `--fade-ms` FLOAT | Length (ms) of the fade in and out at each piece's cut edges. Default 10. |
+| `--no-fade` | Write the pieces without fades. |
+| `--chain` PATH | A chain JSON file run over the sound first. |
+| `--format` / `-f` STR | wav, flac, mp3, ogg or opus. Default wav. |
+| `--bit-depth` INT | WAV 16/24/32 (float), FLAC 16/24. Default: the source's. |
+| `--bitrate` INT | MP3, Ogg, Opus bitrate in kbps. Default 192. |
+| `--sample-rate` INT | Resample the output (Hz). |
+| `--no-index` | Do not index outputs written inside a library folder (they are by default). |
+
+### `loop find`
+
+`soundnest loop find SOUND [OPTIONS]`
+
+List where a sound loops cleanly, best first.
+
+Runs `loop_find` (always runs here). JSON result: `LoopFindResult`.
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--min-length` FLOAT | Shortest loop to suggest (s). Default: `1.5`. |
+| `--end` FLOAT | Keep the loop's end here (s) and find starts for it. Default: both ends free. |
+| `--window` FLOAT | Audio compared on each side of a join (ms). Default: `400`. |
+| `--count` INT | Most suggestions to list. Default: `8`. |
+| `--chain` PATH | A chain JSON file run over the sound first. |
+
+### `loop write`
+
+`soundnest loop write SOUND [OPTIONS]`
+
+Write a seamless loop of a sound (<name>.loop): its end crossfaded into its start. A WAV gets loop points a sampler reads; an existing file is kept (a new name gets " (2)").
+
+Runs `loop_write` (always runs here). JSON result: `LoopWriteResult`.
+
+Then runs `index_files` (changes the library; goes through the server serving it when one runs, else runs here).
+
+| Argument or option | What it does |
+|---|---|
+| `SOUND` (required) | A file_id, an indexed path or any audio file. |
+| `--to` PATH (required) | The folder to write into. |
+| `--start` FLOAT | Loop start (s). Default: `0`. |
+| `--end` FLOAT | Loop end (s). Default: the end of the sound. |
+| `--fade` FLOAT | Crossfade length (ms) across the loop's seam; at most the loop. Default 350. |
+| `--curve` STR | Crossfade shape: equal-power keeps the level up through the blend, cosine is an S-curve, linear a straight ramp. Default equal-power. |
+| `--placement` STR | pre: the end blends into the audio just before the start; post: the start blends in from the audio just after the end; head: only the loop itself (it comes out one crossfade shorter); auto: pre, else post, else head, whichever has room. Default auto. |
+| `--snap` / `--no-snap` | Move the points given onto the nearest rising zero crossing. |
+| `--chain` PATH | A chain JSON file run over the sound first. |
+| `--format` / `-f` STR | wav, flac, mp3, ogg or opus. Default wav. |
+| `--bit-depth` INT | WAV 16/24/32 (float), FLAC 16/24. Default: the source's. |
+| `--bitrate` INT | MP3, Ogg, Opus bitrate in kbps. Default 192. |
+| `--sample-rate` INT | Resample the output (Hz). |
+| `--no-index` | Do not index outputs written inside a library folder (they are by default). |
+
+### `skill install`
+
+`soundnest skill install [AGENT] [OPTIONS]`
+
+Write SKILL.md and a command reference generated from this version. Installing again updates both; run it after updating SoundNest.
+
+| Argument or option | What it does |
+|---|---|
+| `AGENT` | claude (~/.claude/skills), codex (~/.codex/skills), or cursor or gemini (~/.agents/skills). With --project: .agents/skills, or .claude/skills for claude. |
+| `--project` | Install into this folder's project, not your home. |
+| `--dir` PATH | Install into DIR/soundnest instead, for any other agent. |
+
+### `skill uninstall`
+
+`soundnest skill uninstall [AGENT] [OPTIONS]`
+
+Remove the skill (its two files; anything else you put in its folder stays).
+
+| Argument or option | What it does |
+|---|---|
+| `AGENT` | The agent it was installed for. |
+| `--project` | Remove it from this folder's project. |
+| `--dir` PATH | Remove DIR/soundnest instead. |
+
+### `skill show`
+
+`soundnest skill show [OPTIONS]`
+
+Print SKILL.md as Markdown (always, even when piped), e.g. to install it by hand.
+
+| Argument or option | What it does |
+|---|---|
+| `--reference` | Print the generated command reference instead. |
+
+## Result shapes
+
+`AvailableFilters`
+
+- `formats` (list of string)
+- `roots` (list of string)
+- `sample_rates` (list of integer)
+- `channels` (list of integer)
+- `min_duration_s` (number)
+- `max_duration_s` (number)
+- `min_lufs` (number)
+- `max_lufs` (number)
+- `user_tags` (list of string)
+
+`BrowseItem`
+
+- `file_id` (string)
+- `path` (string)
+- `filename` (string)
+- `duration_s` (number)
+- `format` (string)
+- `sample_rate` (integer)
+- `channels` (integer)
+- `lufs_integrated` (number or null)
+- `loop_score` (number or null)
+- `tags_summary` (string): The most descriptive embedded tags on one line.
+- `favorite` (boolean)
+- `user_tags` (list of string)
+- `note` (string)
+
+`BrowseResult`
+
+- `total` (integer): How many sounds match the filters, before paging.
+- `offset` (integer)
+- `count` (integer)
+- `sounds` (list of BrowseItem)
+
+`ChunkInfo`
+
+- `chunk_idx` (integer)
+- `start_s` (number)
+- `end_s` (number)
+
+`CompactHit`: One search result, trimmed to what picking a sound needs.
+
+- `file_id` (string)
+- `path` (string)
+- `filename` (string)
+- `duration_s` (number)
+- `format` (string)
+- `sample_rate` (integer)
+- `channels` (integer)
+- `lufs_integrated` (number or null)
+- `loop_score` (number or null)
+- `tags_summary` (string): The most descriptive embedded tags on one line.
+- `best_offset_s` (number): Start of the best-matching window, in seconds.
+- `best_end_s` (number)
+- `scores` (HitScores)
+- `favorite` (boolean)
+- `user_tags` (list of string)
+
+`EvalQueryResult`
+
+- `query_id` (string)
+- `query` (string)
+- `relevant_total_in_db` (integer)
+- `recall_at_10` (number)
+- `recall_at_50` (number)
+- `mrr` (number)
+- `ndcg_at_20` (number)
+- `first_relevant_rank` (integer or null)
+- `top_misses` (list of object)
+
+`EvalResult`
+
+- `variants` (list of EvalVariant)
+- `report_markdown` (string): Path of the saved Markdown report.
+- `report_json` (string): Path of the saved JSON report.
+- `warnings` (list of string): Problems with the query set, e.g. no relevant files.
+
+`EvalVariant`
+
+- `variant_name` (string)
+- `mean_recall_at_10` (number)
+- `mean_recall_at_50` (number)
+- `mean_mrr` (number)
+- `mean_ndcg_at_20` (number)
+- `query_results` (list of EvalQueryResult)
+
+`ExportResult`
+
+- `destination` (string)
+- `zip` (boolean)
+- `count` (integer)
+- `total_bytes` (integer)
+- `files` (list of ExportedFile)
+
+`ExportedFile`
+
+- `file_id` (string)
+- `source` (string): The original file.
+- `target` (string): The copy: a file path, or the name inside the zip.
+
+`FullHit`: A search result with every stored field, including the full embedded tag set.
+
+- `file_id` (string)
+- `path` (string)
+- `filename` (string)
+- `duration_s` (number)
+- `format` (string)
+- `sample_rate` (integer)
+- `channels` (integer)
+- `lufs_integrated` (number or null)
+- `loop_score` (number or null)
+- `tags_summary` (string): The most descriptive embedded tags on one line.
+- `best_offset_s` (number): Start of the best-matching window, in seconds.
+- `best_end_s` (number)
+- `scores` (HitScores)
+- `favorite` (boolean)
+- `user_tags` (list of string)
+- `root` (string)
+- `folder` (string)
+- `peak_dbfs` (number)
+- `tags` (object)
+- `search_text` (string)
+- `best_chunk_idx` (integer)
+- `has_match` (boolean)
+- `note` (string)
+
+`FxApplyResult`
+
+- `destination` (string)
+- `count` (integer): Files written.
+- `failed` (integer): Files that failed; each has its error in `files`.
+- `files` (list of RenderedFile)
+- `in_library` (boolean): The destination is inside a library root, so `index_files` can index it.
+- `indexed` (IndexFilesResult or null): Set when the CLI indexed the outputs right away.
+- `warnings` (list of string)
+
+`FxModule`
+
+- `type` (string)
+- `version` (integer): Put this in a chain file; older versions are migrated.
+- `label` (string)
+- `description` (string)
+- `category` (string)
+- `changes_length` (boolean)
+- `params` (object): JSON Schema of the module's parameters.
+- `presets` (list of object)
+
+`FxModulesResult`
+
+- `categories` (list of string)
+- `modules` (list of FxModule)
+- `chain_schema` (object): JSON Schema of a chain file.
+
+`FxRenderResult`
+
+- `file` (RenderedFile)
+- `in_library` (boolean): The output is inside a library root, so `index_files` can index it.
+- `indexed` (IndexFilesResult or null): Set when the CLI indexed the output right away.
+
+`FxTraceResult`
+
+- `module` (string)
+- `type` (string)
+- `duration_s` (number): Length of the part traced.
+- `most_reduction_db` (number): The most the module turns down (dB, <= 0).
+- `most_reduction_at_s` (number): Where, from the start of the part traced.
+- `step_s` (number): Seconds per value in the series.
+- `reduction_db` (list of number): What the module turns down per step (dB, <= 0): the most in the step.
+- `level_db` (list of number): The level the module reacts to per step (dB): the highest in the step. For the de-esser, the level above its frequency.
+
+`HitScores`
+
+- `rrf_score` (number): Fused rank score; higher is better.
+- `clap_score` (number or null): Audio-text similarity, when the query used it.
+- `bm25_score` (number or null): Keyword score, when the query used it.
+- `match_level` (integer or null): Match strength from 0 (very weak) to 4 (strong), graded for the kind of search that found the sound; null when there is no audio score.
+- `close_match` (boolean or null): The match is strong enough to count as a close one (level 2 or more).
+
+`IndexFilesResult`
+
+- `count` (integer)
+- `files` (list of IndexedFile)
+
+`IndexResult`
+
+- `scanned` (integer)
+- `unchanged` (integer)
+- `indexed_ok` (integer)
+- `errors` (integer)
+- `marked_missing` (integer)
+- `chunks` (integer)
+- `audio_seconds` (number)
+- `elapsed_seconds` (number)
+- `files_per_min` (number)
+- `audio_hours_per_hour` (number)
+- `gpu_memory_mb` (number)
+- `offline_roots` (list of string): Roots that could not be read; their files were not marked missing.
+
+`IndexStatus`
+
+- `state` ("idle" \| "running" \| "error" \| "no_server"): The server's background indexer. no_server: no `soundnest serve` runs for this library, so nothing indexes in the background (an index run started from another shell does not show here).
+- `error` (string or null): Why the last background run failed.
+- `scanned` (integer)
+- `unchanged` (integer)
+- `to_index` (integer)
+- `indexed_ok` (integer)
+- `errors` (integer)
+- `marked_missing` (integer)
+- `chunks` (integer)
+- `elapsed_seconds` (number)
+- `files_per_min` (number)
+- `eta_seconds` (number)
+
+`IndexedFile`
+
+- `file_id` (string)
+- `path` (string)
+- `status` (string): ok, or error with the reason in `error`.
+- `error` (string or null)
+
+`LibraryCounts`
+
+- `total_files` (integer)
+- `ok_files` (integer)
+- `error_files` (integer)
+- `missing_files` (integer)
+
+`LibraryStats`
+
+- `total_files` (integer)
+- `ok_files` (integer)
+- `error_files` (integer)
+- `missing_files` (integer)
+- `total_chunks` (integer)
+- `total_duration_s` (number)
+- `total_duration_hours` (number)
+- `total_size_bytes` (integer)
+- `embedding_model` (string or null)
+- `embedding_dim` (integer or null)
+- `roots` (list of string)
+- `formats` (map of integer)
+- `favorites_count` (integer)
+
+`LoopCandidateInfo`
+
+- `number` (integer): The suggestion's number, from 1, best first.
+- `start_s` (number)
+- `end_s` (number)
+- `duration_s` (number)
+- `score` (number): How cleanly the end joins the start, 0 to 1.
+- `period` (boolean): The length is the sound's own repetition period.
+
+`LoopFindResult`
+
+- `duration_s` (number): Length of the sound searched.
+- `sample_rate` (integer)
+- `candidates` (list of LoopCandidateInfo)
+- `reason` (string or null): Why there are none.
+
+`LoopWriteResult`
+
+- `destination` (string)
+- `file` (RenderedFile)
+- `start_s` (number): Where the loop starts, after snapping.
+- `end_s` (number): Where the loop ends, after snapping.
+- `duration_s` (number): The loop's length (head placement: one fade shorter).
+- `placement` ("pre" \| "post" \| "head"): The crossfade placement used (auto, or one without room, falls back).
+- `fade_ms` (number): The crossfade used (head placement: at most half).
+- `seam_score` (number): How smooth the wrap is, 0 to 1.
+- `in_library` (boolean): The destination is inside a library root, so `index_files` can index it.
+- `indexed` (IndexFilesResult or null): Set when the CLI indexed the outputs right away.
+
+`OutputFormat`
+
+- `format` (string): The value for `format`.
+- `label` (string)
+- `extension` (string)
+- `lossless` (boolean): Takes a bit depth; otherwise a bitrate.
+- `bit_depths` (list of integer): Allowed `bit_depth` values; 32 is float.
+- `bitrates_kbps` (list of integer): Allowed `bitrate_kbps` values.
+- `sample_rates` (list of integer): Allowed `sample_rate` values in Hz.
+
+`OutputFormatsResult`
+
+- `formats` (list of OutputFormat)
+- `default_bit_depth` (integer): Bit depth when the source has none (lossy) or it is unknown.
+- `default_bitrate_kbps` (integer)
+
+`PathEntry`
+
+- `file_id` (string)
+- `path` (string): The path as indexed (forward slashes).
+- `native_path` (string): The same path in this system's form, for a shell.
+- `exists` (boolean): Whether the file is on disk now.
+
+`PathsResult`
+
+- `count` (integer)
+- `paths` (list of PathEntry)
+
+`QueryResults`
+
+- `query` (string)
+- `offset` (integer)
+- `count` (integer)
+- `total` (integer): How many sounds match, before paging.
+- `results` (list of FullHit or CompactHit): Compact hits, or full hits when detail is set.
+
+`RenderedFile`
+
+- `source` (string)
+- `source_file_id` (string or null): Set when the source is in the library.
+- `target` (string or null): The file written; null when this one failed.
+- `duration_s` (number or null)
+- `sample_rate` (integer or null)
+- `error` (string or null): Why this file failed.
+
+`RootEntry`
+
+- `path` (string)
+- `available` (boolean): Whether the folder can be read now (a drive may be off).
+
+`RootsResult`
+
+- `roots` (list of RootEntry): The library roots after the change.
+- `changed` (boolean): False when the root was already there (add).
+- `removed_files` (integer): Indexed sounds dropped with the root (remove).
+- `indexing` (IndexStatus)
+- `warnings` (list of string)
+
+`SearchResult`
+
+- `mode` ("hybrid" \| "audio_only" \| "keyword_only")
+- `sort` ("relevance" \| "name_asc" \| "name_desc" \| "duration_asc" \| "duration_desc" \| "lufs_desc" \| "lufs_asc")
+- `searches` (list of QueryResults): One entry per query, in the order given.
+
+`SimilarResult`
+
+- `reference` (string)
+- `count` (integer)
+- `results` (list of FullHit or CompactHit): Compact hits, or full hits when detail is set.
+
+`SoundDetail`: Everything stored about one sound.
+
+- `file_id` (string)
+- `path` (string)
+- `filename` (string)
+- `root` (string)
+- `size_bytes` (integer)
+- `format` (string)
+- `duration_s` (number)
+- `sample_rate` (integer)
+- `channels` (integer)
+- `lufs_integrated` (number or null)
+- `peak_dbfs` (number)
+- `loop_score` (number or null)
+- `tags` (object)
+- `tags_summary` (string)
+- `search_text` (string)
+- `embedding_model` (string)
+- `status` (string): ok, error or missing.
+- `favorite` (boolean)
+- `user_tags` (list of string)
+- `note` (string)
+- `chunks` (list of ChunkInfo): The embedded analysis windows.
+
+`SplitCutInfo`
+
+- `at_s` (number): Where the cut is (the middle of its pause).
+- `pause_start_s` (number)
+- `pause_end_s` (number)
+- `state` ("cut" \| "joined" \| "merged" \| "manual"): cut: splits here; joined: joined by joins_s; merged: joined because a side is shorter than min_piece_ms; manual: from cuts_s.
+
+`SplitPiece`
+
+- `number` (integer): The piece's number, from 1.
+- `name` (string): The name its file gets, without extension.
+- `start_s` (number)
+- `end_s` (number)
+- `duration_s` (number)
+
+`SplitPlanResult`
+
+- `duration_s` (number): Length of the sound split.
+- `sample_rate` (integer)
+- `count` (integer): Pieces.
+- `pieces` (list of SplitPiece)
+- `cuts` (list of SplitCutInfo)
+
+`SplitWriteResult`
+
+- `destination` (string)
+- `count` (integer): Files written.
+- `files` (list of RenderedFile)
+- `pieces` (list of SplitPiece): The pieces written.
+- `in_library` (boolean): The destination is inside a library root, so `index_files` can index it.
+- `indexed` (IndexFilesResult or null): Set when the CLI indexed the outputs right away.
+
+`StatsResult`
+
+- `database_path` (string)
+- `stats` (LibraryStats)
+- `available_filters` (AvailableFilters): Values the filters can take.
+
+`StatusResult`
+
+- `roots` (list of RootEntry)
+- `indexing` (IndexStatus)
+- `files` (LibraryCounts)
+
+`UserDataEntry`
+
+- `file_id` (string)
+- `path` (string)
+- `favorite` (boolean)
+- `user_tags` (list of string)
+- `note` (string)
+
+`UserDataResult`
+
+- `count` (integer)
+- `sounds` (list of UserDataEntry): The sounds' user data after the change.
+
+`VariationFile`
+
+- `source` (string)
+- `source_file_id` (string or null): Set when the source is in the library.
+- `target` (string or null): The file written; null when this one failed.
+- `duration_s` (number or null)
+- `sample_rate` (integer or null)
+- `error` (string or null): Why this file failed.
+- `take` (integer): The take's number in the batch, from 1.
+- `semitones` (number): The take's overall pitch shift.
+- `length_ratio` (number): Take length / source length.
+- `level_db` (number): The take's level change.
+- `tilt_db` (number): The take's bright (+) or dark (-) tilt.
+- `attack_db` (number): The hit's level change against the body.
+- `timing_ms` (number): How far the body moved against the hit.
+
+`VariationsResult`
+
+- `destination` (string)
+- `seed` (integer): The batch seed; pass it again to make the same takes.
+- `count` (integer): Files written.
+- `files` (list of VariationFile)
+- `in_library` (boolean): The destination is inside a library root, so `index_files` can index it.
+- `indexed` (IndexFilesResult or null): Set when the CLI indexed the outputs right away.
+
+## Effect modules
+
+A chain file is JSON: `{"version": 1, "modules": [...], "output_gain_db": 0}`. Each module is `{"id": <any unique name>, "type": <type>, "version": <version>, "params": {...}}`, plus `"enabled": false` to bypass it. Modules run in list order. Leave out a parameter to use its default.
+
+Chain file fields:
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `version` | 1 |  | 1 |  |  |
+| `modules` | list of ModuleSpec |  |  |  |  |
+| `output_gain_db` | number | -90.0 to 6.0 | 0.0 |  |  |
+
+Module entry fields:
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `id` | string |  |  |  |  |
+| `type` | string |  |  |  |  |
+| `version` | integer | 1 to  |  |  |  |
+| `enabled` | boolean |  | true |  |  |
+| `params` | object |  |  |  |  |
+
+### `gain` (version 1, Level): Gain
+
+Raise or lower the level.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `gain_db` | number | -24.0 to 24.0 | 0.0 | dB | Raises or lowers the level by this many dB. Past 0 dBFS the result clips when it is saved; the Output meter shows it. |
+
+### `normalize` (version 1, Level): Normalize
+
+Scale so the highest peak lands on a target level.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `peak_dbfs` | number | -24.0 to 0.0 | -1.0 | dBFS | Scales the sound so its loudest peak lands exactly here. Around -1 dBFS leaves room for MP3 and Ogg encoding, which can push peaks up a little. |
+
+### `clipper` (version 2, Dynamics): Clipper
+
+Clip peaks relative to the sound's own peak; the knee sets how soft (0 is hard).
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `reduction_db` | number | 0.0 to 12.0 | 3.0 | dB | Shaves this much off the loudest peaks of the sound reaching the Clipper, so a few stray peaks no longer hold a Normalize after it down. More than a few dB on sustained sound starts to distort. |
+| `knee` | number | 0.0 to 1.0 | 0.5 |  | 0 is a hard clip at the threshold; higher values start bending earlier (up to 8 dB below it) for a rounder, less audible clip. |
+| `oversample` | boolean |  | true |  | Clips at four times the sample rate so its harmonics don't fold back as aliasing (audible on hard clips of bright sounds). Off is a fast draft for long files; the save dialog says so while it is off. |
+
+### `fades` (version 1, Shape): Fades
+
+Fade in at the start, out at the end.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `fade_in_ms` | number | 0.0 to 60000.0 | 0.0 | ms | Ramps the level up from silence over this long at the start of the sound reaching this module. |
+| `fade_out_ms` | number | 0.0 to 60000.0 | 0.0 | ms | Ramps the level down to silence over this long at the end of the sound reaching this module. |
+| `curve` | "cosine" \| "equal-power" \| "linear" | "cosine", "equal-power", "linear" | "cosine" |  | S-curve starts and ends gently; Fast attack rises quickly and holds the level up (equal power); Linear is a straight ramp. |
+
+### `reverse` (version 1, Shape): Reverse
+
+Play the sound backwards.
+
+No parameters.
+
+### `utility` (version 1, Shape): Utility
+
+DC offset, polarity, channel swap and stereo width (0% is mono).
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `dc_remove` | boolean |  | false |  | Centers the waveform on zero by removing a constant offset: avoids clicks at cuts and loop seams, and frees headroom. |
+| `invert_left` | boolean |  | false |  | Flips the left channel's polarity (on a mono file: the channel). Inverting one side of a stereo pair cancels what both sides share when summed to mono. |
+| `invert_right` | boolean |  | false |  | Flips the right channel's polarity. Both inverted sounds the same as none. |
+| `swap` | boolean |  | false |  | Mirrors the stereo image. |
+| `width_pct` | number | 0.0 to 200.0 | 100.0 | % | Stereo width: 100% leaves it as is, 0% folds it to mono, 200% doubles the difference between left and right. Stereo files only. |
+
+### `eq` (version 1, Tone): EQ
+
+Five-band equalizer: cuts, shelves and bells.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `hp` | CutBand |  | {"on": false, "freq_hz": 80.0, "slope": 24} |  |  |
+| `low` | ToneBand |  | {"on": false, "freq_hz": 120.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"} |  |  |
+| `mid` | BellBand |  | {"on": true, "freq_hz": 1200.0, "gain_db": 0.0, "q": 1.0} |  |  |
+| `high` | ToneBand |  | {"on": false, "freq_hz": 4500.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"} |  |  |
+| `lp` | CutBand |  | {"on": false, "freq_hz": 16000.0, "slope": 24} |  |  |
+
+`BellBand` fields:
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `on` | boolean |  | true |  |  |
+| `freq_hz` | number | 20.0 to 20000.0 | 1200.0 | Hz |  |
+| `gain_db` | number | -18.0 to 18.0 | 0.0 | dB |  |
+| `q` | number | 0.3 to 10.0 | 1.0 |  |  |
+
+`CutBand` fields:
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `on` | boolean |  | false |  |  |
+| `freq_hz` | number | 20.0 to 20000.0 | 80.0 | Hz |  |
+| `slope` | 12 \| 24 \| 36 \| 48 | 12, 24, 36, 48 | 24 |  |  |
+
+`ToneBand` fields:
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `on` | boolean |  | false |  |  |
+| `freq_hz` | number | 20.0 to 20000.0 | 1200.0 | Hz |  |
+| `gain_db` | number | -18.0 to 18.0 | 0.0 | dB |  |
+| `q` | number | 0.3 to 10.0 | 1.0 |  |  |
+| `type` | "shelf" \| "bell" | "shelf", "bell" | "shelf" |  |  |
+
+Presets (use their `params` as they are, or as a starting point):
+
+- De-Rumble: `{"mix_pct": 100.0, "hp": {"on": true, "freq_hz": 110.0, "slope": 24}, "low": {"on": true, "freq_hz": 120.0, "gain_db": -3.0, "q": 0.7071067811865476, "type": "shelf"}, "mid": {"on": true, "freq_hz": 1200.0, "gain_db": 0.0, "q": 1.0}, "high": {"on": false, "freq_hz": 4500.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"}, "lp": {"on": false, "freq_hz": 16000.0, "slope": 24}}`
+- Warm Ambience: `{"mix_pct": 100.0, "hp": {"on": true, "freq_hz": 60.0, "slope": 12}, "low": {"on": false, "freq_hz": 120.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"}, "mid": {"on": true, "freq_hz": 1200.0, "gain_db": 0.0, "q": 1.0}, "high": {"on": true, "freq_hz": 4500.0, "gain_db": -6.0, "q": 0.7071067811865476, "type": "shelf"}, "lp": {"on": true, "freq_hz": 2400.0, "slope": 12}}`
+- Radio Comms: `{"mix_pct": 100.0, "hp": {"on": true, "freq_hz": 420.0, "slope": 24}, "low": {"on": false, "freq_hz": 120.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"}, "mid": {"on": true, "freq_hz": 1400.0, "gain_db": 6.0, "q": 1.8}, "high": {"on": false, "freq_hz": 4500.0, "gain_db": 0.0, "q": 0.7071067811865476, "type": "shelf"}, "lp": {"on": true, "freq_hz": 3400.0, "slope": 24}}`
+
+### `pitch` (version 1, Creative): Pitch
+
+Shift the pitch without changing the length.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `semitones` | number | -24.0 to 24.0 | 0.0 | st | Shifts the pitch by this many semitones (12 is an octave) without changing the length. |
+| `cents` | number | -100.0 to 100.0 | 0.0 | ct | Fine pitch in cents (100 cents is a semitone), added to the semitones. |
+
+### `compressor` (version 1, Dynamics): Compressor
+
+Turn loud parts down to even out the dynamics; makeup gain brings the level back up.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `threshold_db` | number | -60.0 to 0.0 | -18.0 | dB | The level above which the sound is turned down. Lower values compress more of the sound. |
+| `ratio` | number | 1.0 to 20.0 | 4.0 | :1 | How strongly levels above the threshold are reduced: at 4:1, a level 8 dB over the threshold comes out 2 dB over it. 1:1 does nothing; 20:1 is close to limiting. |
+| `attack_ms` | number | 0.1 to 300.0 | 10.0 | ms | How quickly the gain comes down once the level goes over the threshold. Short attacks catch transients; longer ones let the start of each hit through. |
+| `release_ms` | number | 5.0 to 3000.0 | 100.0 | ms | How quickly the gain recovers once the level drops back under the threshold. Short releases can pump on sustained sound; long ones smooth it out. |
+| `knee_db` | number | 0.0 to 18.0 | 6.0 | dB | How gradually compression sets in around the threshold: 0 dB starts it abruptly at the threshold, wider knees ease into it over this many dB. |
+| `makeup_db` | number | 0.0 to 36.0 | 0.0 | dB | Raises the compressed sound by this much to win back the level the compression took away. |
+| `auto_makeup` | boolean |  | true |  | Raises the compressed sound by an amount worked out from the threshold, ratio and knee, so it stays about as loud as before. Turn it off to set Makeup by hand. |
+| `detection` | "rms" \| "peak" | "rms", "peak" | "rms" |  | How the level is measured. RMS follows the average loudness for smooth, even compression; Peak reacts to every peak for tighter control. |
+
+Presets (use their `params` as they are, or as a starting point):
+
+- Vocal smooth: `{"mix_pct": 100.0, "threshold_db": -24.0, "ratio": 3.0, "attack_ms": 25.0, "release_ms": 300.0, "knee_db": 9.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "rms"}`
+- Vocal fast: `{"mix_pct": 100.0, "threshold_db": -18.0, "ratio": 4.0, "attack_ms": 1.0, "release_ms": 60.0, "knee_db": 3.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "peak"}`
+- Punch: `{"mix_pct": 100.0, "threshold_db": -24.0, "ratio": 4.0, "attack_ms": 30.0, "release_ms": 120.0, "knee_db": 3.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "peak"}`
+- Sustain: `{"mix_pct": 100.0, "threshold_db": -40.0, "ratio": 6.0, "attack_ms": 0.5, "release_ms": 80.0, "knee_db": 6.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "peak"}`
+- Pumping: `{"mix_pct": 100.0, "threshold_db": -30.0, "ratio": 10.0, "attack_ms": 5.0, "release_ms": 180.0, "knee_db": 0.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "peak"}`
+- Parallel: `{"mix_pct": 40.0, "threshold_db": -36.0, "ratio": 10.0, "attack_ms": 1.0, "release_ms": 100.0, "knee_db": 0.0, "makeup_db": 0.0, "auto_makeup": true, "detection": "peak"}`
+
+### `de_esser` (version 1, Cleanup): De-esser
+
+Tame harsh, hissing high frequencies (sibilance) when they get loud.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `intensity_pct` | number | 0.0 to 100.0 | 50.0 | % | How readily harsh high frequencies are turned down. Raise it until the sharp sounds are tamed; 0% does nothing. |
+| `max_reduction_db` | number | 0.0 to 48.0 | 12.0 | dB | The most the high frequencies can be turned down. Lower values keep more of the sharpness on the loudest moments. |
+| `frequency_hz` | number | 500.0 to 8000.0 | 3000.0 | Hz | Where the reduced range starts: sound above this frequency is turned down, sound below it is left alone. At low sample rates the highest settings are out of reach and the highest one possible is used. |
+
+Presets (use their `params` as they are, or as a starting point):
+
+- Gentle: `{"mix_pct": 100.0, "intensity_pct": 30.0, "max_reduction_db": 6.0, "frequency_hz": 5000.0}`
+- Lower voice: `{"mix_pct": 100.0, "intensity_pct": 50.0, "max_reduction_db": 10.0, "frequency_hz": 4000.0}`
+- Higher voice: `{"mix_pct": 100.0, "intensity_pct": 50.0, "max_reduction_db": 10.0, "frequency_hz": 5500.0}`
+- Strong: `{"mix_pct": 100.0, "intensity_pct": 75.0, "max_reduction_db": 18.0, "frequency_hz": 4500.0}`
+
+### `gate` (version 1, Dynamics): Gate
+
+Turn quiet parts down or off: noise between sounds, tails, room spill.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `threshold_db` | number | -80.0 to 0.0 | -40.0 | dB | The level below which the sound is turned down. Raise it to cut more of the quiet parts. |
+| `ratio` | number | 1.0 to 20.0 | 10.0 | :1 | How steeply levels below the threshold are turned down: at 2:1, a level 5 dB under the threshold comes out 10 dB under it. Low ratios soften quiet parts (expansion), high ratios shut them off (gating). 1:1 does nothing. |
+| `range_db` | number | 0.0 to 80.0 | 40.0 | dB | The most the sound is turned down while the gate is closed. Small values only lower the quiet parts; large values silence them. |
+| `attack_ms` | number | 0.1 to 300.0 | 1.0 | ms | How quickly the gate opens once the level rises over the threshold. Short attacks keep the start of each hit; longer ones fade it in. |
+| `release_ms` | number | 5.0 to 3000.0 | 100.0 | ms | How quickly the gate closes once the level falls under the threshold. Short releases cut tails off; long ones let them ring out. |
+| `knee_db` | number | 0.0 to 18.0 | 6.0 | dB | How gradually the gate closes around the threshold: 0 dB switches abruptly at the threshold, wider knees ease in over this many dB. |
+
+Presets (use their `params` as they are, or as a starting point):
+
+- Gentle expander: `{"mix_pct": 100.0, "threshold_db": -50.0, "ratio": 2.0, "range_db": 12.0, "attack_ms": 2.0, "release_ms": 200.0, "knee_db": 6.0}`
+- Dialogue: `{"mix_pct": 100.0, "threshold_db": -45.0, "ratio": 4.0, "range_db": 20.0, "attack_ms": 1.0, "release_ms": 150.0, "knee_db": 6.0}`
+- Tight hits: `{"mix_pct": 100.0, "threshold_db": -30.0, "ratio": 20.0, "range_db": 60.0, "attack_ms": 0.1, "release_ms": 50.0, "knee_db": 0.0}`
+- Hard gate: `{"mix_pct": 100.0, "threshold_db": -40.0, "ratio": 20.0, "range_db": 80.0, "attack_ms": 0.5, "release_ms": 120.0, "knee_db": 0.0}`
+
+### `limiter` (version 1, Dynamics): Limiter
+
+Hold every peak under a ceiling; drive pushes the sound into it to make it louder.
+
+| Parameter | Type | Range or values | Default | Unit | What it does |
+|---|---|---|---|---|---|
+| `mix_pct` | number | 0.0 to 100.0 | 100.0 | % | How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in. |
+| `drive_db` | number | 0.0 to 24.0 | 0.0 | dB | Raises the sound by this much before it is limited, so more of it is held at the ceiling and it gets louder overall. 0 dB only catches the peaks above the ceiling. |
+| `ceiling_db` | number | -24.0 to 0.0 | -1.0 | dB | The highest peak level that comes out. Peaks that would pass it are turned down to it. |
+| `attack_ms` | number | 0.1 to 80.0 | 5.0 | ms | How far ahead the limiter looks for a peak, and how long it takes to turn the sound down before it. Short attacks keep transients sharp but can distort; longer ones are smoother. |
+| `release_ms` | number | 1.0 to 8000.0 | 50.0 | ms | How quickly the gain recovers after a peak. Short releases keep the sound loud but can distort or pump; long ones are smoother but hold the level down longer. |
+
+Presets (use their `params` as they are, or as a starting point):
+
+- Catch peaks: `{"mix_pct": 100.0, "drive_db": 0.0, "ceiling_db": -1.0, "attack_ms": 5.0, "release_ms": 50.0}`
+- Louder: `{"mix_pct": 100.0, "drive_db": 6.0, "ceiling_db": -1.0, "attack_ms": 5.0, "release_ms": 100.0}`
+- Loudest: `{"mix_pct": 100.0, "drive_db": 12.0, "ceiling_db": -1.0, "attack_ms": 2.0, "release_ms": 60.0}`
+- Smooth: `{"mix_pct": 100.0, "drive_db": 3.0, "ceiling_db": -1.0, "attack_ms": 20.0, "release_ms": 400.0}`

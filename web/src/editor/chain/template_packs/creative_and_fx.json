@@ -1,0 +1,1285 @@
+{
+  "schema_version": 1,
+  "category": "creative_and_fx",
+  "display_name": "Creative & FX",
+  "description": "Reverse swells, pitch transformations, stereo wideners, and spooky or playful character effects.",
+  "templates": [
+    {
+      "id": "fx-reverse-swell",
+      "name": "Reverse Swell In",
+      "description": "Flips your audio backward with a smooth ramp to create instant vacuum-suck risers and transition swells.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "reverse",
+        "swell",
+        "riser",
+        "transition"
+      ],
+      "keywords": [
+        "backward",
+        "suck in",
+        "reverse cymbal",
+        "whoosh rise",
+        "rewind"
+      ],
+      "use_cases": [
+        "Pre-drop risers",
+        "Magical transitions",
+        "Horror tension pulls"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "fade_in_ms",
+          "label": "Swell Length"
+        },
+        {
+          "module_index": 2,
+          "param": "peak_dbfs",
+          "label": "Peak Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 400.0,
+            "fade_out_ms": 20.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-reverse-ghost-tail",
+      "name": "Reverse Ghost Tail",
+      "description": "Reverses the clip, bathes it in eerie hall reverb, and reverses back for classic horror pre-echo whispers.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "reverse",
+        "ghost",
+        "horror",
+        "reverb"
+      ],
+      "keywords": [
+        "poltergeist",
+        "pre-echo",
+        "spooky voice",
+        "haunted",
+        "creepy whisper",
+        "reverse reverb"
+      ],
+      "use_cases": [
+        "Horror movie ghosts",
+        "Sci-fi mind voices",
+        "Dramatic title reveals"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Ghost Pull"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Ghost Level"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.2,
+            "extra_s": 3.5,
+            "room_size_pct": 84.0,
+            "decay_s": 2.8,
+            "damping_pct": 42.0,
+            "wet_db": -8.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-chipmunk-high",
+      "name": "Chipmunk High Voice",
+      "description": "Raises pitch by seven semitones with crisp brightness for playful, cartoon, or comedic sped-up voices.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "chipmunk",
+        "pitch",
+        "comedy",
+        "high"
+      ],
+      "keywords": [
+        "squirrel",
+        "cartoon",
+        "funny voice",
+        "high pitch",
+        "squeaky",
+        "meme"
+      ],
+      "use_cases": [
+        "Comedy skits",
+        "Meme edits",
+        "Animated character voices"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Pitch Up"
+        },
+        {
+          "module_index": 1,
+          "param": "high.gain_db",
+          "label": "Crispness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 7.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-monster-deep-growl",
+      "name": "Monster Deep Growl",
+      "description": "Drops pitch eight semitones with heavy bass boost and gritty clipping for beastly creature voices.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "monster",
+        "deep",
+        "pitch",
+        "creature"
+      ],
+      "keywords": [
+        "demon",
+        "ogre",
+        "beast",
+        "scary deep",
+        "giant",
+        "growl"
+      ],
+      "use_cases": [
+        "Monster dialogue",
+        "Halloween videos",
+        "Fantasy creature SFX"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Depth"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Growl Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -8.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 45.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 110.0,
+              "gain_db": 5.0,
+              "q": 0.9,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1400.0,
+              "gain_db": 2.5,
+              "q": 1.1
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 90.0,
+            "reduction_db": 4.0,
+            "knee": 0.35,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-haunting-pitch-down",
+      "name": "Haunting Pitch Down",
+      "description": "Unsettling four-semitone drop paired with dark reverb for eerie narration, nightmares, or cursed tapes.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "haunting",
+        "horror",
+        "pitch",
+        "dark"
+      ],
+      "keywords": [
+        "creepy",
+        "nightmare",
+        "spooky",
+        "cursed",
+        "slowed",
+        "sinister"
+      ],
+      "use_cases": [
+        "True-crime teasers",
+        "Horror storytelling",
+        "Creepy flashback audio"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Pitch Drop"
+        },
+        {
+          "module_index": 2,
+          "param": "decay_s",
+          "label": "Haunt Tail"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -4.0,
+            "cents": -15.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "lp": {
+              "on": true,
+              "freq_hz": 4800.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.5,
+            "extra_s": 5.0,
+            "room_size_pct": 88.0,
+            "decay_s": 4.2,
+            "damping_pct": 66.0,
+            "wet_db": -8.5,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-wide-stereo-expand",
+      "name": "Wide Stereo Expand",
+      "description": "Pushes stereo width to 175% with crisp high-end lift so pads, synths, and ambiences wrap around headphones.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "wide",
+        "stereo",
+        "expand",
+        "spatial"
+      ],
+      "keywords": [
+        "3d sound",
+        "headphones",
+        "big stereo",
+        "immersive",
+        "widen"
+      ],
+      "use_cases": [
+        "Ambient soundscapes",
+        "Synth pads",
+        "Immersive headphone intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 1,
+          "param": "high.gain_db",
+          "label": "Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 175.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-super-narrow-mono",
+      "name": "Super Narrow Mono",
+      "description": "Collapses wide stereo audio straight to dead center for dramatic contrast right before a wide drop.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "mono",
+        "narrow",
+        "contrast",
+        "utility"
+      ],
+      "keywords": [
+        "center",
+        "collapse",
+        "pre-drop",
+        "tight",
+        "vintage mono"
+      ],
+      "use_cases": [
+        "Pre-drop contrast",
+        "Vintage mono film look",
+        "Centering wide SFX"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-ethereal-angelic-shimmer",
+      "name": "Ethereal Angelic Shimmer",
+      "description": "Lifts pitch slightly with sparkling highs and a massive cathedral wash for heavenly, magical moments.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "ethereal",
+        "angelic",
+        "shimmer",
+        "magic"
+      ],
+      "keywords": [
+        "heavenly",
+        "fairy",
+        "magical",
+        "glowing",
+        "fantasy",
+        "sparkle"
+      ],
+      "use_cases": [
+        "Fantasy magic spells",
+        "Heavenly comedy cutaway",
+        "Dreamy reveals"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Shimmer Lift"
+        },
+        {
+          "module_index": 2,
+          "param": "decay_s",
+          "label": "Halo Tail"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 3.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 280.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 4.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.0,
+            "extra_s": 7.5,
+            "room_size_pct": 96.0,
+            "decay_s": 6.5,
+            "damping_pct": 18.0,
+            "wet_db": -7.0,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 150.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-villain-dark-cavern",
+      "name": "Villain Dark Cavern",
+      "description": "Menacing five-semitone voice drop echoing inside a cavernous lair for bosses, demons, and dark narrators.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "villain",
+        "dark",
+        "cavern",
+        "voice"
+      ],
+      "keywords": [
+        "boss voice",
+        "evil",
+        "supervillain",
+        "dark lord",
+        "scary",
+        "deep echo"
+      ],
+      "use_cases": [
+        "Gaming boss intros",
+        "Animated villains",
+        "Halloween trailers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Pitch Drop"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Lair Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -5.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 120.0,
+              "gain_db": 3.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": 2.5,
+              "q": 1.1
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.4,
+            "extra_s": 5.5,
+            "room_size_pct": 92.0,
+            "decay_s": 4.6,
+            "damping_pct": 58.0,
+            "wet_db": -9.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-time-slowed-dreamy",
+      "name": "Time-Slowed Dreamy",
+      "description": "Classic slowed-plus-reverb internet aesthetic dropping two semitones into a warm, nostalgic hall.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "slowed",
+        "reverb",
+        "dreamy",
+        "aesthetic"
+      ],
+      "keywords": [
+        "slowed + reverb",
+        "tiktok aesthetic",
+        "nostalgic",
+        "chill",
+        "late night",
+        "vibe"
+      ],
+      "use_cases": [
+        "Slowed + reverb edits",
+        "Late-night aesthetic reels",
+        "Emotional edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Slow Vibe"
+        },
+        {
+          "module_index": 2,
+          "param": "decay_s",
+          "label": "Reverb Wash"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -2.0,
+            "cents": -10.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "lp": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 6.0,
+            "room_size_pct": 88.0,
+            "decay_s": 5.0,
+            "damping_pct": 54.0,
+            "wet_db": -8.5,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 130.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-alien-scifi-pitch",
+      "name": "Alien Sci-Fi Pitch",
+      "description": "Unnatural high-shifted metallic timbre with narrow hollow mids for extraterrestrial or robot speech.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "alien",
+        "scifi",
+        "robot",
+        "pitch"
+      ],
+      "keywords": [
+        "extraterrestrial",
+        "ufo",
+        "creature",
+        "synth voice",
+        "weird",
+        "futuristic"
+      ],
+      "use_cases": [
+        "Sci-fi animations",
+        "Alien comms",
+        "Gaming character FX"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Alien Shift"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.freq_hz",
+          "label": "Metallic Tone"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 5.0,
+            "cents": 35.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 300.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1750.0,
+              "gain_db": 6.0,
+              "q": 3.5
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 3.0,
+            "knee": 0.25,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-underwater-ghost",
+      "name": "Underwater Ghost",
+      "description": "Deeply muffled, pitch-lowered voice adrift in a dark aquatic cavern for eerie submerged whispers.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "underwater",
+        "ghost",
+        "dark",
+        "horror"
+      ],
+      "keywords": [
+        "drowned",
+        "deep sea",
+        "ocean spirit",
+        "muffled eerie",
+        "spooky"
+      ],
+      "use_cases": [
+        "Horror water scenes",
+        "Dark fantasy whispers",
+        "Dream sequences"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Water Depth"
+        },
+        {
+          "module_index": 2,
+          "param": "decay_s",
+          "label": "Ghost Wash"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -3.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "lp": {
+              "on": true,
+              "freq_hz": 520.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.6,
+            "extra_s": 5.5,
+            "room_size_pct": 86.0,
+            "decay_s": 4.8,
+            "damping_pct": 82.0,
+            "wet_db": -7.5,
+            "seam_ms": 200.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-helium-comic-pitch",
+      "name": "Helium Comic Pitch",
+      "description": "Extreme twelve-semitone octave jump that turns any voice or sound effect into a tiny helium squeak.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "helium",
+        "comedy",
+        "pitch",
+        "tiny"
+      ],
+      "keywords": [
+        "balloon",
+        "octave up",
+        "tiny voice",
+        "funny",
+        "cartoon",
+        "prank"
+      ],
+      "use_cases": [
+        "Comedy YouTube skits",
+        "Meme soundbites",
+        "Tiny mascot voices"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Helium Pitch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 12.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 260.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-haunted-hallway-reverse",
+      "name": "Haunted Hallway Reverse",
+      "description": "Flips audio backward with a cold corridor ring-out so doors, notes, or breaths turn into creepy risers.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "reverse",
+        "haunted",
+        "hallway",
+        "horror"
+      ],
+      "keywords": [
+        "creepy riser",
+        "backward echo",
+        "thriller",
+        "corridor",
+        "suspense"
+      ],
+      "use_cases": [
+        "Horror transition cues",
+        "Creepy sound design",
+        "Mystery reveals"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Hallway Tail"
+        },
+        {
+          "module_index": 3,
+          "param": "fade_in_ms",
+          "label": "Swell In"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.2,
+            "extra_s": 4.0,
+            "room_size_pct": 74.0,
+            "decay_s": 3.2,
+            "damping_pct": 30.0,
+            "wet_db": -9.0,
+            "seam_ms": 120.0
+          }
+        },
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 350.0,
+            "fade_out_ms": 200.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-detuned-eerie-tape",
+      "name": "Detuned Eerie Tape",
+      "description": "Subtle off-pitch flat detuning (-38 cents) with narrow tape filtering for unsettling analog-horror vibes.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "detuned",
+        "eerie",
+        "analog-horror",
+        "tape"
+      ],
+      "keywords": [
+        "vhs horror",
+        "off pitch",
+        "creepy music",
+        "uncanny",
+        "cursed tape",
+        "found footage"
+      ],
+      "use_cases": [
+        "Analog horror videos",
+        "Found-footage clips",
+        "Psychological thriller cues"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "cents",
+          "label": "Detune"
+        },
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Tape Age"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": -38.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 4400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 2.5,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "fx-giant-booming-voice",
+      "name": "Giant Booming Voice",
+      "description": "Colossal six-semitone voice drop with massive sub weight and towering stone-hall echo for titans or gods.",
+      "category": "creative_and_fx",
+      "tags": [
+        "fx",
+        "giant",
+        "booming",
+        "epic",
+        "fantasy"
+      ],
+      "keywords": [
+        "titan",
+        "god voice",
+        "colossal",
+        "huge voice",
+        "deep reverb",
+        "dragon"
+      ],
+      "use_cases": [
+        "Fantasy movie gods",
+        "Game trailer titans",
+        "Epic narration gag"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Giant Size"
+        },
+        {
+          "module_index": 2,
+          "param": "decay_s",
+          "label": "Epic Echo"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -6.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 40.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 95.0,
+              "gain_db": 5.5,
+              "q": 0.8,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.6,
+            "extra_s": 6.5,
+            "room_size_pct": 98.0,
+            "decay_s": 5.5,
+            "damping_pct": 45.0,
+            "wet_db": -8.0,
+            "seam_ms": 200.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 110.0
+          }
+        }
+      ]
+    }
+  ]
+}

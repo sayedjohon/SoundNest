@@ -1,0 +1,2441 @@
+{
+  "schema_version": 1,
+  "category": "instruments_and_vocals",
+  "display_name": "Instruments & Vocals",
+  "description": "Ready-to-mix chains for singing vocals, guitars, piano, drums, bass, strings, and synths.",
+  "templates": [
+    {
+      "id": "inst-acoustic-guitar-shimmer",
+      "name": "Acoustic Guitar Shimmer",
+      "description": "Clears boxy body boom and lifts silky string sparkle with gentle studio chamber glue.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "guitar",
+        "acoustic",
+        "shimmer",
+        "clean"
+      ],
+      "keywords": [
+        "strumming",
+        "fingerstyle",
+        "folk guitar",
+        "bright acoustic",
+        "strings"
+      ],
+      "use_cases": [
+        "Acoustic cover songs",
+        "Indie vlog music",
+        "Singer-songwriter recordings"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "String Air"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Room Glow"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 220.0,
+              "gain_db": -2.5,
+              "q": 1.3,
+              "type": "bell"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 2.8,
+            "attack_ms": 15.0,
+            "release_ms": 120.0,
+            "knee_db": 7.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 1.8,
+            "room_size_pct": 48.0,
+            "decay_s": 1.2,
+            "damping_pct": 48.0,
+            "wet_db": -15.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-warm-piano-hall",
+      "name": "Warm Piano Hall",
+      "description": "Envelops upright or grand piano in a lush concert hall with rounded warmth and natural dynamics.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "piano",
+        "hall",
+        "warm",
+        "classical"
+      ],
+      "keywords": [
+        "grand piano",
+        "cinematic keys",
+        "ballad piano",
+        "felt piano",
+        "lush"
+      ],
+      "use_cases": [
+        "Emotional piano covers",
+        "Film score sketches",
+        "Wedding background"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Hall Runway"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Hall Mix"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 45.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 1.8,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 420.0,
+              "gain_db": -1.5,
+              "q": 1.3
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.0,
+            "attack_ms": 22.0,
+            "release_ms": 180.0,
+            "knee_db": 9.0,
+            "makeup_db": 1.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.4,
+            "extra_s": 3.4,
+            "room_size_pct": 78.0,
+            "decay_s": 2.6,
+            "damping_pct": 46.0,
+            "wet_db": -11.0,
+            "seam_ms": 150.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-electric-guitar-bite",
+      "name": "Electric Guitar Bite",
+      "description": "Tightens muddy low-end and adds crunchy midrange presence so rock and lead guitars cut through.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "guitar",
+        "electric",
+        "rock",
+        "bite"
+      ],
+      "keywords": [
+        "lead guitar",
+        "riff",
+        "crunch",
+        "amp tone",
+        "solo guitar"
+      ],
+      "use_cases": [
+        "Guitar riffs and solos",
+        "Rock intros",
+        "YouTube guitar demos"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Mid Bite"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Tube Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2200.0,
+              "gain_db": 3.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 3.0,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 12.0,
+            "release_ms": 90.0,
+            "knee_db": 5.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-slap-bass-punch",
+      "name": "Slap Bass Punch",
+      "description": "Locks low fundamentals tight while boosting percussive thumb-slap snap around 2.8 kHz.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "bass",
+        "slap",
+        "funk",
+        "punch"
+      ],
+      "keywords": [
+        "funk bass",
+        "bass guitar",
+        "thumb pop",
+        "groovy",
+        "tight bass"
+      ],
+      "use_cases": [
+        "Funk basslines",
+        "Groove loops",
+        "Bass guitar demos"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Low Punch"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Slap Snap"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 38.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 85.0,
+              "gain_db": 3.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 3.5,
+              "q": 1.3
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 4.5,
+            "attack_ms": 14.0,
+            "release_ms": 75.0,
+            "knee_db": 4.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-pop-singing-polish",
+      "name": "Pop Singing Vocal",
+      "description": "Modern, radio-ready singing chain with de-essing, forward brightness, smooth control, and airy plate.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "singing",
+        "pop",
+        "bright",
+        "polished"
+      ],
+      "keywords": [
+        "lead vocal",
+        "song vocal",
+        "studio vocal",
+        "cover song",
+        "radio pop"
+      ],
+      "use_cases": [
+        "Pop song covers",
+        "Lead vocals",
+        "Music video tracks"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Vocal Air"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Vocal Glue"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Plate Reverb"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 260.0,
+              "gain_db": -2.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 11000.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6800.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 6.0,
+            "release_ms": 85.0,
+            "knee_db": 5.0,
+            "makeup_db": 3.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.4,
+            "room_size_pct": 62.0,
+            "decay_s": 1.8,
+            "damping_pct": 35.0,
+            "wet_db": -14.0,
+            "seam_ms": 90.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 65.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-intimate-ballad",
+      "name": "Intimate Ballad Vocal",
+      "description": "Warm, breathy singing chain with soft optical leveling and a velvety dark plate bloom.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "ballad",
+        "warm",
+        "intimate",
+        "singing"
+      ],
+      "keywords": [
+        "acoustic singing",
+        "soft vocal",
+        "indie vocal",
+        "emotional",
+        "velvet"
+      ],
+      "use_cases": [
+        "Acoustic ballads",
+        "Indie folk covers",
+        "Soft vocal hooks"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Velvet Tail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 1.8,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 1.8,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6500.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.8,
+            "attack_ms": 12.0,
+            "release_ms": 220.0,
+            "knee_db": 12.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.2,
+            "extra_s": 3.0,
+            "room_size_pct": 68.0,
+            "decay_s": 2.3,
+            "damping_pct": 62.0,
+            "wet_db": -12.5,
+            "seam_ms": 120.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-rap-aggressive",
+      "name": "Rap Aggressive Vocal",
+      "description": "In-your-face hip-hop vocal chain with tight compression, soft-clip edge, and crystal consonant snap.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "rap",
+        "hiphop",
+        "punchy",
+        "forward"
+      ],
+      "keywords": [
+        "trap vocal",
+        "hip hop",
+        "aggressive",
+        "loud rap",
+        "crisp bars"
+      ],
+      "use_cases": [
+        "Rap verses",
+        "Freestyle clips",
+        "Hip-hop hooks"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Punch"
+        },
+        {
+          "module_index": 3,
+          "param": "reduction_db",
+          "label": "Edge Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 105.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": -3.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 3.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 60.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 6400.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 5.0,
+            "attack_ms": 3.0,
+            "release_ms": 60.0,
+            "knee_db": 4.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 60.0,
+            "reduction_db": 2.0,
+            "knee": 0.55,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-choir-cathedral-bloom",
+      "name": "Choir Cathedral Bloom",
+      "description": "Expands vocal harmonies and choirs into a wide, towering five-second cathedral wash.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "choir",
+        "cathedral",
+        "harmony",
+        "epic"
+      ],
+      "keywords": [
+        "gospel",
+        "backing vocals",
+        "heavenly",
+        "church choir",
+        "lush"
+      ],
+      "use_cases": [
+        "Choir recordings",
+        "Layered vocal harmonies",
+        "Cinematic swells"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Choir Width"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Cathedral Mix"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 130.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 145.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.0,
+            "extra_s": 6.0,
+            "room_size_pct": 94.0,
+            "decay_s": 5.0,
+            "damping_pct": 40.0,
+            "wet_db": -8.5,
+            "seam_ms": 200.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-cello-strings-warmth",
+      "name": "Cello Strings Warmth",
+      "description": "Enriches bowed strings with deep woody resonance, smooth bow sheen, and natural concert hall depth.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "cello",
+        "strings",
+        "warm",
+        "orchestral"
+      ],
+      "keywords": [
+        "violin",
+        "viola",
+        "string section",
+        "cinematic strings",
+        "bowed"
+      ],
+      "use_cases": [
+        "Cello/violin solos",
+        "Documentary scores",
+        "Emotional string beds"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Wood Body"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Concert Hall"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 55.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 160.0,
+              "gain_db": 2.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 950.0,
+              "gain_db": -1.5,
+              "q": 1.5
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8000.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.4,
+            "extra_s": 3.4,
+            "room_size_pct": 80.0,
+            "decay_s": 2.5,
+            "damping_pct": 48.0,
+            "wet_db": -11.5,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-brass-horn-punch",
+      "name": "Brass Horn Punch",
+      "description": "Gives trumpets, saxophones, and trailer brass bold midrange brassiness with controlled peak snap.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "brass",
+        "horns",
+        "punch",
+        "bold"
+      ],
+      "keywords": [
+        "trumpet",
+        "saxophone",
+        "trombone",
+        "trailer horn",
+        "big band"
+      ],
+      "use_cases": [
+        "Trailer brass hits",
+        "Jazz/funk horns",
+        "Sports hype stingers"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Brass Bite"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Horn Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1800.0,
+              "gain_db": 3.0,
+              "q": 1.1
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 14.0,
+            "release_ms": 95.0,
+            "knee_db": 5.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 2.0,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 75.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-synth-pad-widen",
+      "name": "Synth Pad Widen",
+      "description": "Spreads flat synth pads to 165% stereo width with airy sparkle and a smooth four-second tail.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "synth",
+        "pad",
+        "wide",
+        "ambient"
+      ],
+      "keywords": [
+        "synthesizer",
+        "lush pad",
+        "wide stereo",
+        "electronic",
+        "dreamy synth"
+      ],
+      "use_cases": [
+        "Electronic music beds",
+        "Sci-fi synth pads",
+        "Ambient intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Space Bloom"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 165.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.6,
+            "extra_s": 4.2,
+            "room_size_pct": 84.0,
+            "decay_s": 3.4,
+            "damping_pct": 44.0,
+            "wet_db": -10.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 110.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-ukulele-bright-crisp",
+      "name": "Ukulele Bright Crisp",
+      "description": "Makes ukulele and mandolin strums sunny, crisp, and buoyant with zero lower-mid mud.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "ukulele",
+        "bright",
+        "sunny",
+        "acoustic"
+      ],
+      "keywords": [
+        "mandolin",
+        "happy music",
+        "vlog uke",
+        "strumming",
+        "crisp acoustic"
+      ],
+      "use_cases": [
+        "Travel vlog music",
+        "Upbeat commercials",
+        "Ukulele covers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sun Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Strum Even"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 140.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -2.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 2.5,
+            "attack_ms": 14.0,
+            "release_ms": 95.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-drum-room-glue",
+      "name": "Acoustic Drum Room Glue",
+      "description": "Adds punchy studio-room snap and cohesive bus compression so live drum recordings sound huge.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "drums",
+        "room",
+        "glue",
+        "live"
+      ],
+      "keywords": [
+        "drum kit",
+        "live drums",
+        "studio room",
+        "rock drums",
+        "punchy kit"
+      ],
+      "use_cases": [
+        "Live drum recordings",
+        "Drum loop polish",
+        "Rock/indie tracks"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Kit Glue"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Drum Room"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 20.0,
+            "release_ms": 100.0,
+            "knee_db": 5.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.6,
+            "extra_s": 1.6,
+            "room_size_pct": 46.0,
+            "decay_s": 0.9,
+            "damping_pct": 45.0,
+            "wet_db": -14.0,
+            "seam_ms": 60.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-kick-sub-punch",
+      "name": "Kick Drum Sub Punch",
+      "description": "Boosts 60 Hz chest thump, cuts 350 Hz cardboard boxiness, and adds beater click for modern kicks.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "kick",
+        "drums",
+        "sub",
+        "punch"
+      ],
+      "keywords": [
+        "bass drum",
+        "thump",
+        "beater click",
+        "edm kick",
+        "hip hop kick"
+      ],
+      "use_cases": [
+        "Drum one-shots",
+        "Electronic/hip-hop kicks",
+        "Live kick rescue"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Sub Thump"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Punch Clip"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 32.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 60.0,
+              "gain_db": 4.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 350.0,
+              "gain_db": -4.0,
+              "q": 1.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 3800.0,
+              "gain_db": 2.5,
+              "q": 1.2,
+              "type": "bell"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 3.0,
+            "knee": 0.45,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.5,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-hihat-silky-tame",
+      "name": "Hi-Hat Silky Tame",
+      "description": "Smooths piercing cymbal and hi-hat sizzle with dynamic de-essing and gentle high-pass cleanup.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "hihat",
+        "cymbals",
+        "smooth",
+        "tame"
+      ],
+      "keywords": [
+        "harsh cymbals",
+        "overhead",
+        "shaker",
+        "tame highs",
+        "silky drums"
+      ],
+      "use_cases": [
+        "Harsh drum loops",
+        "Live drum overheads",
+        "Bright trap hi-hats"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Sizzle Tame"
+        },
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Low Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 400.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 4500.0,
+              "gain_db": -2.0,
+              "q": 1.6
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 7200.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-rhodes-vintage-warmth",
+      "name": "Rhodes Keys Vintage",
+      "description": "Warms electric pianos and organs with bell-like midrange body, soft saturation, and cozy room air.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "rhodes",
+        "keys",
+        "vintage",
+        "warm"
+      ],
+      "keywords": [
+        "electric piano",
+        "wurlitzer",
+        "neo soul",
+        "jazz keys",
+        "lofi piano"
+      ],
+      "use_cases": [
+        "Lo-fi and neo-soul beats",
+        "Jazz keys",
+        "Warm intro chords"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Tube Warmth"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Room Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 200.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 2.2,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 2.0,
+            "room_size_pct": 52.0,
+            "decay_s": 1.4,
+            "damping_pct": 60.0,
+            "wet_db": -14.0,
+            "seam_ms": 90.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-violin-solo-hall",
+      "name": "Violin Solo Hall",
+      "description": "Tames scratchy bow frequencies around 3 kHz while letting solo violin soar in a silky hall.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "violin",
+        "solo",
+        "hall",
+        "classical"
+      ],
+      "keywords": [
+        "fiddle",
+        "bowed string",
+        "concert solo",
+        "smooth violin",
+        "score"
+      ],
+      "use_cases": [
+        "Violin covers",
+        "Classical solos",
+        "Dramatic film cues"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Tame Scratch"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Hall Bloom"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3100.0,
+              "gain_db": -2.5,
+              "q": 2.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.5,
+            "extra_s": 3.6,
+            "room_size_pct": 82.0,
+            "decay_s": 2.8,
+            "damping_pct": 42.0,
+            "wet_db": -10.5,
+            "seam_ms": 150.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-lofi-guitar-chill",
+      "name": "Lo-Fi Guitar Chill",
+      "description": "Turns crisp guitar chords into mellow, slightly detuned bedroom lo-fi warmth with soft tape edges.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "guitar",
+        "lofi",
+        "chill",
+        "bedroom"
+      ],
+      "keywords": [
+        "chillhop guitar",
+        "aesthetic chords",
+        "indie lofi",
+        "warm guitar",
+        "study"
+      ],
+      "use_cases": [
+        "Lo-fi beat making",
+        "Chill vlog intros",
+        "Aesthetic Reels"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "cents",
+          "label": "Chill Detune"
+        },
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Warm Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": -14.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 240.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 4600.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 2.0,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.4,
+            "room_size_pct": 58.0,
+            "decay_s": 1.7,
+            "damping_pct": 68.0,
+            "wet_db": -12.0,
+            "seam_ms": 110.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-adlib-phone-echo",
+      "name": "Vocal Ad-Lib Echo",
+      "description": "Classic filtered telephone ad-lib sound with a wide space tail for hip-hop and pop backing throws.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "adlib",
+        "hiphop",
+        "echo",
+        "filter"
+      ],
+      "keywords": [
+        "backing throw",
+        "trap adlib",
+        "radio adlib",
+        "pop backing",
+        "echo throw"
+      ],
+      "use_cases": [
+        "Hip-hop ad-libs",
+        "Pop vocal throws",
+        "Hook accents"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Filter Tone"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Throw Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 450.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1700.0,
+              "gain_db": 3.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.8,
+            "extra_s": 2.8,
+            "room_size_pct": 74.0,
+            "decay_s": 2.1,
+            "damping_pct": 45.0,
+            "wet_db": -9.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 3.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-acapella-clean",
+      "name": "Acapella Clean Polish",
+      "description": "Isolates solo singing cleanly with gentle breath gating, smooth sibilance control, and natural hall bloom.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "acapella",
+        "solo",
+        "clean",
+        "singing"
+      ],
+      "keywords": [
+        "unaccompanied",
+        "pure voice",
+        "vocal cover",
+        "tik tok singing",
+        "clean"
+      ],
+      "use_cases": [
+        "Acapella vocal reels",
+        "Solo singing auditions",
+        "Vocal sample prep"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Room Gate"
+        },
+        {
+          "module_index": 4,
+          "param": "wet_db",
+          "label": "Hall Bloom"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -46.0,
+            "ratio": 3.5,
+            "range_db": 14.0,
+            "attack_ms": 6.0,
+            "release_ms": 220.0,
+            "knee_db": 8.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -2.0,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 50.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6800.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 130.0,
+            "knee_db": 7.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.4,
+            "room_size_pct": 62.0,
+            "decay_s": 1.7,
+            "damping_pct": 48.0,
+            "wet_db": -13.5,
+            "seam_ms": 100.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-808-sub-growl",
+      "name": "808 Sub Growl",
+      "description": "Adds upper-harmonic soft-clip grit so deep 808 basslines stay audible even on tiny phone speakers.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "808",
+        "sub",
+        "bass",
+        "trap"
+      ],
+      "keywords": [
+        "phone bass",
+        "hip hop 808",
+        "saturated sub",
+        "growl",
+        "punchy 808"
+      ],
+      "use_cases": [
+        "Trap/hip-hop beats",
+        "Bass-heavy Reels",
+        "808 one-shot design"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Sub Weight"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Growl Drive"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 28.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 55.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 4.0,
+            "knee": 0.4,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-flute-woodwind-air",
+      "name": "Flute Woodwind Air",
+      "description": "Removes breath rumble and adds silvery concert-hall float to flutes, clarinets, and whistles.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "flute",
+        "woodwind",
+        "airy",
+        "hall"
+      ],
+      "keywords": [
+        "clarinet",
+        "pan flute",
+        "whistle",
+        "breathy",
+        "celestial"
+      ],
+      "use_cases": [
+        "Fantasy music cues",
+        "Woodwind covers",
+        "Relaxing nature tracks"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Breath Air"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Hall Float"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.3,
+            "extra_s": 3.2,
+            "room_size_pct": 74.0,
+            "decay_s": 2.4,
+            "damping_pct": 38.0,
+            "wet_db": -11.0,
+            "seam_ms": 130.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-harp-pluck-dream",
+      "name": "Harp Pluck Dream",
+      "description": "Adds sparkling clarity and a four-second golden hall tail to harps, kalimbas, and plucked strings.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "harp",
+        "kalimba",
+        "pluck",
+        "dreamy"
+      ],
+      "keywords": [
+        "celesta",
+        "plucked",
+        "magical",
+        "fairy tale",
+        "lullaby"
+      ],
+      "use_cases": [
+        "Fantasy storytelling",
+        "Relaxing kalimba reels",
+        "Magical transition cues"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Dream Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Hall Sparkle"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 2.8,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.5,
+            "extra_s": 4.2,
+            "room_size_pct": 84.0,
+            "decay_s": 3.4,
+            "damping_pct": 28.0,
+            "wet_db": -9.5,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 135.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-drum-loop-lofi-crunch",
+      "name": "Drum Loop Lo-Fi Crunch",
+      "description": "Narrows and warms crisp drum loops with 5.5 kHz roll-off and gritty sampler-style soft clipping.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "drums",
+        "lofi",
+        "crunch",
+        "vintage"
+      ],
+      "keywords": [
+        "mpc",
+        "sp404",
+        "dusty drums",
+        "boom bap",
+        "retro beat"
+      ],
+      "use_cases": [
+        "Lo-fi hip-hop beats",
+        "Boom-bap loops",
+        "Vintage montage tracks"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Dusty Tone"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Sampler Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 120.0,
+              "gain_db": 2.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5500.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 80.0,
+            "reduction_db": 3.5,
+            "knee": 0.45,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 65.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 2.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "vocal-harmony-wide-soft",
+      "name": "Backing Harmony Soft",
+      "description": "Pushes backing vocals wide and velvety so harmonies wrap around the lead voice without clashing.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "vocal",
+        "harmony",
+        "backing",
+        "wide",
+        "soft"
+      ],
+      "keywords": [
+        "bgv",
+        "chorus stack",
+        "double vocal",
+        "wide vocals",
+        "smooth"
+      ],
+      "use_cases": [
+        "Chorus vocal stacks",
+        "Song backing harmonies",
+        "Duets"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Spread"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Soft Wash"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "gain_db": -2.5,
+              "q": 1.1
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 160.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.6,
+            "room_size_pct": 72.0,
+            "decay_s": 1.9,
+            "damping_pct": 52.0,
+            "wet_db": -10.0,
+            "seam_ms": 110.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "inst-bass-synth-fat",
+      "name": "Synth Bass Fat Mono",
+      "description": "Centers synth basslines strictly to mono with warm low-mid drive so drops hit hard on every speaker.",
+      "category": "instruments_and_vocals",
+      "tags": [
+        "instrument",
+        "synth",
+        "bass",
+        "mono",
+        "fat"
+      ],
+      "keywords": [
+        "reese bass",
+        "edm bass",
+        "analog synth",
+        "moog",
+        "club bass"
+      ],
+      "use_cases": [
+        "Electronic music drops",
+        "Synthwave tracks",
+        "Action trailer bass"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Sub Fatness"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Analog Drive"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 30.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 75.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 750.0,
+              "gain_db": 2.0,
+              "q": 1.2
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 3.0,
+            "knee": 0.65,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    }
+  ]
+}

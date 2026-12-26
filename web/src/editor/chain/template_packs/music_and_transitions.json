@@ -1,0 +1,1236 @@
+{
+  "schema_version": 1,
+  "category": "music_and_transitions",
+  "display_name": "Music & Transitions",
+  "description": "Voice-friendly background music beds, echo drops, ambient washes, and scene-change sweeps.",
+  "templates": [
+    {
+      "id": "music-outro-echo-drop",
+      "name": "Outro Echo Drop",
+      "description": "Lets a music clip end cleanly on a lush 4.5-second hall echo drop instead of an awkward hard cut.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "outro",
+        "echo",
+        "transition",
+        "drop"
+      ],
+      "keywords": [
+        "song ending",
+        "echo drop",
+        "beat end",
+        "smooth cut",
+        "youtube outro"
+      ],
+      "use_cases": [
+        "Music outro transitions",
+        "Podcast break bumpers",
+        "Vlog chapter ends"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Echo Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 20.0,
+            "fade_out_ms": 180.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.4,
+            "extra_s": 4.5,
+            "room_size_pct": 82.0,
+            "decay_s": 3.8,
+            "damping_pct": 44.0,
+            "wet_db": -8.5,
+            "seam_ms": 160.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-background-bed-duck",
+      "name": "Background Bed Duck",
+      "description": "Lowers level by 9 dB and scoops vocal frequencies (1–3.5 kHz) so narration glides effortlessly on top.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "ducking",
+        "background",
+        "bed",
+        "voiceover"
+      ],
+      "keywords": [
+        "under voice",
+        "carve voice",
+        "quiet music",
+        "bg music",
+        "youtube bed",
+        "podcast bed"
+      ],
+      "use_cases": [
+        "YouTube talking-head music",
+        "Podcast narration bed",
+        "Tutorial background"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "gain_db",
+          "label": "Bed Volume"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Voice Pocket"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 55.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2200.0,
+              "gain_db": -4.0,
+              "q": 0.9
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 3.0,
+            "attack_ms": 20.0,
+            "release_ms": 250.0,
+            "knee_db": 10.0,
+            "auto_makeup": false,
+            "makeup_db": 0.0,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -9.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-ambient-pad-wash",
+      "name": "Ambient Pad Wash",
+      "description": "Softens sharp attacks and bathes any music clip in a wide, dreamy six-second ambient cloud.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "ambient",
+        "wash",
+        "dreamy",
+        "pad"
+      ],
+      "keywords": [
+        "ethereal",
+        "cloud",
+        "floating",
+        "cinematic pad",
+        "b-roll",
+        "soft"
+      ],
+      "use_cases": [
+        "Slow-motion B-roll",
+        "Emotional montage",
+        "Dreamy scene transition"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Wash Level"
+        },
+        {
+          "module_index": 2,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 130.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.0,
+            "extra_s": 6.5,
+            "room_size_pct": 94.0,
+            "decay_s": 5.8,
+            "damping_pct": 52.0,
+            "wet_db": -7.0,
+            "seam_ms": 260.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 155.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 600.0,
+            "fade_out_ms": 1200.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-scene-transition-sweep",
+      "name": "Scene Transition Sweep",
+      "description": "Band-shaped, wide stereo swell with a smooth echo trail ideal for gliding from one scene to the next.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "transition",
+        "sweep",
+        "scene",
+        "swell"
+      ],
+      "keywords": [
+        "scene change",
+        "bridge",
+        "vlog cut",
+        "smooth shift",
+        "glide"
+      ],
+      "use_cases": [
+        "Vlog location changes",
+        "Documentary act breaks",
+        "Podcast chapter shifts"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "fade_in_ms",
+          "label": "Sweep In"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Trail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.2,
+            "extra_s": 3.8,
+            "room_size_pct": 80.0,
+            "decay_s": 3.0,
+            "damping_pct": 45.0,
+            "wet_db": -9.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 900.0,
+            "fade_out_ms": 350.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-lofi-study-bed",
+      "name": "Lo-Fi Study Music Bed",
+      "description": "Turns bright beats into a cozy, mellow lo-fi bed with rolled highs and soft warmth that stays out of your voice.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "lofi",
+        "study",
+        "chill",
+        "bed"
+      ],
+      "keywords": [
+        "chillhop",
+        "cozy",
+        "mellow",
+        "warm beat",
+        "background",
+        "relaxed"
+      ],
+      "use_cases": [
+        "Study-with-me videos",
+        "Coding tutorials",
+        "Chill lifestyle vlogs"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Mellow Cut"
+        },
+        {
+          "module_index": 2,
+          "param": "gain_db",
+          "label": "Bed Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2500.0,
+              "gain_db": -3.0,
+              "q": 1.0
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 50.0,
+            "reduction_db": 1.8,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -6.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-dreamy-flashback",
+      "name": "Dreamy Flashback Music",
+      "description": "Slightly detuned, filtered, and drenched in warm hall echo to signal a memory or dream sequence.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "flashback",
+        "dream",
+        "memory",
+        "nostalgic"
+      ],
+      "keywords": [
+        "memory scene",
+        "past",
+        "hazy",
+        "dream sequence",
+        "ethereal",
+        "emotional"
+      ],
+      "use_cases": [
+        "Flashback montages",
+        "Memory voiceover bed",
+        "Emotional story beats"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "cents",
+          "label": "Dream Detune"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Haze Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": -18.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 200.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 4800.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 5.5,
+            "room_size_pct": 88.0,
+            "decay_s": 4.8,
+            "damping_pct": 62.0,
+            "wet_db": -8.0,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-muffled-intro-build",
+      "name": "Muffled Intro Build",
+      "description": "Filters down a track's opening bars so it sounds muted before slamming into full clarity on your cut.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "intro",
+        "muffled",
+        "buildup",
+        "filter"
+      ],
+      "keywords": [
+        "beat drop intro",
+        "filtered intro",
+        "low pass",
+        "hype start",
+        "tiktok intro"
+      ],
+      "use_cases": [
+        "YouTube hook intros",
+        "Beat-drop reveals",
+        "Sports hype openers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Filter Open"
+        },
+        {
+          "module_index": 1,
+          "param": "fade_in_ms",
+          "label": "Build Rise"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 900.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 800.0,
+            "fade_out_ms": 30.0,
+            "curve": "equal-power"
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-warm-background-cushion",
+      "name": "Warm Background Cushion",
+      "description": "Gently tucks loud music underneath speech with warm lows, softened highs, and smooth dynamic control.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "warm",
+        "cushion",
+        "bed",
+        "soft"
+      ],
+      "keywords": [
+        "soft bed",
+        "tutorial music",
+        "calm background",
+        "gentle music",
+        "underneath"
+      ],
+      "use_cases": [
+        "Explainer videos",
+        "Corporate presentations",
+        "Calm tutorials"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "gain_db",
+          "label": "Level"
+        },
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Soften Highs"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -6.5
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": 1.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": -2.5,
+              "q": 1.0
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-mono-safe-bed",
+      "name": "Mono-Safe Music Bed",
+      "description": "Tightens overly wide stereo tracks so background music translates cleanly on single-speaker phones.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "mono",
+        "safe",
+        "mobile",
+        "bed"
+      ],
+      "keywords": [
+        "phone speaker",
+        "narrow stereo",
+        "no phase issue",
+        "social bed",
+        "tight"
+      ],
+      "use_cases": [
+        "Mobile-first Shorts/Reels",
+        "Podcast beds",
+        "Mono venue playback"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 1,
+          "param": "gain_db",
+          "label": "Bed Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 60.0
+          }
+        },
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -6.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-tension-fade-out",
+      "name": "Tension Fade Out",
+      "description": "Slowly drains a music cue into a dark six-second cavern tail for ominous cliffhangers.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "tension",
+        "fade",
+        "dark",
+        "cliffhanger"
+      ],
+      "keywords": [
+        "suspense end",
+        "ominous",
+        "horror outro",
+        "thriller",
+        "dark fade"
+      ],
+      "use_cases": [
+        "True-crime episodes",
+        "Thriller cliffhangers",
+        "Mystery reveals"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "fade_out_ms",
+          "label": "Fade Time"
+        },
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Dark Tail"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "lp": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.8,
+            "extra_s": 6.5,
+            "room_size_pct": 94.0,
+            "decay_s": 5.6,
+            "damping_pct": 74.0,
+            "wet_db": -8.0,
+            "seam_ms": 250.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 20.0,
+            "fade_out_ms": 2200.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-podcast-intro-bed",
+      "name": "Podcast Intro Bed",
+      "description": "Polishes a theme track with smooth intro rise, steady compression, and a -1.5 dB ceiling ready for hosts.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "podcast",
+        "intro",
+        "theme",
+        "polish"
+      ],
+      "keywords": [
+        "show opener",
+        "jingle",
+        "theme song",
+        "broadcast intro",
+        "host bed"
+      ],
+      "use_cases": [
+        "Podcast show openers",
+        "Radio segment intros",
+        "YouTube channel themes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "fade_in_ms",
+          "label": "Intro Rise"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Glue"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 400.0,
+            "fade_out_ms": 1200.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.5,
+            "attack_ms": 15.0,
+            "release_ms": 140.0,
+            "knee_db": 8.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-emotional-swell-out",
+      "name": "Emotional Swell Out",
+      "description": "Lifts high-end air and expands into a lush seven-second hall decay for heartfelt climaxes.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "emotional",
+        "swell",
+        "lush",
+        "outro"
+      ],
+      "keywords": [
+        "piano outro",
+        "strings",
+        "heartfelt",
+        "wedding",
+        "cinematic",
+        "uplifting"
+      ],
+      "use_cases": [
+        "Wedding films",
+        "Emotional documentary endings",
+        "Piano/string outros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "decay_s",
+          "label": "Hall Bloom"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Tail Window"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.0,
+            "extra_s": 7.0,
+            "room_size_pct": 90.0,
+            "decay_s": 6.2,
+            "damping_pct": 40.0,
+            "wet_db": -8.0,
+            "seam_ms": 260.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 135.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-wide-cinema-score",
+      "name": "Wide Cinema Score",
+      "description": "Opens up film music with expansive stereo width, deep sub sheen, and gentle bus glue.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "cinema",
+        "wide",
+        "score",
+        "orchestral"
+      ],
+      "keywords": [
+        "widescreen",
+        "epic music",
+        "movie soundtrack",
+        "big stereo",
+        "lush"
+      ],
+      "use_cases": [
+        "Film scores",
+        "Travel film montages",
+        "Drone footage music"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sheen"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 75.0,
+              "gain_db": 1.8,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 11000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 145.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 2.0,
+            "attack_ms": 25.0,
+            "release_ms": 180.0,
+            "knee_db": 8.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-bright-pop-stinger",
+      "name": "Bright Pop Stinger",
+      "description": "Crisp, punchy sparkle and tight peak limiting that makes short channel jingles leap off the screen.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "stinger",
+        "pop",
+        "bright",
+        "jingle"
+      ],
+      "keywords": [
+        "youtube bumper",
+        "energetic",
+        "logo sting",
+        "crisp",
+        "upbeat"
+      ],
+      "use_cases": [
+        "YouTube channel bumpers",
+        "Ad jingles",
+        "Transition stingers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Punch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 60.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 55.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-distant-party-bed",
+      "name": "Distant Party Music",
+      "description": "Pushes a dance or pop song far into the background with soft highs and room spill for dialogue scenes.",
+      "category": "music_and_transitions",
+      "tags": [
+        "music",
+        "party",
+        "distant",
+        "background",
+        "scene"
+      ],
+      "keywords": [
+        "cafe music",
+        "bar background",
+        "restaurant",
+        "ambient song",
+        "diegetic"
+      ],
+      "use_cases": [
+        "Cafe dialogue scenes",
+        "House party background",
+        "Realistic diegetic music"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "gain_db",
+          "label": "Distance Vol"
+        },
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Air Loss"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -10.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 1.8,
+            "room_size_pct": 52.0,
+            "decay_s": 1.4,
+            "damping_pct": 68.0,
+            "wet_db": -10.5,
+            "seam_ms": 100.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    }
+  ]
+}

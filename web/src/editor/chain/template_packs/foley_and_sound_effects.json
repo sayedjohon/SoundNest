@@ -1,0 +1,2402 @@
+{
+  "schema_version": 1,
+  "category": "foley_and_sound_effects",
+  "display_name": "Foley & Sound Effects",
+  "description": "UI clicks, pops, footsteps, weather beds, household foley, and crisp everyday sound effects.",
+  "templates": [
+    {
+      "id": "foley-ui-click-crisp",
+      "name": "Crisp UI Click",
+      "description": "Tightens and brightens button clicks so app taps and menu selections feel snappy and modern.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "ui",
+        "click",
+        "button",
+        "crisp"
+      ],
+      "keywords": [
+        "app tap",
+        "menu select",
+        "mouse click",
+        "interface",
+        "ui sound"
+      ],
+      "use_cases": [
+        "Mobile app demos",
+        "YouTube tutorial overlays",
+        "Screen recordings"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Click Snap"
+        },
+        {
+          "module_index": 2,
+          "param": "fade_out_ms",
+          "label": "Tail Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 220.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 3.5,
+              "q": 1.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 16000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 4.0,
+            "attack_ms": 1.5,
+            "release_ms": 35.0,
+            "knee_db": 3.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 2.0,
+            "fade_out_ms": 18.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-app-notify-chime",
+      "name": "App Notification Chime",
+      "description": "Polishes short alert chimes with airy sparkle and a gentle room tail that never pierces ears.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "notification",
+        "chime",
+        "alert",
+        "ui"
+      ],
+      "keywords": [
+        "phone ding",
+        "message alert",
+        "text notification",
+        "bell alert",
+        "app chime"
+      ],
+      "use_cases": [
+        "On-screen message popups",
+        "Podcast sponsor cues",
+        "Product demos"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Room Tail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": 2.0,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.45,
+            "extra_s": 1.2,
+            "room_size_pct": 35.0,
+            "decay_s": 0.7,
+            "damping_pct": 45.0,
+            "wet_db": -14.0,
+            "seam_ms": 25.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 2.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-bubble-pop-bright",
+      "name": "Bright Bubble Pop",
+      "description": "Adds playful pitch lift and crisp punch to short pop sounds for captions, stickers, and graphics.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "pop",
+        "bubble",
+        "cute",
+        "motion"
+      ],
+      "keywords": [
+        "caption pop",
+        "sticker pop",
+        "icon appear",
+        "bloop",
+        "shorts sfx"
+      ],
+      "use_cases": [
+        "YouTube Shorts captions",
+        "Motion graphic reveals",
+        "Explainer animations"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Pop Pitch"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Punch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 2.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 150.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1400.0,
+              "gain_db": 3.0,
+              "q": 1.8
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 60.0,
+            "reduction_db": 2.5,
+            "knee": 0.4,
+            "oversample": true
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-swipe-whoosh-fast",
+      "name": "Fast Swipe Whoosh",
+      "description": "Shapes quick airy swipe transitions with clean stereo width and zero muddy low-end thump.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "whoosh",
+        "swipe",
+        "transition",
+        "fast"
+      ],
+      "keywords": [
+        "whip pan",
+        "slide sound",
+        "video transition",
+        "fast swoosh",
+        "reel cut"
+      ],
+      "use_cases": [
+        "B-roll whip-pan cuts",
+        "Text slide-in transitions",
+        "Reel editing"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Low Cut"
+        },
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2200.0,
+              "gain_db": 2.5,
+              "q": 1.1
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 15000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 135.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 20.0,
+            "fade_out_ms": 40.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.5,
+            "attack_ms": 3.0,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-whoosh-cinematic-deep",
+      "name": "Deep Cinematic Whoosh",
+      "description": "Drops whooshes four semitones with sub punch and wide hall bloom for dramatic flybys and logos.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "whoosh",
+        "cinematic",
+        "deep",
+        "trailer"
+      ],
+      "keywords": [
+        "trailer whoosh",
+        "bass flyby",
+        "logo reveal",
+        "heavy sweep",
+        "deep swoosh"
+      ],
+      "use_cases": [
+        "Title card reveals",
+        "Trailer scene changes",
+        "Documentary transitions"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Sub Weight"
+        },
+        {
+          "module_index": 1,
+          "param": "low.gain_db",
+          "label": "Bass Boom"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Hall Bloom"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -4.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 38.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 95.0,
+              "gain_db": 4.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 450.0,
+              "gain_db": -2.5,
+              "q": 1.3
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 11000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 150.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 2.4,
+            "room_size_pct": 80.0,
+            "decay_s": 1.8,
+            "damping_pct": 55.0,
+            "wet_db": -12.0,
+            "seam_ms": 60.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 180.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-footsteps-wood-floor",
+      "name": "Wood Floor Footsteps",
+      "description": "Warms hollow wooden floorboards and adds believable small-room air to indoor walking foley.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "footsteps",
+        "wood",
+        "indoor",
+        "steps"
+      ],
+      "keywords": [
+        "floorboard steps",
+        "house walk",
+        "creaky floor",
+        "interior foley",
+        "wood"
+      ],
+      "use_cases": [
+        "Short film scenes",
+        "Horror hallway tension",
+        "Audio drama foley"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Wood Thump"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Room Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 160.0,
+              "gain_db": 2.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": 1.5,
+              "q": 1.5
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 12500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 3.0,
+            "attack_ms": 8.0,
+            "release_ms": 90.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.35,
+            "extra_s": 1.1,
+            "room_size_pct": 28.0,
+            "decay_s": 0.55,
+            "damping_pct": 60.0,
+            "wet_db": -16.0,
+            "seam_ms": 30.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-footsteps-gravel-path",
+      "name": "Gravel Path Footsteps",
+      "description": "Controls crunchy outdoor stones so walking on dirt or gravel sounds crisp without piercing hiss.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "footsteps",
+        "gravel",
+        "outdoor",
+        "crunch"
+      ],
+      "keywords": [
+        "dirt path",
+        "stone crunch",
+        "hiking steps",
+        "trail foley",
+        "gravel walk"
+      ],
+      "use_cases": [
+        "Outdoor vlog B-roll",
+        "Thriller chase scenes",
+        "Game audio layering"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Grit Control"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Harsh Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 200.0,
+              "gain_db": 2.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3800.0,
+              "gain_db": -2.5,
+              "q": 2.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8000.0,
+              "gain_db": 1.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 14000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 85.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 5800.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 3.5,
+            "attack_ms": 6.0,
+            "release_ms": 110.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -3.0,
+            "attack_ms": 2.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-footsteps-concrete-hall",
+      "name": "Concrete Hall Footsteps",
+      "description": "Sharpens hard heel strikes and places footsteps inside a cold echoing parking garage or corridor.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "footsteps",
+        "concrete",
+        "hallway",
+        "echo"
+      ],
+      "keywords": [
+        "heel click",
+        "garage echo",
+        "tunnel walk",
+        "concrete steps",
+        "corridor"
+      ],
+      "use_cases": [
+        "Action thriller scenes",
+        "Mystery podcasts",
+        "Urban film edits"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Heel Tap"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Hall Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2100.0,
+              "gain_db": 3.0,
+              "q": 1.6
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "gain_db": 1.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 14500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.4,
+            "room_size_pct": 72.0,
+            "decay_s": 1.6,
+            "damping_pct": 35.0,
+            "wet_db": -10.0,
+            "seam_ms": 40.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.5,
+            "attack_ms": 2.0,
+            "release_ms": 140.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-footsteps-stealth-soft",
+      "name": "Stealth Soft Footsteps",
+      "description": "Softens sharp sole clicks and lowers loudness for hushed, creeping tiptoe movement.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "footsteps",
+        "stealth",
+        "quiet",
+        "sneak"
+      ],
+      "keywords": [
+        "tiptoe",
+        "sneaking",
+        "quiet walk",
+        "soft steps",
+        "suspense"
+      ],
+      "use_cases": [
+        "Stealth game sound design",
+        "Suspenseful film scenes",
+        "Audio stories"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Softness"
+        },
+        {
+          "module_index": 2,
+          "param": "gain_db",
+          "label": "Level Trim"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 80.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 150.0,
+              "gain_db": 2.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": -3.5,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6800.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 4.0,
+            "attack_ms": 2.0,
+            "release_ms": 120.0,
+            "knee_db": 8.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -5.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -9.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-glass-shatter-polish",
+      "name": "Glass Shatter Polish",
+      "description": "Keeps shattering glass bright and explosive while taming ear-piercing shard spikes.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "glass",
+        "shatter",
+        "crash",
+        "impact"
+      ],
+      "keywords": [
+        "breaking glass",
+        "window smash",
+        "bottle break",
+        "glass crash",
+        "shards"
+      ],
+      "use_cases": [
+        "Action scene impacts",
+        "Dramatic meme edits",
+        "Thriller foley"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Piercing Tame"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Crash Density"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 140.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "gain_db": -3.0,
+              "q": 2.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 65.0,
+            "max_reduction_db": 10.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 3.0,
+            "knee": 0.3,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.7,
+            "extra_s": 1.8,
+            "room_size_pct": 55.0,
+            "decay_s": 1.1,
+            "damping_pct": 40.0,
+            "wet_db": -12.0,
+            "seam_ms": 30.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-rain-ambience-bed",
+      "name": "Rain Ambience Bed",
+      "description": "Shapes a smooth, wide rainfall bed with softened highs that sits comfortably behind voices or music.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "rain",
+        "ambience",
+        "weather",
+        "bed"
+      ],
+      "keywords": [
+        "rain sound",
+        "rainy background",
+        "storm bed",
+        "soft rain",
+        "sleep rain"
+      ],
+      "use_cases": [
+        "Lo-fi study videos",
+        "Sleep and focus streams",
+        "Moody film scenes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Rain Softness"
+        },
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Spread"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 220.0,
+              "gain_db": 1.5,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1800.0,
+              "gain_db": -2.5,
+              "q": 1.0
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 11500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 145.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 1200.0,
+            "fade_out_ms": 1500.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-water-splash-close",
+      "name": "Close Water Splash",
+      "description": "Balances heavy water splashes with clear droplet sparkle and controlled peak punch.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "water",
+        "splash",
+        "liquid",
+        "nature"
+      ],
+      "keywords": [
+        "pool jump",
+        "pour water",
+        "wave hit",
+        "liquid sfx",
+        "droplet"
+      ],
+      "use_cases": [
+        "Travel vlogs",
+        "Cooking and drink ads",
+        "Nature documentaries"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Splash Weight"
+        },
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Droplet Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 80.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 2.5,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": -2.0,
+              "q": 1.8
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 15500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 85.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 4.0,
+            "release_ms": 120.0,
+            "knee_db": 5.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 120.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 2.0,
+            "release_ms": 110.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-wind-howl-outdoor",
+      "name": "Outdoor Wind Howl",
+      "description": "Cleans muddy mic rumble while giving outdoor wind a wide, cinematic mountain sweep.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "wind",
+        "outdoor",
+        "ambience",
+        "weather"
+      ],
+      "keywords": [
+        "desert wind",
+        "mountain breeze",
+        "storm wind",
+        "ambient wind",
+        "howl"
+      ],
+      "use_cases": [
+        "Landscape drone footage",
+        "Survival stories",
+        "Horror ambience"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Howl Focus"
+        },
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Wind Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": -2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 720.0,
+              "gain_db": 2.5,
+              "q": 1.6
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 165.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 2.5,
+            "attack_ms": 40.0,
+            "release_ms": 450.0,
+            "knee_db": 10.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -7.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-cafe-crowd-murmur",
+      "name": "Cafe Crowd Murmur",
+      "description": "Scoops speech frequencies so busy coffee-shop chatter sits naturally behind narration.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "cafe",
+        "crowd",
+        "murmur",
+        "ambience"
+      ],
+      "keywords": [
+        "coffee shop",
+        "restaurant walla",
+        "background chatter",
+        "room tone",
+        "cozy"
+      ],
+      "use_cases": [
+        "Storytime podcasts",
+        "Cozy vlog intros",
+        "Remote work videos"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Voice Pocket"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Distance"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 140.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1600.0,
+              "gain_db": -4.0,
+              "q": 0.9
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 3.0,
+            "attack_ms": 25.0,
+            "release_ms": 300.0,
+            "knee_db": 8.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 130.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -10.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-keyboard-mech-clack",
+      "name": "Mechanical Keyboard Clack",
+      "description": "Sharpens satisfying mechanical switch clicks and thock while gating out desk room hiss.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "keyboard",
+        "typing",
+        "mechanical",
+        "asmr"
+      ],
+      "keywords": [
+        "typing sound",
+        "key clack",
+        "thock",
+        "switch test",
+        "coding sound"
+      ],
+      "use_cases": [
+        "Tech review sound tests",
+        "Desk setup videos",
+        "Typing ASMR reels"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Room Gate"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.gain_db",
+          "label": "Clack Bite"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -48.0,
+            "ratio": 4.0,
+            "range_db": 18.0,
+            "attack_ms": 2.0,
+            "release_ms": 90.0,
+            "knee_db": 4.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": 2.0,
+              "q": 1.3,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "gain_db": 2.5,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 14000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 85.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 3.0,
+            "release_ms": 55.0,
+            "knee_db": 4.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.5,
+            "attack_ms": 1.5,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-vintage-typewriter",
+      "name": "Vintage Typewriter Snap",
+      "description": "Gives mechanical typing and carriage returns dry, crisp mid-focused punch for text-on-screen edits.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "typewriter",
+        "vintage",
+        "text",
+        "crisp"
+      ],
+      "keywords": [
+        "typing text",
+        "old keys",
+        "subtitle sfx",
+        "journalism",
+        "retro typing"
+      ],
+      "use_cases": [
+        "Documentary date stamps",
+        "Story title typing",
+        "Mystery case files"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Key Snap"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Vintage Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 280.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "gain_db": 4.0,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 2.5,
+            "knee": 0.4,
+            "oversample": true
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-camera-shutter-snap",
+      "name": "Camera Shutter Snap",
+      "description": "Makes DSLR shutter clicks crisp and punchy for freeze-frame photo flashes in video edits.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "camera",
+        "shutter",
+        "photo",
+        "snap"
+      ],
+      "keywords": [
+        "photo flash",
+        "freeze frame",
+        "dslr click",
+        "snapshot",
+        "picture sfx"
+      ],
+      "use_cases": [
+        "Photo freeze-frame cuts",
+        "Travel montage transitions",
+        "Social media hooks"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Click Bite"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Tightness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3800.0,
+              "gain_db": 3.5,
+              "q": 1.3
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 5.0,
+            "attack_ms": 8.0,
+            "release_ms": 40.0,
+            "knee_db": 3.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-retro-8bit-coin",
+      "name": "Retro 8-Bit Coin",
+      "description": "Pitches chimes up into a punchy, mono arcade-style pickup sound for points, likes, and badges.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "retro",
+        "8bit",
+        "coin",
+        "arcade"
+      ],
+      "keywords": [
+        "video game",
+        "pickup",
+        "pixel sfx",
+        "score",
+        "mario style",
+        "ding"
+      ],
+      "use_cases": [
+        "Gaming highlight counters",
+        "YouTube subscribe popups",
+        "Pixel art animations"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Coin Pitch"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Arcade Crunch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 5.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 450.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 4.0,
+              "q": 1.5
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 4.0,
+            "knee": 0.15,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-engine-vehicle-rumble",
+      "name": "Engine Vehicle Rumble",
+      "description": "Thickens car motors and revs with controlled sub-bass weight and gritty exhaust midrange.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "engine",
+        "car",
+        "rumble",
+        "vehicle"
+      ],
+      "keywords": [
+        "motor",
+        "exhaust",
+        "motorcycle",
+        "driving",
+        "revving",
+        "automotive"
+      ],
+      "use_cases": [
+        "Car review B-roll",
+        "Racing edits",
+        "Road-trip vlogs"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Engine Bass"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Exhaust Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 35.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 85.0,
+              "gain_db": 4.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 650.0,
+              "gain_db": 2.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 3.0,
+            "knee": 0.5,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 3.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-clock-tick-tension",
+      "name": "Clock Tick Tension",
+      "description": "Isolates crisp wooden clock ticks with a tight room reflection to heighten countdown suspense.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "clock",
+        "tick",
+        "countdown",
+        "tension"
+      ],
+      "keywords": [
+        "timer",
+        "stopwatch",
+        "ticking",
+        "suspense",
+        "deadline",
+        "quiz"
+      ],
+      "use_cases": [
+        "Challenge countdowns",
+        "Thriller suspense edits",
+        "Quiz timers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Silence Gaps"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Room Ring"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -44.0,
+            "ratio": 6.0,
+            "range_db": 24.0,
+            "attack_ms": 1.0,
+            "release_ms": 60.0,
+            "knee_db": 4.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 320.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2900.0,
+              "gain_db": 3.0,
+              "q": 1.5
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.4,
+            "extra_s": 1.0,
+            "room_size_pct": 38.0,
+            "decay_s": 0.5,
+            "damping_pct": 45.0,
+            "wet_db": -14.0,
+            "seam_ms": 40.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-paper-cloth-rustle",
+      "name": "Paper Cloth Rustle",
+      "description": "Cleans low mic handling rumble and brings out delicate, tactile page turns and fabric movement.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "paper",
+        "cloth",
+        "rustle",
+        "tactile"
+      ],
+      "keywords": [
+        "page turn",
+        "book flip",
+        "fabric",
+        "clothes",
+        "unboxing",
+        "asmr"
+      ],
+      "use_cases": [
+        "Product unboxings",
+        "Book/journal reels",
+        "Film cloth foley"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Rumble Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Crisp Texture"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": -1.5,
+              "q": 1.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8000.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 2.5,
+            "attack_ms": 10.0,
+            "release_ms": 110.0,
+            "knee_db": 8.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -4.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-fire-crackle-cozy",
+      "name": "Cozy Fire Crackle",
+      "description": "Warms fireplace glow while softening sharp popping sparks so campfires feel inviting beneath speech.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "fire",
+        "crackle",
+        "cozy",
+        "ambience"
+      ],
+      "keywords": [
+        "fireplace",
+        "campfire",
+        "burning wood",
+        "warmth",
+        "relaxing",
+        "winter"
+      ],
+      "use_cases": [
+        "Cozy storytelling videos",
+        "Camping vlogs",
+        "Ambient sleep loops"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Ember Warmth"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Tame Pops"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 70.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 190.0,
+              "gain_db": 2.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 11000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 80.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 5500.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -4.0,
+            "attack_ms": 2.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-bell-chime-ring",
+      "name": "Bell Chime Ring",
+      "description": "Extends metallic bells, bowls, or service dings into a shimmering four-second resonant ring.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "bell",
+        "chime",
+        "ring",
+        "shimmer"
+      ],
+      "keywords": [
+        "singing bowl",
+        "service bell",
+        "meditation",
+        "ding",
+        "magic chime"
+      ],
+      "use_cases": [
+        "Meditation cues",
+        "Comedy ding moments",
+        "Chapter dividers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Ring Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Shimmer Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 240.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.2,
+            "extra_s": 4.2,
+            "room_size_pct": 78.0,
+            "decay_s": 3.4,
+            "damping_pct": 22.0,
+            "wet_db": -9.0,
+            "seam_ms": 100.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-coin-drop-table",
+      "name": "Coin Drop Metallic",
+      "description": "Brings out crisp metallic clinks and fast sparkle when coins, keys, or jewelry hit a surface.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "coin",
+        "metal",
+        "keys",
+        "clink"
+      ],
+      "keywords": [
+        "keys jingle",
+        "money drop",
+        "cash",
+        "metallic click",
+        "finance sfx"
+      ],
+      "use_cases": [
+        "Finance video graphics",
+        "Key/coin foley",
+        "Cash register cues"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Metal Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Tame Shrill"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 350.0,
+              "slope": 24
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 75.0,
+            "intensity_pct": 40.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6800.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-kitchen-sizzle-crisp",
+      "name": "Kitchen Sizzle Crisp",
+      "description": "Makes pan sizzles, chopping boards, and pouring drinks sound mouth-wateringly close and clean.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "cooking",
+        "kitchen",
+        "sizzle",
+        "food"
+      ],
+      "keywords": [
+        "frying pan",
+        "knife chop",
+        "food video",
+        "recipe asmr",
+        "culinary"
+      ],
+      "use_cases": [
+        "Cooking Shorts and Reels",
+        "Food commercials",
+        "Culinary B-roll"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sizzle Air"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Presence"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": -1.5,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 3.0,
+            "attack_ms": 6.0,
+            "release_ms": 85.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 2.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "foley-crowd-applause-wide",
+      "name": "Wide Crowd Applause",
+      "description": "Expands audience clapping and cheers into a warm, wide venue swell without harsh midrange static.",
+      "category": "foley_and_sound_effects",
+      "tags": [
+        "foley",
+        "applause",
+        "crowd",
+        "cheers",
+        "wide"
+      ],
+      "keywords": [
+        "clapping",
+        "audience",
+        "ovation",
+        "stadium cheer",
+        "live show"
+      ],
+      "use_cases": [
+        "Live event recaps",
+        "Comedy sitcom gags",
+        "Award reveal edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Crowd Width"
+        },
+        {
+          "module_index": 2,
+          "param": "fade_out_ms",
+          "label": "Fade Out"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 12
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": -2.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 150.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 250.0,
+            "fade_out_ms": 1400.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    }
+  ]
+}

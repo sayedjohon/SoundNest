@@ -1,0 +1,2325 @@
+{
+  "schema_version": 1,
+  "category": "gaming_and_streaming",
+  "display_name": "Gaming & Streaming",
+  "description": "Discord crystal mics, Twitch shout savers, headset rescues, squad comms, and hype gaming FX.",
+  "templates": [
+    {
+      "id": "game-discord-crystal-voice",
+      "name": "Discord Crystal Voice",
+      "description": "Clean, gated voice chain that removes PC fan hum and makes teammates hear every callout clearly.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "discord",
+        "voice",
+        "clear",
+        "gate"
+      ],
+      "keywords": [
+        "voice chat",
+        "squad",
+        "clean mic",
+        "pc fan cut",
+        "callout"
+      ],
+      "use_cases": [
+        "Discord clip highlights",
+        "Co-op gaming videos",
+        "Voice chat exports"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Noise Gate"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.gain_db",
+          "label": "Voice Clarity"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -44.0,
+            "ratio": 5.0,
+            "range_db": 20.0,
+            "attack_ms": 3.0,
+            "release_ms": 160.0,
+            "knee_db": 6.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 260.0,
+              "gain_db": -2.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3100.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 3.5,
+            "attack_ms": 6.0,
+            "release_ms": 90.0,
+            "knee_db": 5.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-twitch-shout-tamer",
+      "name": "Twitch Shout Tamer",
+      "description": "Protects viewers' ears during hype screams and clutch celebrations without making normal talk quiet.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "twitch",
+        "scream",
+        "limiter",
+        "safe"
+      ],
+      "keywords": [
+        "hype scream",
+        "loud streamer",
+        "ear saver",
+        "clutch reaction",
+        "tame shout"
+      ],
+      "use_cases": [
+        "Twitch VOD clips",
+        "Jump-scare reactions",
+        "Clutch gaming moments"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Shout Catch"
+        },
+        {
+          "module_index": 2,
+          "param": "ceiling_db",
+          "label": "Max Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 105.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": -2.0,
+              "q": 1.4
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 8.0,
+            "attack_ms": 1.0,
+            "release_ms": 65.0,
+            "knee_db": 4.0,
+            "makeup_db": 1.5,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-headset-mic-rescue",
+      "name": "Headset Mic Rescue",
+      "description": "Adds missing chest warmth and cuts nasal honk so cheap gaming headset mics sound closer to broadcast mics.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "headset",
+        "rescue",
+        "eq",
+        "mic"
+      ],
+      "keywords": [
+        "cheap mic",
+        "tinny headset",
+        "fix mic",
+        "nasal voice",
+        "usb headset"
+      ],
+      "use_cases": [
+        "Gaming headset clips",
+        "Teammate audio rescue",
+        "Budget mic polish"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Add Warmth"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Cut Nasal"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 165.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": -3.5,
+              "q": 1.8
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 50.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6000.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 3.5,
+            "attack_ms": 8.0,
+            "release_ms": 100.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-squad-tactical-radio",
+      "name": "Squad Tactical Radio",
+      "description": "Turns teammate callouts into crisp, tight military-comms headset audio for FPS highlight edits.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "radio",
+        "tactical",
+        "fps",
+        "comms"
+      ],
+      "keywords": [
+        "cod comms",
+        "valorant",
+        "military headset",
+        "squad chat",
+        "shooter"
+      ],
+      "use_cases": [
+        "FPS montage callouts",
+        "Tactical shooter skits",
+        "Roleplay comms"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Comms Bite"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Radio Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 440.0,
+              "slope": 36
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2000.0,
+              "gain_db": 5.0,
+              "q": 1.3
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 3.5,
+            "knee": 0.3,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-esports-caster-desk",
+      "name": "Esports Caster Desk",
+      "description": "Punchy, broadcast-ready tournament commentator voice built for fast play-by-play energy.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "esports",
+        "caster",
+        "broadcast",
+        "hype"
+      ],
+      "keywords": [
+        "commentator",
+        "tournament",
+        "play by play",
+        "shoutcaster",
+        "arena"
+      ],
+      "use_cases": [
+        "Esports recap videos",
+        "Tournament commentary",
+        "Sports highlight reels"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Cut Through"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Desk Punch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 3.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6000.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 4.5,
+            "attack_ms": 4.0,
+            "release_ms": 75.0,
+            "knee_db": 4.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-vtuber-bright-voice",
+      "name": "VTuber Bright Voice",
+      "description": "Airy, sparkling higher-register voice polish with crisp highs and smooth sibilance control.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "vtuber",
+        "bright",
+        "airy",
+        "voice"
+      ],
+      "keywords": [
+        "anime voice",
+        "cute",
+        "sparkle",
+        "streamer",
+        "light voice",
+        "clear"
+      ],
+      "use_cases": [
+        "VTuber highlight clips",
+        "Anime commentary",
+        "Upbeat stream intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Sparkle"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Soft S"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 135.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": -2.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 11500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 7400.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.0,
+            "attack_ms": 6.0,
+            "release_ms": 85.0,
+            "knee_db": 5.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-rage-clip-saver",
+      "name": "Rage-Clip Peak Saver",
+      "description": "Turns ear-splitting mic clipping and desk slams into controlled, watchable comedy highlights.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "rage",
+        "clipping",
+        "limiter",
+        "repair"
+      ],
+      "keywords": [
+        "loud mic",
+        "desk slam",
+        "earrape fix",
+        "scream fix",
+        "funny rage"
+      ],
+      "use_cases": [
+        "Funny rage compilations",
+        "Loud stream moments",
+        "Jump-scare clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Soften Clip"
+        },
+        {
+          "module_index": 2,
+          "param": "ceiling_db",
+          "label": "Safe Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": -3.5,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 3.0,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 0.5,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-horror-letsplay-mic",
+      "name": "Horror Let's-Play Mic",
+      "description": "Lifts quiet nervous whispers while keeping sudden jump-scare screams strictly under a -1.5 dB ceiling.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "horror",
+        "letsplay",
+        "whisper",
+        "scream"
+      ],
+      "keywords": [
+        "scary game",
+        "jumpscare",
+        "quiet to loud",
+        "horror stream",
+        "dynamic"
+      ],
+      "use_cases": [
+        "Horror game playthroughs",
+        "Spooky stream highlights",
+        "Late-night gaming"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "makeup_db",
+          "label": "Whisper Lift"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Scream Catch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": 1.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -30.0,
+            "ratio": 3.5,
+            "attack_ms": 12.0,
+            "release_ms": 180.0,
+            "knee_db": 9.0,
+            "makeup_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -14.0,
+            "ratio": 10.0,
+            "attack_ms": 0.8,
+            "release_ms": 55.0,
+            "knee_db": 3.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-retro-arcade-voice",
+      "name": "Retro Arcade Voice",
+      "description": "Crunchy 1990s arcade cabinet announcer tone with narrow bandwidth and punchy saturation.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "arcade",
+        "retro",
+        "announcer",
+        "90s"
+      ],
+      "keywords": [
+        "fighting game",
+        "ko voice",
+        "street fighter",
+        "pixel",
+        "old console"
+      ],
+      "use_cases": [
+        "Retro gaming intros",
+        "Fighting game montages",
+        "Funny KO edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Cabinet Punch"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Arcade Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 320.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2200.0,
+              "gain_db": 5.0,
+              "q": 1.3
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 90.0,
+            "reduction_db": 5.0,
+            "knee": 0.2,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-boss-arena-announce",
+      "name": "Boss Arena Announcer",
+      "description": "Deepens announcements by three semitones and throws them across a roaring stadium arena.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "boss",
+        "arena",
+        "stadium",
+        "epic"
+      ],
+      "keywords": [
+        "announcer",
+        "tournament",
+        "boss fight",
+        "stadium echo",
+        "hype intro"
+      ],
+      "use_cases": [
+        "Boss fight intros",
+        "Esports hype trailers",
+        "Stream starting soon"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Voice Depth"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Arena Runway"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Arena Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -3.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2100.0,
+              "gain_db": 4.0,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.5,
+            "extra_s": 4.8,
+            "room_size_pct": 92.0,
+            "decay_s": 3.8,
+            "damping_pct": 38.0,
+            "wet_db": -8.5,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-coop-room-echo-cut",
+      "name": "Co-Op Room Echo Cut",
+      "description": "Tightens boxy bedroom reverb and clamps between phrases so untreated gaming rooms sound drier.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "echo",
+        "room",
+        "cleanup",
+        "dry"
+      ],
+      "keywords": [
+        "bedroom echo",
+        "reverby mic",
+        "tighten room",
+        "dry voice",
+        "untreated"
+      ],
+      "use_cases": [
+        "Untreated gaming rooms",
+        "Discord teammate cleanup",
+        "Stream VOD fixes"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Echo Gate"
+        },
+        {
+          "module_index": 1,
+          "param": "low.gain_db",
+          "label": "Room Mud Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -38.0,
+            "ratio": 6.0,
+            "range_db": 22.0,
+            "attack_ms": 3.0,
+            "release_ms": 130.0,
+            "knee_db": 5.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -3.5,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 680.0,
+              "gain_db": -2.5,
+              "q": 1.5
+            }
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-keyboard-suppressor",
+      "name": "Keyboard Click Suppressor",
+      "description": "Gates out mechanical keyboard clatter between sentences and softens sharp 4–6 kHz switch clicks.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "keyboard",
+        "gate",
+        "cleanup",
+        "stream"
+      ],
+      "keywords": [
+        "stop typing noise",
+        "blue switches",
+        "mouse clicks",
+        "clean stream",
+        "quiet mic"
+      ],
+      "use_cases": [
+        "Loud mechanical keyboards",
+        "FPS stream recordings",
+        "Desk mic cleanup"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Gate Level"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Click Tame"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -37.0,
+            "ratio": 8.0,
+            "range_db": 26.0,
+            "attack_ms": 2.5,
+            "release_ms": 140.0,
+            "knee_db": 5.0
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 5200.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-victory-fanfare-punch",
+      "name": "Victory Fanfare Punch",
+      "description": "Makes win jingles, level-up chimes, and highlight stingers explode with wide, crisp loudness.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "victory",
+        "fanfare",
+        "punch",
+        "stinger"
+      ],
+      "keywords": [
+        "level up",
+        "win sound",
+        "achievement",
+        "highlight",
+        "celebration"
+      ],
+      "use_cases": [
+        "Victory Royale edits",
+        "Achievement popups",
+        "Stream alert sounds"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Hype Push"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 55.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 100.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 135.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.5,
+            "release_ms": 55.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-death-screen-drop",
+      "name": "Death Screen Slow Drop",
+      "description": "Classic dramatic fail drop pitching audio six semitones down into a muffled, echoing defeat fade.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "fail",
+        "death",
+        "slowmo",
+        "meme"
+      ],
+      "keywords": [
+        "wasted",
+        "you died",
+        "game over",
+        "fail edit",
+        "sad drop",
+        "meme"
+      ],
+      "use_cases": [
+        "Gaming fail compilations",
+        "Wasted/You Died memes",
+        "Comedy loss cuts"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Drop Depth"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Echo Tail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -6.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "lp": {
+              "on": true,
+              "freq_hz": 1600.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 1.6,
+            "extra_s": 5.0,
+            "room_size_pct": 88.0,
+            "decay_s": 4.2,
+            "damping_pct": 65.0,
+            "wet_db": -8.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-stream-intro-punch",
+      "name": "Stream Intro Music Punch",
+      "description": "Tightens starting-soon tracks with energetic low-end glue and crisp social-ready loudness.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "stream",
+        "intro",
+        "music",
+        "punch"
+      ],
+      "keywords": [
+        "starting soon",
+        "twitch intro",
+        "hype beat",
+        "brb music",
+        "energetic"
+      ],
+      "use_cases": [
+        "Twitch Starting Soon screens",
+        "YouTube gaming intros",
+        "Montage beats"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Beat Punch"
+        },
+        {
+          "module_index": 2,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 35.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 75.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 2.5,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 55.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-fps-commentary-cut",
+      "name": "Commentary Over Loud FPS",
+      "description": "Carves out gunshot mud and boosts speech presence so voiceovers stay crisp over nonstop explosions.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "fps",
+        "commentary",
+        "voice",
+        "cut"
+      ],
+      "keywords": [
+        "over gunfire",
+        "loud game",
+        "shooter vo",
+        "guide voice",
+        "clear speech"
+      ],
+      "use_cases": [
+        "FPS weapon guides",
+        "Battle royale recaps",
+        "Action gameplay reviews"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Voice Cut"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Density"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 125.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -3.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "gain_db": 3.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6300.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 4.5,
+            "attack_ms": 4.0,
+            "release_ms": 70.0,
+            "knee_db": 4.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-deep-narrator-lore",
+      "name": "Game Lore Narrator",
+      "description": "Rich, moody storytelling voice with gentle low warmth and subtle stone-chamber air for lore videos.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "lore",
+        "narrator",
+        "story",
+        "warm"
+      ],
+      "keywords": [
+        "elden ring lore",
+        "story explained",
+        "video essay",
+        "fantasy voice",
+        "moody"
+      ],
+      "use_cases": [
+        "Game lore essays",
+        "RPG story recaps",
+        "Fantasy trailers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Richness"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Chamber Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 145.0,
+              "gain_db": 2.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 360.0,
+              "gain_db": -2.0,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 130.0,
+            "knee_db": 7.0,
+            "makeup_db": 2.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.6,
+            "extra_s": 1.4,
+            "room_size_pct": 46.0,
+            "decay_s": 0.9,
+            "damping_pct": 58.0,
+            "wet_db": -18.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-meme-bass-boost",
+      "name": "Meme Bass Boost",
+      "description": "Comedic, over-the-top distorted bass slam strictly capped at -1.5 dB so it hits hard without breaking speakers.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "meme",
+        "bass",
+        "boost",
+        "comedy"
+      ],
+      "keywords": [
+        "bass boosted",
+        "funny distortion",
+        "deep fried",
+        "tiktok meme",
+        "loud joke"
+      ],
+      "use_cases": [
+        "Comedy gaming memes",
+        "Punchline zooms",
+        "Shitpost edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Bass Overload"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Meme Crunch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 35.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 90.0,
+              "gain_db": 10.0,
+              "q": 0.9,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 100.0,
+            "reduction_db": 8.0,
+            "knee": 0.1,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-mic-proximity-fix",
+      "name": "Boomy Desk Mic Fix",
+      "description": "Tames muddy proximity bass when leaning right up against a desk condenser or dynamic microphone.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "mic",
+        "boomy",
+        "desk",
+        "fix"
+      ],
+      "keywords": [
+        "close mic",
+        "proximity effect",
+        "blue yeti",
+        "hyperx",
+        "too much bass"
+      ],
+      "use_cases": [
+        "Blue Yeti / USB mic fixes",
+        "Close streaming setups",
+        "Podcast desk mics"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Boom Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Low Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 95.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 175.0,
+              "gain_db": -4.5,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 1.8,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 8.0,
+            "release_ms": 100.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-gameplay-bed-tuck",
+      "name": "Gameplay Audio Tuck",
+      "description": "Gently lowers and scoops raw game audio so your voiceover sits clearly on top without losing explosions.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "gameplay",
+        "bed",
+        "duck",
+        "mix"
+      ],
+      "keywords": [
+        "game sound",
+        "under commentary",
+        "mix gameplay",
+        "lower game",
+        "voice pocket"
+      ],
+      "use_cases": [
+        "Gameplay review videos",
+        "Walkthroughs",
+        "Twitch highlight edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Voice Pocket"
+        },
+        {
+          "module_index": 2,
+          "param": "gain_db",
+          "label": "Game Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": -3.5,
+              "q": 0.9
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 10.0,
+            "release_ms": 140.0,
+            "knee_db": 6.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "gain",
+          "params": {
+            "gain_db": -8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-killstreak-hit-punch",
+      "name": "Killstreak Hit Punch",
+      "description": "Slams hitmarkers, sniper shots, and montage beats with sharp transient crack and clean sub weight.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "killstreak",
+        "hitmarker",
+        "montage",
+        "punch"
+      ],
+      "keywords": [
+        "sniper shot",
+        "fps edit",
+        "fragmovie",
+        "sync hit",
+        "punchy"
+      ],
+      "use_cases": [
+        "FPS fragmovies",
+        "Montage beat syncs",
+        "Sports/gaming edits"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Shot Weight"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Crack Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 45.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 95.0,
+              "gain_db": 4.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 3.0,
+              "q": 1.2
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 3.5,
+            "knee": 0.4,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.5,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-alert-sound-clean",
+      "name": "Stream Alert Clean",
+      "description": "Polishes follower, sub, and donation alerts to a crisp, consistent -3 dB peak that never startles viewers.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "alert",
+        "stream",
+        "twitch",
+        "clean"
+      ],
+      "keywords": [
+        "sub alert",
+        "donation sound",
+        "follow ding",
+        "obs alert",
+        "consistent"
+      ],
+      "use_cases": [
+        "Twitch/YouTube sub alerts",
+        "OBS soundboards",
+        "Donation chimes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Brightness"
+        },
+        {
+          "module_index": 2,
+          "param": "peak_dbfs",
+          "label": "Alert Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 10.0,
+            "fade_out_ms": 80.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-npc-quest-voice",
+      "name": "RPG Quest Voice",
+      "description": "Adds warm medieval tavern room tone and smooth compression to character dialogue for RPG skits.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "rpg",
+        "npc",
+        "character",
+        "voice"
+      ],
+      "keywords": [
+        "tavern",
+        "fantasy npc",
+        "dnd",
+        "roleplay",
+        "medieval voice"
+      ],
+      "use_cases": [
+        "D&D / tabletop podcasts",
+        "RPG skit videos",
+        "Indie game dialogue"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Tavern Room"
+        },
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Warmth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 120.0,
+            "knee_db": 6.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.6,
+            "extra_s": 1.5,
+            "room_size_pct": 42.0,
+            "decay_s": 0.9,
+            "damping_pct": 62.0,
+            "wet_db": -15.0,
+            "seam_ms": 70.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-speedrun-timer-cut",
+      "name": "Speedrun Fast Voice",
+      "description": "Ultra-clear, tight vocal shaping that keeps rapid-fire speedrun explanations sharp and intelligible.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "speedrun",
+        "fast",
+        "clear",
+        "voice"
+      ],
+      "keywords": [
+        "fast talking",
+        "tutorial",
+        "strategy guide",
+        "crisp",
+        "tight"
+      ],
+      "use_cases": [
+        "Speedrun explanations",
+        "Fast strategy guides",
+        "Patch-note breakdowns"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Clarity"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Tightness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 115.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 260.0,
+              "gain_db": -3.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3500.0,
+              "gain_db": 3.0,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6400.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 3.5,
+            "release_ms": 50.0,
+            "knee_db": 4.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.5,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-couch-coop-balance",
+      "name": "Couch Co-Op Balance",
+      "description": "Evens out two friends sitting at different distances from one room mic while trimming room mud.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "coop",
+        "two-voices",
+        "balance",
+        "leveler"
+      ],
+      "keywords": [
+        "two people",
+        "shared mic",
+        "couch gaming",
+        "uneven voices",
+        "friends"
+      ],
+      "use_cases": [
+        "Couch co-op videos",
+        "Two-host reaction channels",
+        "Shared room mics"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Far Voice Lift"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Near Voice Cap"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 95.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 300.0,
+              "gain_db": -2.5,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 2.0,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -28.0,
+            "ratio": 3.5,
+            "attack_ms": 14.0,
+            "release_ms": 200.0,
+            "knee_db": 10.0,
+            "makeup_db": 4.5,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -14.0,
+            "ratio": 6.0,
+            "attack_ms": 2.0,
+            "release_ms": 60.0,
+            "knee_db": 3.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 3.0,
+            "release_ms": 65.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "game-soundboard-punch",
+      "name": "Soundboard Meme Punch",
+      "description": "Makes short comedy clips, airhorns, and soundboard drops hit consistently loud and clear on stream.",
+      "category": "gaming_and_streaming",
+      "tags": [
+        "gaming",
+        "soundboard",
+        "meme",
+        "punch",
+        "stream"
+      ],
+      "keywords": [
+        "stream deck",
+        "airhorn",
+        "comedy sfx",
+        "discord soundboard",
+        "consistent"
+      ],
+      "use_cases": [
+        "Discord soundboards",
+        "Elgato Stream Deck clips",
+        "Livestream gags"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Punch"
+        },
+        {
+          "module_index": 1,
+          "param": "ceiling_db",
+          "label": "Max Volume"
+        }
+      ],
+      "steps": [
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 8.0,
+            "fade_out_ms": 25.0,
+            "curve": "cosine"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 2.0,
+            "release_ms": 55.0
+          }
+        }
+      ]
+    }
+  ]
+}

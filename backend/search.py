@@ -1,0 +1,777 @@
+"""Hybrid retrieval, query syntax parser, Reciprocal Rank Fusion, and similarity search."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import numpy as np
+import numpy.typing as npt
+
+from .config import Config
+from .decode import decode_file
+from .model_host import ModelHost
+from .musical import normalize_key_filter
+from .scan import to_os_path
+from .search_types import MAX_K, SearchMode, SortMode
+
+if TYPE_CHECKING:
+    from .embed_common import EmbedderProtocol
+
+from .store import ModelMismatchError, SearchFilters, SfxStore, UserDataRecord
+
+_INLINE_DUR_RE = re.compile(
+    r"\bdur:(?:(\d+(?:\.\d+)?))?-(?:(\d+(?:\.\d+)?))?(?=\s|$|[,.;:)\]])", re.IGNORECASE
+)
+_INLINE_DUR_CMP_RE = re.compile(r"\bdur:([<>]=?)(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_INLINE_LOOP_RE = re.compile(r"\bloop:(true|false|\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_INLINE_FMT_RE = re.compile(r"\b(?:fmt|format):([a-zA-Z0-9_.-]+)\b", re.IGNORECASE)
+_INLINE_FAV_RE = re.compile(r"\bfav(?:orite)?s?:(true|1|yes|false|0|no)\b", re.IGNORECASE)
+_INLINE_TAG_RE = re.compile(r"\btag:([a-zA-Z0-9_.-]+)\b", re.IGNORECASE)
+_INLINE_KEY_RE = re.compile(r'\bkey:(?:"([^"]+)"|([~a-zA-Z0-9#b♯♭_-]+))', re.IGNORECASE)
+_INLINE_COMPATIBLE_RE = re.compile(r'\bcompatible:(?:"([^"]+)"|([a-zA-Z0-9#b♯♭_-]+))', re.IGNORECASE)
+_INLINE_MODE_RE = re.compile(r"\bmode:(major|minor|maj|min)\b", re.IGNORECASE)
+_INLINE_BPM_RANGE_RE = re.compile(r"\bbpm:(\d+(?:\.\d+)?)\.\.(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_INLINE_BPM_CMP_RE = re.compile(r"\bbpm:([<>]=?)(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+_INLINE_BPM_EXACT_RE = re.compile(r"\bbpm:(\d+(?:\.\d+)?)(?=\s|$|[,.;:)\]])", re.IGNORECASE)
+_INLINE_TONAL_RE = re.compile(r"\btonal:(true|1|yes|false|0|no)\b", re.IGNORECASE)
+_INLINE_RHYTHMIC_RE = re.compile(r"\brhythmic:(true|1|yes|false|0|no)\b", re.IGNORECASE)
+_PHRASE_RE = re.compile(r'"([^"]+)"')
+_EXCLUSION_RE = re.compile(r"(?:^|\s)-([^\s\"]+)")
+
+_BPM_EXACT_TOLERANCE = 2.0
+
+
+@dataclass
+class ParsedQuery:
+    raw_query: str
+    semantic_query: str
+    keyword_query: str
+    filters: SearchFilters
+
+
+@dataclass
+class SearchHit:
+    file_id: str
+    path: str
+    root: str
+    filename: str
+    folder: str
+    format: str
+    duration_s: float
+    sample_rate: int
+    channels: int
+    lufs_integrated: float | None
+    peak_dbfs: float
+    loop_score: float | None
+    tags: dict[str, Any]
+    search_text: str
+    best_offset_s: float
+    best_end_s: float
+    best_chunk_idx: int
+    clap_score: float | None
+    bm25_score: float | None
+    rrf_score: float
+    #: The best window came from matching audio (a CLAP chunk). False when it is only the
+    #: default first window: browsing, keyword-only hits, file-level similarity.
+    has_match: bool = False
+    #: Match strength, 0 (very weak) to 4 (strong), from `clap_score` and the cutoffs in the
+    #: `[search]` config. None when the hit has no audio score (keyword or browse results).
+    match_level: int | None = None
+    #: `match_level` reaches `CLOSE_MATCH_LEVEL`. None together with `match_level`.
+    close_match: bool | None = None
+    favorite: bool = False
+    user_tags: list[str] = field(default_factory=list)
+    note: str = ""
+    musical: dict[str, Any] | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "file_id": self.file_id,
+            "path": self.path,
+            "root": self.root,
+            "filename": self.filename,
+            "folder": self.folder,
+            "format": self.format,
+            "duration_s": round(self.duration_s, 3),
+            "sample_rate": self.sample_rate,
+            "channels": self.channels,
+            "lufs_integrated": (
+                round(self.lufs_integrated, 2) if self.lufs_integrated is not None else None
+            ),
+            "peak_dbfs": round(self.peak_dbfs, 2),
+            "loop_score": round(self.loop_score, 3) if self.loop_score is not None else None,
+            "tags": self.tags,
+            "search_text": self.search_text,
+            "best_offset_s": round(self.best_offset_s, 3),
+            "best_end_s": round(self.best_end_s, 3),
+            "best_chunk_idx": self.best_chunk_idx,
+            "clap_score": round(self.clap_score, 4) if self.clap_score is not None else None,
+            "bm25_score": round(self.bm25_score, 4) if self.bm25_score is not None else None,
+            "rrf_score": round(self.rrf_score, 6),
+            "has_match": self.has_match,
+            "match_level": self.match_level,
+            "close_match": self.close_match,
+            "favorite": self.favorite,
+            "user_tags": self.user_tags,
+            "note": self.note,
+            "musical": self.musical,
+        }
+
+
+#: The lowest match level that counts as a close match (two bars).
+CLOSE_MATCH_LEVEL = 2
+
+
+def match_level(score: float, steps: Sequence[float]) -> int:
+    """Number of cutoffs in `steps` that `score` reaches: 0 (below the first) to len(steps)."""
+    return sum(1 for step in steps if score >= step)
+
+
+def _has_musical_filters(f: SearchFilters | None) -> bool:
+    if f is None:
+        return False
+    return any(
+        v is not None and v != []
+        for v in (
+            f.keys,
+            f.key_mode,
+            f.camelot,
+            f.compatible_with,
+            f.min_bpm,
+            f.max_bpm,
+            f.tonal_only,
+            f.rhythmic_only,
+        )
+    )
+
+
+def _apply_key_filter(f: SearchFilters, raw_value: str) -> None:
+    """Normalize a key/camelot inline filter value via `normalize_key_filter`."""
+    val = raw_value.strip()
+    if not val:
+        return
+    if val.startswith("~"):
+        inner = val[1:].strip()
+        if not inner:
+            f.compatible_with = "__INVALID__"
+            return
+        _key_short, camelot = normalize_key_filter(inner)
+        if camelot:
+            f.compatible_with = camelot.upper()
+        else:
+            f.compatible_with = "__INVALID__"
+        return
+    key_short, camelot = normalize_key_filter(val)
+    if re.fullmatch(r"0*(?:[1-9]|1[0-2])\s*[abAB]", val) and camelot:
+        f.camelot = camelot.upper()
+    elif key_short:
+        f.keys = list(dict.fromkeys([*(f.keys or []), key_short]))
+    elif camelot:
+        f.camelot = camelot.upper()
+    else:
+        f.compatible_with = "__INVALID__"
+
+
+def parse_query(raw_query: str, base_filters: SearchFilters | None = None) -> ParsedQuery:
+    f = replace(base_filters) if base_filters is not None else SearchFilters()
+    f.required_phrases = list(f.required_phrases or [])
+    f.excluded_terms = list(f.excluded_terms or [])
+    f.formats = list(f.formats) if f.formats else None
+    f.keys = list(f.keys) if f.keys else None
+
+    # Parse key: and compatible: BEFORE quoted-phrase extraction so key:"E minor" is not turned into a phrase.
+    working = raw_query
+    for m in _INLINE_KEY_RE.finditer(working):
+        key_val = m.group(1) if m.group(1) is not None else m.group(2)
+        if key_val:
+            _apply_key_filter(f, key_val)
+    working = _INLINE_KEY_RE.sub(" ", working)
+
+    for m in _INLINE_COMPATIBLE_RE.finditer(working):
+        compat_val = m.group(1) if m.group(1) is not None else m.group(2)
+        if compat_val:
+            _key_short, camelot = normalize_key_filter(compat_val.strip())
+            if camelot:
+                f.compatible_with = camelot.upper()
+    working = _INLINE_COMPATIBLE_RE.sub(" ", working)
+
+    phrases: list[str] = []
+
+    def _mask_phrase(m: re.Match[str]) -> str:
+        phrase = m.group(1).strip()
+        if phrase:
+            phrases.append(phrase)
+        return " "
+
+    working = _PHRASE_RE.sub(_mask_phrase, working)
+    f.required_phrases.extend(phrases)
+
+    for m in _INLINE_DUR_RE.finditer(working):
+        lo, hi = m.group(1), m.group(2)
+        if lo is not None:
+            f.min_duration = float(lo)
+        if hi is not None:
+            f.max_duration = float(hi)
+    working = _INLINE_DUR_RE.sub(" ", working)
+
+    for m in _INLINE_DUR_CMP_RE.finditer(working):
+        op, val_str = m.group(1), m.group(2)
+        val = float(val_str)
+        if op.startswith(">"):
+            f.min_duration = val
+        elif op.startswith("<"):
+            f.max_duration = val
+    working = _INLINE_DUR_CMP_RE.sub(" ", working)
+
+    for m in _INLINE_LOOP_RE.finditer(working):
+        lval = m.group(1).lower()
+        if lval == "true":
+            f.min_loop_score = f.min_loop_score if f.min_loop_score is not None else 0.6
+        elif lval != "false":
+            f.min_loop_score = float(lval)
+    working = _INLINE_LOOP_RE.sub(" ", working)
+
+    for m in _INLINE_FMT_RE.finditer(working):
+        fmt_val = m.group(1).lower().lstrip(".")
+        if f.formats is None:
+            f.formats = [fmt_val]
+        elif fmt_val not in f.formats:
+            f.formats.append(fmt_val)
+    working = _INLINE_FMT_RE.sub(" ", working)
+
+    for m in _INLINE_FAV_RE.finditer(working):
+        if m.group(1).lower() in ("true", "1", "yes"):
+            f.favorites_only = True
+    working = _INLINE_FAV_RE.sub(" ", working)
+
+    for m in _INLINE_TAG_RE.finditer(working):
+        f.user_tag = m.group(1).strip()
+    working = _INLINE_TAG_RE.sub(" ", working)
+
+    for m in _INLINE_MODE_RE.finditer(working):
+        mode_val = m.group(1).lower()
+        f.key_mode = "major" if mode_val.startswith("maj") else "minor"
+    working = _INLINE_MODE_RE.sub(" ", working)
+
+    for m in _INLINE_BPM_RANGE_RE.finditer(working):
+        lo, hi = float(m.group(1)), float(m.group(2))
+        f.min_bpm = min(lo, hi)
+        f.max_bpm = max(lo, hi)
+    working = _INLINE_BPM_RANGE_RE.sub(" ", working)
+
+    for m in _INLINE_BPM_CMP_RE.finditer(working):
+        op, val_str = m.group(1), m.group(2)
+        val = float(val_str)
+        if op.startswith(">"):
+            f.min_bpm = val
+        elif op.startswith("<"):
+            f.max_bpm = val
+    working = _INLINE_BPM_CMP_RE.sub(" ", working)
+
+    for m in _INLINE_BPM_EXACT_RE.finditer(working):
+        val = float(m.group(1))
+        f.min_bpm = max(0.0, val - _BPM_EXACT_TOLERANCE)
+        f.max_bpm = val + _BPM_EXACT_TOLERANCE
+    working = _INLINE_BPM_EXACT_RE.sub(" ", working)
+
+    for m in _INLINE_TONAL_RE.finditer(working):
+        f.tonal_only = m.group(1).lower() in ("true", "1", "yes")
+    working = _INLINE_TONAL_RE.sub(" ", working)
+
+    for m in _INLINE_RHYTHMIC_RE.finditer(working):
+        f.rhythmic_only = m.group(1).lower() in ("true", "1", "yes")
+    working = _INLINE_RHYTHMIC_RE.sub(" ", working)
+
+    for m in _EXCLUSION_RE.finditer(working):
+        term = m.group(1).strip().lower().rstrip(".,;:!?")
+        if term:
+            f.excluded_terms.append(term)
+    working = _EXCLUSION_RE.sub(" ", working)
+
+    cleaned = " ".join((working + " " + " ".join(phrases)).split())
+
+    return ParsedQuery(
+        raw_query=raw_query,
+        semantic_query=cleaned,
+        keyword_query=cleaned,
+        filters=f,
+    )
+
+
+def reciprocal_rank_fusion(
+    vector_ranked_ids: Sequence[str],
+    keyword_ranked_ids: Sequence[str],
+    rrf_k: int = 60,
+    vector_weight: float = 1.0,
+    keyword_weight: float = 1.0,
+) -> list[tuple[str, float]]:
+    scores: dict[str, float] = {}
+    for rank_idx, fid in enumerate(vector_ranked_ids, start=1):
+        scores[fid] = scores.get(fid, 0.0) + vector_weight * (1.0 / float(rrf_k + rank_idx))
+    for rank_idx, fid in enumerate(keyword_ranked_ids, start=1):
+        scores[fid] = scores.get(fid, 0.0) + keyword_weight * (1.0 / float(rrf_k + rank_idx))
+    ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+    return ranked
+
+
+class SearchEngine:
+    """Executes hybrid, vector-only, keyword-only, and audio similarity queries."""
+
+    def __init__(
+        self,
+        config: Config,
+        store: SfxStore,
+        embedder: EmbedderProtocol | None = None,
+        model: ModelHost | None = None,
+    ) -> None:
+        self.config = config
+        self.store = store
+        #: The model's owner: loads it on demand and unloads it when idle (ADR 0024).
+        self.model = model or ModelHost(config, embedder=embedder)
+        self._model_checked = False
+
+    @property
+    def embedder_model_id(self) -> str:
+        """The model queries are embedded with, without loading it."""
+        return self.model.model_id
+
+    def _ensure_model_compatible(self) -> None:
+        if self._model_checked:
+            return
+        expected_model = self.embedder_model_id
+        stored_model, _ = self.store.get_stored_model_info()
+        if stored_model and stored_model != expected_model:
+            raise ModelMismatchError(
+                f"Database contains embeddings from model '{stored_model}' "
+                f"but the current embedder is '{expected_model}'. "
+                "Vector results would be meaningless; reindex or fix the configured model."
+            )
+        self._model_checked = True
+
+    def search(
+        self,
+        query: str,
+        k: int | None = None,
+        mode: SearchMode = "hybrid",
+        filters: SearchFilters | None = None,
+    ) -> list[SearchHit]:
+        hits, _ = self.search_page(
+            query=query,
+            k=k,
+            offset=0,
+            mode=mode,
+            sort="relevance",
+            filters=filters,
+        )
+        return hits
+
+    def search_page(
+        self,
+        query: str,
+        k: int | None = None,
+        offset: int = 0,
+        mode: SearchMode = "hybrid",
+        sort: SortMode = "relevance",
+        filters: SearchFilters | None = None,
+    ) -> tuple[list[SearchHit], int]:
+        self._ensure_model_compatible()
+        top_k = max(1, min(k if k is not None else self.config.search.default_k, MAX_K))
+        safe_offset = max(0, offset)
+        parsed = parse_query(query, base_filters=filters)
+        eff_filters = parsed.filters
+
+        has_text_query = bool(parsed.semantic_query.strip() or parsed.keyword_query.strip())
+        musical_ids: set[str] | None = None
+        if _has_musical_filters(eff_filters):
+            musical_ids = self.store.musical_file_ids_matching(
+                keys=eff_filters.keys,
+                key_mode=eff_filters.key_mode,
+                camelot=eff_filters.camelot,
+                compatible_with=eff_filters.compatible_with,
+                min_bpm=eff_filters.min_bpm,
+                max_bpm=eff_filters.max_bpm,
+                tonal_only=eff_filters.tonal_only,
+                rhythmic_only=eff_filters.rhythmic_only,
+            )
+            if not musical_ids:
+                return [], 0
+
+        if not has_text_query:
+            browse_sort = sort if sort != "relevance" else "name_asc"
+            if musical_ids is not None:
+                all_ids, _ = self.store.browse_file_ids(
+                    filters=eff_filters,
+                    sort=browse_sort,
+                    offset=0,
+                    limit=max(len(musical_ids) * 2, MAX_K),
+                )
+                filtered_ids = [fid for fid in all_ids if fid in musical_ids]
+                total_matched = len(filtered_ids)
+                page_ids = filtered_ids[safe_offset : safe_offset + top_k]
+            else:
+                page_ids, total_matched = self.store.browse_file_ids(
+                    filters=eff_filters,
+                    sort=browse_sort,
+                    offset=safe_offset,
+                    limit=top_k,
+                )
+            if not page_ids:
+                return [], total_matched
+            files_map = self.store.get_files_by_ids(page_ids)
+            user_map = self.store.get_user_data_map(page_ids)
+            musical_map = self.store.get_musical_batch(page_ids)
+            browse_hits: list[SearchHit] = []
+            for fid in page_ids:
+                f_row = files_map.get(fid)
+                if f_row is None:
+                    continue
+                u_rec = user_map.get(fid, UserDataRecord(file_id=fid))
+                dur = float(f_row.get("duration_s", 0.0))
+                browse_hits.append(
+                    self._build_hit(
+                        f_row=f_row,
+                        u_rec=u_rec,
+                        best_offset_s=0.0,
+                        best_end_s=min(dur, self.config.embedding.window_s),
+                        best_chunk_idx=0,
+                        clap_score=None,
+                        bm25_score=None,
+                        rrf_score=1.0,
+                        has_match=False,
+                        musical=musical_map.get(fid),
+                    )
+                )
+            return browse_hits, total_matched
+
+        eligible_ids = self.store.get_eligible_file_ids(eff_filters)
+        if musical_ids is not None:
+            eligible_ids = musical_ids if eligible_ids is None else (eligible_ids & musical_ids)
+        if eligible_ids is not None and len(eligible_ids) == 0:
+            return [], 0
+
+        # A relevance page keeps its order as the pool grows with the offset (ranks only add at
+        # the end). Any other sort orders the whole pool, so its pool must not depend on the page:
+        # otherwise page 3 is cut from a different set than pages 1 and 2.
+        needed_window = safe_offset + top_k if sort == "relevance" else MAX_K
+        vec_limit = max(self.config.search.vector_candidates, needed_window * 3)
+        kw_limit = max(self.config.search.keyword_candidates, needed_window * 2)
+
+        vector_ranked: list[str] = []
+        best_chunk_by_file: dict[str, tuple[float, float, float, int]] = {}
+
+        if mode in ("hybrid", "audio_only") and parsed.semantic_query.strip():
+            q_vec = self.model.embed_text(parsed.semantic_query)
+            raw_chunks = self.store.search_chunks_knn(
+                query_vec=q_vec,
+                limit=vec_limit,
+                eligible_file_ids=eligible_ids,
+            )
+            for row in raw_chunks:
+                fid = str(row["file_id"])
+                dist = float(row.get("_distance", 1.0))
+                sim = float(1.0 - dist)
+                start_s = float(row.get("start_s", 0.0))
+                end_s = float(row.get("end_s", start_s + self.config.embedding.window_s))
+                c_idx = int(row.get("chunk_idx", 0))
+                prev = best_chunk_by_file.get(fid)
+                if prev is None or sim > prev[0]:
+                    best_chunk_by_file[fid] = (sim, start_s, end_s, c_idx)
+
+            sorted_vec = sorted(best_chunk_by_file.items(), key=lambda kv: kv[1][0], reverse=True)
+            vector_ranked = [fid for fid, _ in sorted_vec]
+
+        keyword_ranked: list[str] = []
+        bm25_by_file: dict[str, float] = {}
+
+        if mode in ("hybrid", "keyword_only") and parsed.keyword_query.strip():
+            bm25_rows = self.store.search_files_bm25(
+                query_text=parsed.keyword_query,
+                limit=kw_limit,
+                filters=eff_filters,
+            )
+            for row in bm25_rows:
+                fid = str(row["file_id"])
+                if eligible_ids is not None and fid not in eligible_ids:
+                    continue
+                score = float(row.get("_score", 0.0))
+                if fid not in bm25_by_file:
+                    bm25_by_file[fid] = score
+                    keyword_ranked.append(fid)
+
+        if mode == "audio_only":
+            all_merged = [(fid, best_chunk_by_file[fid][0]) for fid in vector_ranked]
+        elif mode == "keyword_only":
+            all_merged = [(fid, bm25_by_file[fid]) for fid in keyword_ranked]
+        else:
+            all_merged = reciprocal_rank_fusion(
+                vector_ranked_ids=vector_ranked,
+                keyword_ranked_ids=keyword_ranked,
+                rrf_k=self.config.search.rrf_k,
+                vector_weight=self.config.search.vector_weight,
+                keyword_weight=self.config.search.keyword_weight,
+            )
+
+        total_candidates = len(all_merged)
+        if total_candidates == 0:
+            return [], 0
+
+        if sort == "relevance":
+            merged_page = all_merged[safe_offset : safe_offset + top_k]
+        else:
+            merged_page = all_merged
+
+        target_file_ids = [fid for fid, _ in merged_page]
+        files_map = self.store.get_files_by_ids(target_file_ids)
+        user_map = self.store.get_user_data_map(target_file_ids)
+        musical_map = self.store.get_musical_batch(target_file_ids)
+
+        hits: list[SearchHit] = []
+        for fid, final_score in merged_page:
+            f_row = files_map.get(fid)
+            if f_row is None:
+                continue
+            chunk_info = best_chunk_by_file.get(fid)
+            clap_score = chunk_info[0] if chunk_info is not None else None
+            best_offset_s = chunk_info[1] if chunk_info is not None else 0.0
+            best_end_s = (
+                chunk_info[2]
+                if chunk_info is not None
+                else min(float(f_row.get("duration_s", 0.0)), self.config.embedding.window_s)
+            )
+            best_chunk_idx = chunk_info[3] if chunk_info is not None else 0
+            bm25_score = bm25_by_file.get(fid)
+            u_rec = user_map.get(fid, UserDataRecord(file_id=fid))
+
+            hits.append(
+                self._build_hit(
+                    f_row=f_row,
+                    u_rec=u_rec,
+                    best_offset_s=best_offset_s,
+                    best_end_s=best_end_s,
+                    best_chunk_idx=best_chunk_idx,
+                    clap_score=clap_score,
+                    bm25_score=bm25_score,
+                    rrf_score=final_score,
+                    has_match=chunk_info is not None,
+                    match_steps=self.config.search.text_match_steps,
+                    musical=musical_map.get(fid),
+                )
+            )
+
+        if sort != "relevance":
+            if sort == "name_asc":
+                hits.sort(key=lambda h: (h.filename.lower(), h.path.lower()))
+            elif sort == "name_desc":
+                hits.sort(key=lambda h: (h.filename.lower(), h.path.lower()), reverse=True)
+            elif sort == "duration_asc":
+                hits.sort(key=lambda h: (h.duration_s, h.filename.lower()))
+            elif sort == "duration_desc":
+                hits.sort(key=lambda h: (h.duration_s, h.filename.lower()), reverse=True)
+            elif sort == "lufs_desc":
+                hits.sort(
+                    key=lambda h: (
+                        h.lufs_integrated if h.lufs_integrated is not None else -999.0,
+                        h.filename.lower(),
+                    ),
+                    reverse=True,
+                )
+            elif sort == "lufs_asc":
+                hits.sort(
+                    key=lambda h: (
+                        h.lufs_integrated if h.lufs_integrated is not None else 999.0,
+                        h.filename.lower(),
+                    )
+                )
+            hits = hits[safe_offset : safe_offset + top_k]
+
+        return hits, total_candidates
+
+    def find_similar(
+        self,
+        file_id_or_path: str,
+        k: int | None = None,
+        filters: SearchFilters | None = None,
+        exclude_self: bool = True,
+    ) -> list[SearchHit]:
+        self._ensure_model_compatible()
+        top_k = max(1, min(k if k is not None else self.config.search.default_k, MAX_K))
+        ref_row = self.store.get_file_by_id_or_path(file_id_or_path, include_vec=True)
+
+        if ref_row is not None:
+            if str(ref_row.get("status") or "") != "ok":
+                raise ValueError(
+                    "Reference file has no usable embedding "
+                    f"(status={ref_row.get('status')}): {file_id_or_path}"
+                )
+            ref_file_id = str(ref_row["file_id"])
+            q_vec = np.asarray(ref_row["file_vec"], dtype=np.float32)
+            return self._similar_by_file_vec(
+                q_vec=q_vec,
+                top_k=top_k,
+                filters=filters,
+                exclude_file_id=ref_file_id if exclude_self else None,
+            )
+
+        if not os.path.isfile(to_os_path(file_id_or_path)):
+            raise FileNotFoundError(f"Reference file or file_id not found: {file_id_or_path}")
+        return self.find_similar_from_audio_file(Path(file_id_or_path), k=top_k, filters=filters)
+
+    def find_similar_from_audio_file(
+        self,
+        audio_path: str | Path,
+        k: int | None = None,
+        filters: SearchFilters | None = None,
+    ) -> list[SearchHit]:
+        self._ensure_model_compatible()
+        top_k = max(1, min(k if k is not None else self.config.search.default_k, MAX_K))
+        decoded = decode_file(
+            audio_path,
+            ffmpeg_bin=self.config.paths.ffmpeg,
+            ffprobe_bin=self.config.paths.ffprobe,
+            target_sr=48000,
+        )
+        with self.model.use() as emb:
+            embedded = emb.embed_audio(decoded.samples, sample_rate=decoded.sample_rate)
+        return self._similar_by_file_vec(
+            q_vec=embedded.file_vec,
+            top_k=top_k,
+            filters=filters,
+            exclude_file_id=None,
+        )
+
+    def _similar_by_file_vec(
+        self,
+        q_vec: npt.NDArray[np.float32],
+        top_k: int,
+        filters: SearchFilters | None = None,
+        exclude_file_id: str | None = None,
+    ) -> list[SearchHit]:
+        musical_ids: set[str] | None = None
+        if _has_musical_filters(filters):
+            assert filters is not None
+            musical_ids = self.store.musical_file_ids_matching(
+                keys=filters.keys,
+                key_mode=filters.key_mode,
+                camelot=filters.camelot,
+                compatible_with=filters.compatible_with,
+                min_bpm=filters.min_bpm,
+                max_bpm=filters.max_bpm,
+                tonal_only=filters.tonal_only,
+                rhythmic_only=filters.rhythmic_only,
+            )
+            if not musical_ids:
+                return []
+        rows = self.store.search_files_knn(
+            query_vec=q_vec,
+            limit=(
+                max(top_k + (5 if exclude_file_id else 0), len(musical_ids) * 2)
+                if musical_ids is not None
+                else top_k + (5 if exclude_file_id else 0)
+            ),
+            filters=filters,
+        )
+        filtered_rows = [
+            r
+            for r in rows
+            if str(r["file_id"]) != exclude_file_id
+            and (musical_ids is None or str(r["file_id"]) in musical_ids)
+        ][:top_k]
+        if not filtered_rows:
+            return []
+        fids = [str(r["file_id"]) for r in filtered_rows]
+        user_map = self.store.get_user_data_map(fids)
+        musical_map = self.store.get_musical_batch(fids)
+
+        hits: list[SearchHit] = []
+        for r in filtered_rows:
+            fid = str(r["file_id"])
+            dist = float(r.get("_distance", 1.0))
+            sim = float(1.0 - dist)
+            dur = float(r.get("duration_s", 0.0))
+            u_rec = user_map.get(fid, UserDataRecord(file_id=fid))
+            hits.append(
+                self._build_hit(
+                    f_row=r,
+                    u_rec=u_rec,
+                    best_offset_s=0.0,
+                    best_end_s=min(dur, self.config.embedding.window_s),
+                    best_chunk_idx=0,
+                    clap_score=sim,
+                    bm25_score=None,
+                    rrf_score=sim,
+                    has_match=False,
+                    match_steps=self.config.search.similar_match_steps,
+                    musical=musical_map.get(fid),
+                )
+            )
+        return hits
+
+    def _build_hit(
+        self,
+        f_row: dict[str, Any],
+        u_rec: UserDataRecord,
+        best_offset_s: float,
+        best_end_s: float,
+        best_chunk_idx: int,
+        clap_score: float | None,
+        bm25_score: float | None,
+        rrf_score: float,
+        has_match: bool,
+        match_steps: Sequence[float] | None = None,
+        musical: dict[str, Any] | None = None,
+    ) -> SearchHit:
+        path_str = str(f_row["path"])
+        p = Path(path_str)
+        raw_tags = str(f_row.get("tags_json") or "{}")
+        try:
+            loaded_tags = json.loads(raw_tags)
+            tags_dict = loaded_tags if isinstance(loaded_tags, dict) else {}
+        except Exception:
+            tags_dict = {}
+
+        level = (
+            match_level(clap_score, match_steps)
+            if clap_score is not None and match_steps is not None
+            else None
+        )
+        return SearchHit(
+            file_id=str(f_row["file_id"]),
+            path=path_str,
+            root=str(f_row.get("root") or ""),
+            filename=p.name,
+            folder=str(p.parent).replace("\\", "/"),
+            format=str(f_row.get("format") or ""),
+            duration_s=float(f_row.get("duration_s") or 0.0),
+            sample_rate=int(f_row.get("sample_rate") or 0),
+            channels=int(f_row.get("channels") or 0),
+            lufs_integrated=(
+                float(f_row["lufs_integrated"])
+                if f_row.get("lufs_integrated") is not None
+                else None
+            ),
+            peak_dbfs=(float(f_row["peak_dbfs"]) if f_row.get("peak_dbfs") is not None else -120.0),
+            loop_score=(
+                float(f_row["loop_score"]) if f_row.get("loop_score") is not None else None
+            ),
+            tags=tags_dict,
+            search_text=str(f_row.get("search_text") or ""),
+            best_offset_s=best_offset_s,
+            best_end_s=best_end_s,
+            best_chunk_idx=best_chunk_idx,
+            clap_score=clap_score,
+            bm25_score=bm25_score,
+            rrf_score=rrf_score,
+            has_match=has_match,
+            match_level=level,
+            close_match=level >= CLOSE_MATCH_LEVEL if level is not None else None,
+            favorite=u_rec.favorite,
+            user_tags=u_rec.user_tags,
+            note=u_rec.note,
+            musical=musical,
+        )

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="l5_bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="52%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="l5_top_bloom" cx="50%" cy="8%" r="72%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#3B82F6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="l5_folder_back" x1="200" y1="220" x2="824" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E40AF"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="l5_wave_bar" x1="0" y1="210" x2="0" y2="455" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#7DD3FC"/>
+      <stop offset="88%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="l5_front_plate" x1="180" y1="390" x2="844" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#BAE6FD" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="l5_front_border" x1="180" y1="390" x2="844" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#93C5FD" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="l5_feather" x1="360" y1="680" x2="660" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="55%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="l5_shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#06102B" flood-opacity="0.58"/>
+    </filter>
+    <filter id="l5_emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#l5_bg)"/>
+  <rect width="1024" height="1024" fill="url(#l5_top_bloom)"/>
+
+  <g filter="url(#l5_shadow)">
+    <path d="M 224 276 C 224 246, 248 222, 278 222 L 424 222 C 446 222, 464 234, 476 254 L 496 286 L 746 286 C 776 286, 800 310, 800 340 L 800 726 C 800 762, 770 792, 734 792 L 290 792 C 254 792, 224 762, 224 726 Z"
+          fill="url(#l5_folder_back)" stroke="#60A5FA" stroke-width="3" stroke-opacity="0.45"/>
+    <rect x="260" y="308" width="504" height="240" rx="28" fill="#0F172A" opacity="0.42"/>
+    <g>
+    <rect x="299" y="312" width="26" height="138" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="349" y="266" width="26" height="184" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="399" y="294" width="26" height="156" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="449" y="228" width="26" height="222" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="499" y="254" width="26" height="196" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="549" y="212" width="26" height="238" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="599" y="276" width="26" height="174" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="649" y="248" width="26" height="202" rx="13" fill="url(#l5_wave_bar)"/>
+    <rect x="699" y="304" width="26" height="146" rx="13" fill="url(#l5_wave_bar)"/>
+    </g>
+    <rect x="192" y="396" width="640" height="404" rx="54"
+          fill="url(#l5_front_plate)" stroke="url(#l5_front_border)" stroke-width="4"/>
+    <line x1="246" y1="408" x2="778" y2="408" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.50"/>
+    <g transform="translate(520, 602) rotate(-32)" filter="url(#l5_emboss)">
+      <path d="M -146 0 C -122 -66, -46 -94, 34 -82 L 22 -46 L 62 -74 C 110 -62, 150 -32, 174 0 Z"
+            fill="url(#l5_feather)"/>
+      <path d="M -146 0 C -114 58, -32 82, 48 70 L 34 38 L 76 62 C 122 50, 154 26, 174 0 Z"
+            fill="#BAE6FD" opacity="0.92"/>
+      <path d="M -196 4 C -110 3, 20 1, 174 0 C 20 -2, -110 -4, -196 -4 Z"
+            fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

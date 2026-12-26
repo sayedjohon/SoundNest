@@ -1,0 +1,1048 @@
+{
+  "schema_version": 1,
+  "category": "dynamics_and_punch",
+  "display_name": "Dynamics & Punch",
+  "description": "Tight snares, drum smash, gentle bus glue, soft-clip warmth, and transient control.",
+  "templates": [
+    {
+      "id": "dyn-tight-snare-snap",
+      "name": "Tight Snare Snap",
+      "description": "Lets the sharp initial crack through before clamping down so snares, claps, and hits snap harder.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "snare",
+        "punch",
+        "drums",
+        "snap"
+      ],
+      "keywords": [
+        "clap",
+        "crack",
+        "transient",
+        "tight hit",
+        "percussion",
+        "pop"
+      ],
+      "use_cases": [
+        "Drum loops",
+        "UI click/clap punch",
+        "Action foley hits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Snap Depth"
+        },
+        {
+          "module_index": 0,
+          "param": "attack_ms",
+          "label": "Crack Time"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Clip Punch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 4.5,
+            "attack_ms": 22.0,
+            "release_ms": 65.0,
+            "knee_db": 3.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 80.0,
+            "reduction_db": 2.5,
+            "knee": 0.45,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-gentle-bus-glue",
+      "name": "Gentle Bus Glue",
+      "description": "Subtle 2:1 mix-bus compression that knits layered music or sound effects together naturally.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "glue",
+        "gentle",
+        "mix",
+        "bus"
+      ],
+      "keywords": [
+        "ssl glue",
+        "cohesive",
+        "subtle compress",
+        "smooth mix",
+        "polish"
+      ],
+      "use_cases": [
+        "Music stems",
+        "Layered SFX buses",
+        "Podcast intro music"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Glue Amount"
+        },
+        {
+          "module_index": 0,
+          "param": "ratio",
+          "label": "Ratio"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 2.0,
+            "attack_ms": 30.0,
+            "release_ms": 150.0,
+            "knee_db": 8.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-drum-smash-parallel",
+      "name": "Drum Smash Parallel",
+      "description": "Blends heavily crushed parallel compression at 45% wet for huge, explosive drum weight without losing punch.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "drums",
+        "parallel",
+        "smash",
+        "heavy"
+      ],
+      "keywords": [
+        "ny compression",
+        "new york",
+        "crush",
+        "fat drums",
+        "explosive",
+        "blend"
+      ],
+      "use_cases": [
+        "Rock and hip-hop drums",
+        "Trailer percussion",
+        "Heavy action beats"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mix_pct",
+          "label": "Smash Blend"
+        },
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Crush Depth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 45.0,
+            "threshold_db": -30.0,
+            "ratio": 10.0,
+            "attack_ms": 3.0,
+            "release_ms": 90.0,
+            "knee_db": 2.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-soft-clip-warmth",
+      "name": "Soft Clip Warmth",
+      "description": "Gently rounds off sharp digital peaks with oversampled soft clipping for warm, analog-style loudness.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "clipper",
+        "warm",
+        "analog",
+        "soft"
+      ],
+      "keywords": [
+        "saturation",
+        "tape warmth",
+        "round peaks",
+        "fat",
+        "thick",
+        "harmonic"
+      ],
+      "use_cases": [
+        "Digital synths",
+        "Drum hits",
+        "Warming harsh clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "reduction_db",
+          "label": "Warm Drive"
+        },
+        {
+          "module_index": 0,
+          "param": "knee",
+          "label": "Softness"
+        },
+        {
+          "module_index": 0,
+          "param": "mix_pct",
+          "label": "Mix"
+        }
+      ],
+      "steps": [
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 3.0,
+            "knee": 0.85,
+            "oversample": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-transient-punch-lift",
+      "name": "Transient Punch Lift",
+      "description": "Uses a slow 40 ms attack and crisp high-mid boost to make dull kicks, hits, and foley pop forward.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "transient",
+        "punch",
+        "attack",
+        "sfx"
+      ],
+      "keywords": [
+        "snappy",
+        "kick punch",
+        "attack boost",
+        "sharp",
+        "present",
+        "pop"
+      ],
+      "use_cases": [
+        "Dull drum samples",
+        "Sports impact foley",
+        "Upbeat montage hits"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "attack_ms",
+          "label": "Attack Window"
+        },
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Punch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 40.0,
+            "release_ms": 80.0,
+            "knee_db": 4.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "mid": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "gain_db": 2.0,
+              "q": 1.1
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-heavy-action-squash",
+      "name": "Heavy Action Squash",
+      "description": "High-energy compression and limiting that slams sound effects and music to maximum intensity.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "squash",
+        "loud",
+        "action",
+        "heavy"
+      ],
+      "keywords": [
+        "slam",
+        "compressed",
+        "intense",
+        "hyper",
+        "pumping",
+        "loud sfx"
+      ],
+      "use_cases": [
+        "Action trailers",
+        "Gaming killstreaks",
+        "High-energy ads"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Squash"
+        },
+        {
+          "module_index": 1,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 8.0,
+            "attack_ms": 4.0,
+            "release_ms": 70.0,
+            "knee_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 3.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-smooth-speech-leveler",
+      "name": "Smooth Speech Leveler",
+      "description": "Slow, invisible RMS leveling that gently rides volume ups and downs across long recordings.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "leveler",
+        "smooth",
+        "speech",
+        "even"
+      ],
+      "keywords": [
+        "auto volume",
+        "vocal rider",
+        "even loudness",
+        "gentle",
+        "transparent"
+      ],
+      "use_cases": [
+        "Long interviews",
+        "Lectures and webinars",
+        "Unscripted vlogs"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Target Level"
+        },
+        {
+          "module_index": 0,
+          "param": "ratio",
+          "label": "Strength"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 2.5,
+            "attack_ms": 35.0,
+            "release_ms": 450.0,
+            "knee_db": 12.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-bass-weight-lock",
+      "name": "Bass Weight Lock",
+      "description": "Holds uneven basslines and sub-heavy hits rock-steady with controlled low-end punch and soft clipping.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "bass",
+        "sub",
+        "lock",
+        "solid"
+      ],
+      "keywords": [
+        "808",
+        "low end",
+        "steady bass",
+        "bass guitar",
+        "fat",
+        "tight lows"
+      ],
+      "use_cases": [
+        "Bass guitar tracks",
+        "808 loops",
+        "Sub-heavy music beds"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Bass Lock"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Warmth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 32.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.5,
+            "attack_ms": 15.0,
+            "release_ms": 120.0,
+            "knee_db": 5.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 60.0,
+            "reduction_db": 2.0,
+            "knee": 0.75,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-acoustic-foley-polish",
+      "name": "Acoustic Foley Polish",
+      "description": "Brings up delicate acoustic guitar, cloth rustle, and subtle foley details without squashing natural feel.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "acoustic",
+        "foley",
+        "detail",
+        "natural"
+      ],
+      "keywords": [
+        "guitar",
+        "delicate",
+        "texture",
+        "cloth",
+        "natural",
+        "gentle lift"
+      ],
+      "use_cases": [
+        "Acoustic guitar",
+        "Subtle film foley",
+        "Nature ambience"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Detail Lift"
+        },
+        {
+          "module_index": 1,
+          "param": "high.gain_db",
+          "label": "Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 2.2,
+            "attack_ms": 18.0,
+            "release_ms": 180.0,
+            "knee_db": 10.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 70.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-aggressive-hard-clip",
+      "name": "Aggressive Hard Clip",
+      "description": "Cuts sharp peaks aggressively for maximum perceived loudness and gritty modern hip-hop or trailer edge.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "clipper",
+        "hard",
+        "loud",
+        "grit"
+      ],
+      "keywords": [
+        "hard clip",
+        "distortion",
+        "trap",
+        "aggressive",
+        "loud drums",
+        "crunch"
+      ],
+      "use_cases": [
+        "Trap/hip-hop kicks",
+        "Aggressive SFX hits",
+        "Distorted transitions"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "reduction_db",
+          "label": "Clip Bite"
+        },
+        {
+          "module_index": 0,
+          "param": "knee",
+          "label": "Hardness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 100.0,
+            "reduction_db": 6.0,
+            "knee": 0.15,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.0,
+            "release_ms": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-micro-dynamics-lift",
+      "name": "Micro-Dynamics Lift",
+      "description": "Parallel upward-style compression that raises quiet room textures and soft notes while leaving loud peaks untouched.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "parallel",
+        "detail",
+        "quiet",
+        "lift"
+      ],
+      "keywords": [
+        "upward",
+        "bring up quiet",
+        "detail",
+        "rich",
+        "fuller",
+        "presence"
+      ],
+      "use_cases": [
+        "Quiet foley layers",
+        "Fingerpicked guitar",
+        "Detailed soundscapes"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mix_pct",
+          "label": "Detail Blend"
+        },
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Sensitivity"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 35.0,
+            "threshold_db": -36.0,
+            "ratio": 6.0,
+            "attack_ms": 8.0,
+            "release_ms": 140.0,
+            "knee_db": 8.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-optical-vocal-smooth",
+      "name": "Optical Vocal Smooth",
+      "description": "Emulates classic LA-2A optical leveling with a soft knee and musical release for silky singing or speech.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "vocal",
+        "optical",
+        "smooth",
+        "warm"
+      ],
+      "keywords": [
+        "la2a",
+        "silky",
+        "singing",
+        "musical",
+        "tube style",
+        "gentle"
+      ],
+      "use_cases": [
+        "Singing vocals",
+        "Warm voiceovers",
+        "Acoustic ballads"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Peak Reduction"
+        },
+        {
+          "module_index": 0,
+          "param": "release_ms",
+          "label": "Smoothness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 260.0,
+            "knee_db": 14.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-broadcast-safe-squash",
+      "name": "Broadcast Safe Squash",
+      "description": "Tightly controls wide dynamic swings with a brickwall -2 dB safety ceiling for broadcast compliance.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "broadcast",
+        "safe",
+        "limiter",
+        "control"
+      ],
+      "keywords": [
+        "tv safe",
+        "strict ceiling",
+        "no clipping",
+        "level control",
+        "even"
+      ],
+      "use_cases": [
+        "Live event clips",
+        "TV commercials",
+        "Multi-source edits"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Control"
+        },
+        {
+          "module_index": 1,
+          "param": "ceiling_db",
+          "label": "Ceiling"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 5.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0,
+            "knee_db": 6.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.5,
+            "ceiling_db": -2.0,
+            "attack_ms": 4.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-percussion-crack",
+      "name": "Percussion Crack",
+      "description": "Sharpens shakers, rimshots, woodblocks, and hand percussion so rhythmic hits cut cleanly through dense tracks.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "percussion",
+        "crack",
+        "rhythm",
+        "crisp"
+      ],
+      "keywords": [
+        "rimshot",
+        "shaker",
+        "tambourine",
+        "woodblock",
+        "clicks",
+        "sharp"
+      ],
+      "use_cases": [
+        "Percussion loops",
+        "UI sound effects",
+        "Rhythmic foley"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Tighten Low"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Crack"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 4.0,
+            "attack_ms": 16.0,
+            "release_ms": 50.0,
+            "knee_db": 3.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dyn-warm-analog-drive",
+      "name": "Warm Analog Drive",
+      "description": "Combines subtle low-mid body with soft-knee clipping to thicken thin recordings with musical warmth.",
+      "category": "dynamics_and_punch",
+      "tags": [
+        "dynamics",
+        "analog",
+        "drive",
+        "warm",
+        "thick"
+      ],
+      "keywords": [
+        "preamp",
+        "console",
+        "warmth",
+        "thicken",
+        "saturation",
+        "rich"
+      ],
+      "use_cases": [
+        "Thin synth leads",
+        "Dry drums",
+        "Warming sterile audio"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Body"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Drive"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 2.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "gain_db": -1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 3.5,
+            "knee": 0.9,
+            "oversample": true
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundnest"
+version = "1.2.0"
+description = "Local semantic and hybrid search engine for sound-effects libraries"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "Sayed Johon", email = "contact.sayedjohon@gmail.com" },
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "python-multipart>=0.0.18",
+    "torch>=2.6.0",
+    "transformers>=4.46.0",
+    "lancedb>=0.17.0",
+    "pyarrow>=18.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.14.0",
+    "soundfile>=0.12.1",
+    "pyloudnorm>=0.1.1",
+    "pydantic>=2.10.0",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "pyyaml>=6.0.2",
+    "mcp>=2.3,<3",
+    "imageio-ffmpeg>=0.6",
+    "tinytag>=2.1",
+]
+
+[project.urls]
+Homepage = "https://junoverseai.com"
+Repository = "https://github.com/sayedjohon/soundnest"
+YouTube = "https://www.youtube.com/@JunoVerseAI"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+    "mypy>=1.13.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+soundnest = "soundnest.cli:main"
+
+[tool.setuptools]
+packages = ["soundnest", "soundnest.eval", "soundnest.fx"]
+
+[tool.setuptools.package-data]
+soundnest = ["agent_skill/*.md"]
+
+[tool.setuptools.package-dir]
+soundnest = "backend"
+"soundnest.eval" = "backend/eval"
+"soundnest.fx" = "backend/fx"
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+mypy_path = "backend"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

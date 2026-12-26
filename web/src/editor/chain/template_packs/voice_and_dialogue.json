@@ -1,0 +1,1827 @@
+{
+  "schema_version": 1,
+  "category": "voice_and_dialogue",
+  "display_name": "Voice & Dialogue",
+  "description": "Clear, warm, natural voice chains for YouTube, podcasts, interviews, and films.",
+  "templates": [
+    {
+      "id": "voice-podcast-host-warm",
+      "name": "Podcast Host Warm",
+      "description": "Full, intimate podcast voice with clean rumble removal, gentle chest warmth, and even volume.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "podcast",
+        "warm",
+        "host",
+        "speech"
+      ],
+      "keywords": [
+        "radio",
+        "clear voice",
+        "microphone",
+        "podcasting",
+        "commentary",
+        "studio"
+      ],
+      "use_cases": [
+        "Podcast episodes",
+        "Solo commentary",
+        "Long-form video essays"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Evenness"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "De-Ess"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 80.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -2.5,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 120.0,
+            "knee_db": 6.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-youtube-creator-crisp",
+      "name": "YouTube Creator Crisp",
+      "description": "Bright, forward voiceover tuned to cut effortlessly through background music and phone speakers.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "youtube",
+        "crisp",
+        "vlog",
+        "voiceover"
+      ],
+      "keywords": [
+        "bright voice",
+        "talking head",
+        "tutorial",
+        "commentary",
+        "creator",
+        "clear"
+      ],
+      "use_cases": [
+        "YouTube talking head",
+        "Software tutorials",
+        "Shorts narration"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Clarity"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Punch"
+        },
+        {
+          "module_index": 3,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 95.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 260.0,
+              "gain_db": -2.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6500.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.5,
+            "attack_ms": 8.0,
+            "release_ms": 95.0,
+            "knee_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-male-deep-presence",
+      "name": "Male Deep Presence",
+      "description": "Balanced lower-register voice modeled on broadcast dynamic mics that tames chest boom while adding edge.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "male",
+        "deep",
+        "baritone",
+        "podcast"
+      ],
+      "keywords": [
+        "sm7b",
+        "deep voice",
+        "chest boom",
+        "broadcast",
+        "masculine",
+        "narration"
+      ],
+      "use_cases": [
+        "Deep narration",
+        "Male podcast hosts",
+        "Documentary voiceovers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Boom Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Presence"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Compress"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 190.0,
+              "gain_db": -2.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 1.8,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 50.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 5500.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 10.0,
+            "release_ms": 130.0,
+            "knee_db": 6.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-female-bright-polish",
+      "name": "Female Bright Polish",
+      "description": "Clear, airy higher-register dialogue with a clean 120 Hz low cut and smooth upper sibilance control.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "female",
+        "bright",
+        "airy",
+        "dialogue"
+      ],
+      "keywords": [
+        "female voice",
+        "smooth",
+        "clear speech",
+        "condenser",
+        "lifestyle",
+        "host"
+      ],
+      "use_cases": [
+        "Female podcast hosts",
+        "Lifestyle vlogs",
+        "Commercial voiceovers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Air"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Smoothness"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "De-Ess"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 260.0,
+              "gain_db": -2.0,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3500.0,
+              "gain_db": 2.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 11000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 7400.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.0,
+            "attack_ms": 8.0,
+            "release_ms": 110.0,
+            "knee_db": 6.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-broadcast-fm-radio",
+      "name": "Broadcast FM Radio",
+      "description": "Punchy, upfront FM radio announcer sound with tight dynamics, warm lows, and subtle soft-clip grit.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "radio",
+        "broadcast",
+        "fm",
+        "announcer"
+      ],
+      "keywords": [
+        "dj voice",
+        "commercial",
+        "radio host",
+        "punchy",
+        "promo",
+        "loud voice"
+      ],
+      "use_cases": [
+        "Radio spots",
+        "Podcast intros",
+        "Promo reads"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Radio Squash"
+        },
+        {
+          "module_index": 3,
+          "param": "mix_pct",
+          "label": "Warm Grit"
+        },
+        {
+          "module_index": 4,
+          "param": "drive_db",
+          "label": "Output Push"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 70.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 125.0,
+              "gain_db": 3.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 350.0,
+              "gain_db": -3.0,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4500.0,
+              "gain_db": 3.0,
+              "q": 0.9,
+              "type": "bell"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 60.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 6000.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 5.0,
+            "attack_ms": 5.0,
+            "release_ms": 85.0,
+            "knee_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 1.5,
+            "knee": 0.7,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-warm-audiobook",
+      "name": "Warm Audiobook Narrator",
+      "description": "Natural, unhurried storytelling voice that preserves subtle emotion while keeping volume comfortable.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "audiobook",
+        "narrator",
+        "warm",
+        "story"
+      ],
+      "keywords": [
+        "storytelling",
+        "calm voice",
+        "natural",
+        "acx",
+        "reading",
+        "intimate"
+      ],
+      "use_cases": [
+        "Audiobooks",
+        "Long-form essays",
+        "Relaxed documentaries"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 2,
+          "param": "ratio",
+          "label": "Gentle Control"
+        },
+        {
+          "module_index": 3,
+          "param": "peak_dbfs",
+          "label": "Peak Target"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 70.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 1.5,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 450.0,
+              "gain_db": -1.8,
+              "q": 1.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 35.0,
+            "max_reduction_db": 5.0,
+            "frequency_hz": 6500.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 2.2,
+            "attack_ms": 15.0,
+            "release_ms": 180.0,
+            "knee_db": 9.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-trailer-movie",
+      "name": "Trailer Movie Voice",
+      "description": "Booming, authoritative movie-trailer narration with a subtle pitch drop, chest weight, and crisp edge.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "trailer",
+        "movie",
+        "deep",
+        "epic"
+      ],
+      "keywords": [
+        "cinema announcer",
+        "epic voice",
+        "deep pitch",
+        "teaser",
+        "action",
+        "dramatic"
+      ],
+      "use_cases": [
+        "Film trailers",
+        "Gaming hype intros",
+        "Teaser ads"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Pitch Drop"
+        },
+        {
+          "module_index": 1,
+          "param": "low.gain_db",
+          "label": "Chest Bass"
+        },
+        {
+          "module_index": 4,
+          "param": "drive_db",
+          "label": "Trailer Push"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -2.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 55.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 110.0,
+              "gain_db": 4.0,
+              "q": 0.9,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 380.0,
+              "gain_db": -3.0,
+              "q": 1.3
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "gain_db": 2.5,
+              "q": 0.9,
+              "type": "bell"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 4.5,
+            "attack_ms": 6.0,
+            "release_ms": 110.0,
+            "knee_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 50.0,
+            "reduction_db": 1.5,
+            "knee": 0.6,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-whisper-asmr",
+      "name": "Whisper ASMR Boost",
+      "description": "Gently lifts quiet whispers and intimate close-mic textures while protecting against sudden peaks.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "whisper",
+        "asmr",
+        "quiet",
+        "intimate"
+      ],
+      "keywords": [
+        "soft voice",
+        "quiet boost",
+        "close mic",
+        "tingles",
+        "late night",
+        "gentle"
+      ],
+      "use_cases": [
+        "ASMR videos",
+        "Quiet whispered dialogue",
+        "Intimate storytelling"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "makeup_db",
+          "label": "Quiet Lift"
+        },
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Crisp Detail"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Soft S"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 250.0,
+              "gain_db": -2.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": 2.0,
+              "q": 0.9
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 2.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 7000.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -32.0,
+            "ratio": 4.0,
+            "attack_ms": 12.0,
+            "release_ms": 180.0,
+            "knee_db": 9.0,
+            "makeup_db": 8.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-dialogue-film-natural",
+      "name": "Dialogue Film Natural",
+      "description": "Transparent cinematic dialogue polish modeled on post-production mixes that keeps natural room realism.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "film",
+        "dialogue",
+        "natural",
+        "cinema"
+      ],
+      "keywords": [
+        "fairlight",
+        "movie speech",
+        "transparent",
+        "actors",
+        "scene",
+        "clean"
+      ],
+      "use_cases": [
+        "Narrative film scenes",
+        "Documentary interviews",
+        "Broadcast TV"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Rumble Cut"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Leveling"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "De-Ess"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 300.0,
+              "gain_db": -2.0,
+              "q": 1.3
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 40.0,
+            "max_reduction_db": 5.0,
+            "frequency_hz": 6800.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.8,
+            "attack_ms": 6.0,
+            "release_ms": 100.0,
+            "knee_db": 8.0,
+            "makeup_db": 2.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-interview-even",
+      "name": "Interview Two-Voice Even",
+      "description": "Balances loud and quiet speakers in the same clip using dual-stage leveling and fast peak control.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "interview",
+        "leveler",
+        "even",
+        "podcast"
+      ],
+      "keywords": [
+        "two voices",
+        "guest call",
+        "zoom",
+        "uneven volume",
+        "panel",
+        "balance"
+      ],
+      "use_cases": [
+        "Remote guest calls",
+        "Street interviews",
+        "Panel discussions"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Body Level"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Peak Catch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 90.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 350.0,
+              "gain_db": -2.0,
+              "q": 1.2
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 3.5,
+            "attack_ms": 12.0,
+            "release_ms": 220.0,
+            "knee_db": 10.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -14.0,
+            "ratio": 5.0,
+            "attack_ms": 2.0,
+            "release_ms": 60.0,
+            "knee_db": 3.0,
+            "makeup_db": 1.5,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 4.0,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-fast-speech-shorts",
+      "name": "Fast Speech Shorts",
+      "description": "Tight, energetic voice preset built for rapid-fire TikTok, Reels, and Shorts playback on phones.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "tiktok",
+        "reels",
+        "shorts",
+        "punchy"
+      ],
+      "keywords": [
+        "fast pacing",
+        "social video",
+        "phone speaker",
+        "energetic",
+        "capcut",
+        "viral"
+      ],
+      "use_cases": [
+        "TikTok voiceovers",
+        "Instagram Reels",
+        "Fast-paced explainers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Pop"
+        },
+        {
+          "module_index": 3,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 240.0,
+              "gain_db": -3.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "gain_db": 3.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10000.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 4.0,
+            "release_ms": 55.0,
+            "knee_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-doc-warmth",
+      "name": "Doc Voiceover Warmth",
+      "description": "Smooth, trustworthy documentary narration with soft midrange taming and subtle studio room glue.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "documentary",
+        "warm",
+        "narration",
+        "smooth"
+      ],
+      "keywords": [
+        "doc",
+        "calm",
+        "trustworthy",
+        "nature video",
+        "brand story",
+        "cinematic"
+      ],
+      "use_cases": [
+        "Historical documentaries",
+        "Nature videos",
+        "Brand story films"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Warmth"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Room Glue"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 160.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1100.0,
+              "gain_db": -1.5,
+              "q": 1.6
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 1.2,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.8,
+            "attack_ms": 12.0,
+            "release_ms": 150.0,
+            "knee_db": 7.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.5,
+            "extra_s": 0.8,
+            "room_size_pct": 25.0,
+            "decay_s": 0.5,
+            "damping_pct": 65.0,
+            "wet_db": -24.0,
+            "seam_ms": 100.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-news-anchor",
+      "name": "News Anchor Clear",
+      "description": "Crisp, authoritative broadcast anchor delivery with zero low-end mud and controlled consonant snap.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "news",
+        "broadcast",
+        "anchor",
+        "clear"
+      ],
+      "keywords": [
+        "tv news",
+        "journalism",
+        "corporate",
+        "reporter",
+        "authoritative",
+        "crisp"
+      ],
+      "use_cases": [
+        "News recaps",
+        "Corporate updates",
+        "Sports highlights VO"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Articulation"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Control"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": -2.5,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "gain_db": 2.5,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 8500.0,
+              "gain_db": 1.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 7.0,
+            "frequency_hz": 6000.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.5,
+            "attack_ms": 6.0,
+            "release_ms": 85.0,
+            "knee_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 4.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-gaming-mic-cut",
+      "name": "Gaming Mic Cut-Through",
+      "description": "Keeps commentary clear over loud gameplay using a keyboard gate, low-cut, and bright presence lift.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "gaming",
+        "stream",
+        "twitch",
+        "discord"
+      ],
+      "keywords": [
+        "gamer mic",
+        "keyboard gate",
+        "gameplay",
+        "headset",
+        "loud",
+        "cut through"
+      ],
+      "use_cases": [
+        "Gameplay commentary",
+        "Stream highlight clips",
+        "Discord voice polish"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Noise Gate"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.gain_db",
+          "label": "Voice Cut"
+        },
+        {
+          "module_index": 3,
+          "param": "drive_db",
+          "label": "Loudness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -42.0,
+            "ratio": 5.0,
+            "range_db": 18.0,
+            "attack_ms": 2.0,
+            "release_ms": 140.0,
+            "knee_db": 6.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 115.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": -3.0,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3300.0,
+              "gain_db": 3.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 5.0,
+            "release_ms": 75.0,
+            "knee_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-over-busy-music",
+      "name": "Vocal Over Busy Music",
+      "description": "Carves low-mid clutter and adds focused intelligibility so voiceovers pop over dense music beds.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "voiceover",
+        "music",
+        "ad",
+        "forward"
+      ],
+      "keywords": [
+        "busy mix",
+        "over beat",
+        "commercial vo",
+        "montage",
+        "pop out",
+        "clear"
+      ],
+      "use_cases": [
+        "Ads with music beds",
+        "Montage voiceovers",
+        "Hype reels"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "De-Mud"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Cut Through"
+        },
+        {
+          "module_index": 2,
+          "param": "ratio",
+          "label": "Density"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 300.0,
+              "gain_db": -3.5,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 3.0,
+              "q": 0.9
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "gain_db": 2.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 60.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 6400.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 4.5,
+            "attack_ms": 6.0,
+            "release_ms": 80.0,
+            "knee_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms",
+            "makeup_db": 3.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.5,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-lavalier-chest-fix",
+      "name": "Lavalier Chest Fix",
+      "description": "Removes chest-mounted lapel mic boominess and restores crisp consonant clarity lost under clothing.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "lavalier",
+        "lapel",
+        "wireless",
+        "interview"
+      ],
+      "keywords": [
+        "chest mic",
+        "clip-on mic",
+        "muffled lav",
+        "rode wireless",
+        "dji mic",
+        "collar"
+      ],
+      "use_cases": [
+        "Lapel mic interviews",
+        "Wedding toasts",
+        "Walk-and-talk vlogs"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Chest Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Clarity Lift"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 100.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 220.0,
+              "gain_db": -3.5,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 600.0,
+              "gain_db": -2.0,
+              "q": 1.5
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "bell"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 45.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 6500.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -19.0,
+            "ratio": 3.0,
+            "attack_ms": 8.0,
+            "release_ms": 110.0,
+            "knee_db": 6.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-mono-centered",
+      "name": "Mono Centered Dialogue",
+      "description": "Collapses off-center stereo mic recordings dead center into clean mono with balanced voice polish.",
+      "category": "voice_and_dialogue",
+      "tags": [
+        "voice",
+        "mono",
+        "center",
+        "dialogue",
+        "fix"
+      ],
+      "keywords": [
+        "one ear",
+        "left channel",
+        "stereo fix",
+        "center voice",
+        "camera mic"
+      ],
+      "use_cases": [
+        "Off-center camera mics",
+        "Single-channel audio fix",
+        "Clean podcast mono"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Evenness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": -2.0,
+              "q": 1.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 1.2,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 3.0,
+            "attack_ms": 8.0,
+            "release_ms": 110.0,
+            "knee_db": 6.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2740 @@
+{
+  "schema_version": 1,
+  "category": "horror_and_scifi",
+  "display_name": "Horror & Sci-Fi",
+  "description": "Paranormal whispers, analog horror tapes, cybernetic androids, spaceship hums, and futuristic FX.",
+  "templates": [
+    {
+      "id": "horror-evp-whisper",
+      "name": "Paranormal EVP Whisper",
+      "description": "Turns dialogue into a thin, eerie spirit-box whisper floating inside cold empty air.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "ghost",
+        "whisper",
+        "evp",
+        "voice"
+      ],
+      "keywords": [
+        "paranormal",
+        "spirit box",
+        "haunted",
+        "ghost voice",
+        "creepy whisper"
+      ],
+      "use_cases": [
+        "Found-footage horror dialogue",
+        "Paranormal podcast stings",
+        "Ghost scenes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "semitones",
+          "label": "Spirit Pitch"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Ghost Air"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 550.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 5.5,
+              "q": 1.6
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 2.0,
+            "cents": 18.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 85.0,
+            "threshold_db": -26.0,
+            "ratio": 4.5,
+            "attack_ms": 4.0,
+            "release_ms": 90.0,
+            "knee_db": 4.0,
+            "makeup_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.0,
+            "extra_s": 3.8,
+            "room_size_pct": 82.0,
+            "decay_s": 3.1,
+            "damping_pct": 30.0,
+            "wet_db": -7.0,
+            "seam_ms": 150.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-cursed-vhs-voice",
+      "name": "Cursed VHS Voice",
+      "description": "Applies worn magnetic tape pitch drag, choked midrange, and gritty saturation for analog horror.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "vhs",
+        "tape",
+        "analog-horror",
+        "voice"
+      ],
+      "keywords": [
+        "cursed tape",
+        "vhs horror",
+        "old cassette",
+        "found footage",
+        "corrupt"
+      ],
+      "use_cases": [
+        "Analog horror narration",
+        "Corrupted archival logs",
+        "Creepy broadcasts"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "cents",
+          "label": "Tape Drag"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Tape Grit"
+        },
+        {
+          "module_index": 3,
+          "param": "width_pct",
+          "label": "Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 240.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 320.0,
+              "gain_db": 3.0,
+              "q": 1.4,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1400.0,
+              "gain_db": 4.0,
+              "q": 2.2
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "gain_db": -6.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5800.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -1.0,
+            "cents": -35.0
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 4.5,
+            "knee": 0.2,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 45.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 90.0,
+            "threshold_db": -22.0,
+            "ratio": 5.0,
+            "attack_ms": 8.0,
+            "release_ms": 180.0,
+            "knee_db": 5.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.5,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-haunted-radio-static",
+      "name": "Haunted Radio Static",
+      "description": "Squeezes speech into a jagged AM receiver band with clipped peaks and dead-air dropout gating.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "radio",
+        "static",
+        "am-band",
+        "mono"
+      ],
+      "keywords": [
+        "ghost radio",
+        "spooky broadcast",
+        "crackling voice",
+        "haunted",
+        "old radio"
+      ],
+      "use_cases": [
+        "Abandoned radio broadcasts",
+        "Thriller walkie cues",
+        "Creepy clues"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Static Bite"
+        },
+        {
+          "module_index": 2,
+          "param": "threshold_db",
+          "label": "Dropout Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 480.0,
+              "slope": 36
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2100.0,
+              "gain_db": 7.0,
+              "q": 2.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 5.5,
+            "knee": 0.1,
+            "oversample": true
+          }
+        },
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -32.0,
+            "ratio": 10.0,
+            "range_db": 45.0,
+            "attack_ms": 1.0,
+            "release_ms": 45.0,
+            "knee_db": 2.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-cybernetic-android",
+      "name": "Cybernetic AI Android",
+      "description": "Sharpens vocals with clinical precision, tight dynamics, and a cold metallic upper-mid sheen.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "android",
+        "robot",
+        "ai",
+        "voice"
+      ],
+      "keywords": [
+        "cyborg",
+        "synthetic voice",
+        "sci-fi ai",
+        "robotic",
+        "android speech"
+      ],
+      "use_cases": [
+        "AI assistant dialogue",
+        "Sci-fi game android lines",
+        "Tech intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Metal Edge"
+        },
+        {
+          "module_index": 1,
+          "param": "cents",
+          "label": "Robot Detune"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Hull Ring"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 140.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "gain_db": 4.5,
+              "q": 2.8
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 3.0,
+              "q": 0.9,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 14500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": 22.0
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 8.0,
+            "attack_ms": 1.5,
+            "release_ms": 45.0,
+            "knee_db": 2.0,
+            "makeup_db": 5.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.3,
+            "extra_s": 0.8,
+            "room_size_pct": 18.0,
+            "decay_s": 0.35,
+            "damping_pct": 15.0,
+            "wet_db": -12.0,
+            "seam_ms": 40.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.5,
+            "release_ms": 50.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-mech-suit-pa",
+      "name": "Mech Suit PA",
+      "description": "Projects voice through an armored helmet speaker with heavy bass drop and clipped PA midrange.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "mech",
+        "helmet",
+        "pa",
+        "voice"
+      ],
+      "keywords": [
+        "exosuit",
+        "power armor",
+        "titan voice",
+        "helmet comms",
+        "radio armor"
+      ],
+      "use_cases": [
+        "Mech pilot callouts",
+        "Armored villain radio lines",
+        "Sci-fi battles"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Suit Drop"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "PA Drive"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -3.0,
+            "cents": -12.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 180.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 240.0,
+              "gain_db": 4.0,
+              "q": 1.6,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1850.0,
+              "gain_db": 6.0,
+              "q": 2.0
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 4400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 5.0,
+            "knee": 0.15,
+            "oversample": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 6.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0,
+            "knee_db": 3.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.4,
+            "extra_s": 1.0,
+            "room_size_pct": 25.0,
+            "decay_s": 0.45,
+            "damping_pct": 40.0,
+            "wet_db": -14.0,
+            "seam_ms": 60.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.8,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-spaceship-bridge-hum",
+      "name": "Spaceship Bridge Hum",
+      "description": "Deepens mechanical hums and fans into a warm, pressurized starship deck room-tone bed.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "ambience",
+        "spaceship",
+        "hum",
+        "drone"
+      ],
+      "keywords": [
+        "starship hum",
+        "bridge background",
+        "engine room",
+        "room tone",
+        "sci-fi bed"
+      ],
+      "use_cases": [
+        "Spaceship interior room tone",
+        "Sci-fi scene beds",
+        "Focus ambience"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Hull Sub"
+        },
+        {
+          "module_index": 2,
+          "param": "width_pct",
+          "label": "Deck Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 32.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 85.0,
+              "gain_db": 5.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 380.0,
+              "gain_db": -3.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 1800.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 3.5,
+            "attack_ms": 35.0,
+            "release_ms": 400.0,
+            "knee_db": 8.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 135.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 3.4,
+            "room_size_pct": 70.0,
+            "decay_s": 2.6,
+            "damping_pct": 65.0,
+            "wet_db": -11.0,
+            "seam_ms": 250.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -3.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-warp-jump-whoosh",
+      "name": "Warp Jump Whoosh",
+      "description": "Sculpts whooshes into a slamming hyperdrive surge with wide stereo lift and a four-second bloom.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "whoosh",
+        "warp",
+        "transition",
+        "impact"
+      ],
+      "keywords": [
+        "hyperdrive",
+        "lightspeed",
+        "space jump",
+        "sci-fi transition",
+        "sweep"
+      ],
+      "use_cases": [
+        "Hyperspace jump transitions",
+        "Trailer riser-to-impact hits",
+        "Sci-fi cuts"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Warp Punch"
+        },
+        {
+          "module_index": 4,
+          "param": "extra_s",
+          "label": "Tail Runway"
+        },
+        {
+          "module_index": 4,
+          "param": "wet_db",
+          "label": "Bloom Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 40.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 100.0,
+              "gain_db": 6.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 7500.0,
+              "gain_db": 4.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 65.0,
+            "reduction_db": 4.0,
+            "knee": 0.35,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 165.0
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 280.0,
+            "fade_out_ms": 0.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.8,
+            "extra_s": 4.5,
+            "room_size_pct": 92.0,
+            "decay_s": 3.8,
+            "damping_pct": 35.0,
+            "wet_db": -6.0,
+            "seam_ms": 160.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -0.5,
+            "attack_ms": 0.5,
+            "release_ms": 70.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-alien-hive-drone",
+      "name": "Alien Hive Drone",
+      "description": "Drops organic textures by an octave with resonant low-mids and a vast cavernous sci-fi bed.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "alien",
+        "drone",
+        "horror",
+        "texture"
+      ],
+      "keywords": [
+        "xenomorph",
+        "hive ambience",
+        "monster bed",
+        "cosmic dread",
+        "sub drone"
+      ],
+      "use_cases": [
+        "Alien nest sound beds",
+        "Sci-fi horror suspense",
+        "Dark trailers"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Hive Depth"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.gain_db",
+          "label": "Resonance"
+        },
+        {
+          "module_index": 4,
+          "param": "wet_db",
+          "label": "Cavern Mix"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -12.0,
+            "cents": -18.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 28.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 75.0,
+              "gain_db": 5.0,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 680.0,
+              "gain_db": 4.5,
+              "q": 3.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 4.0,
+            "attack_ms": 25.0,
+            "release_ms": 450.0,
+            "knee_db": 6.0,
+            "makeup_db": 5.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 150.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 3.0,
+            "extra_s": 5.8,
+            "room_size_pct": 96.0,
+            "decay_s": 5.0,
+            "damping_pct": 55.0,
+            "wet_db": -5.0,
+            "seam_ms": 260.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 140.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-ghost-breath-tail",
+      "name": "Ghost Breath Tail",
+      "description": "Extends short breaths or whispers into a long, icy spectral decay that chills the room.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "breath",
+        "ghost",
+        "reverb",
+        "airy"
+      ],
+      "keywords": [
+        "haunted breath",
+        "spirit tail",
+        "eerie exhale",
+        "spectral",
+        "phantom"
+      ],
+      "use_cases": [
+        "Jump-scare exhale tails",
+        "Supernatural transitions",
+        "Horror sound design"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Air Sheen"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Runway"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Ghost Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 420.0,
+              "slope": 12
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6800.0,
+              "gain_db": 5.0,
+              "q": 0.7,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 12500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 80.0,
+            "intensity_pct": 40.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 5800.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 3.5,
+            "extra_s": 6.0,
+            "room_size_pct": 95.0,
+            "decay_s": 5.2,
+            "damping_pct": 25.0,
+            "wet_db": -4.0,
+            "seam_ms": 220.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.5,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-creepy-music-box",
+      "name": "Creepy Music Box",
+      "description": "Ages plucks and chimes with eerie flat detuning, brittle highs, and a hollow hallway echo.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "music-box",
+        "detuned",
+        "eerie",
+        "chime"
+      ],
+      "keywords": [
+        "haunted toy",
+        "creepy lullaby",
+        "broken chime",
+        "nursery horror",
+        "detuned"
+      ],
+      "use_cases": [
+        "Haunted nursery cues",
+        "Psychological horror themes",
+        "Halloween intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "cents",
+          "label": "Sour Tune"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Hall Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": -38.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 380.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "gain_db": 4.0,
+              "q": 1.8
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 8200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.4,
+            "extra_s": 4.5,
+            "room_size_pct": 78.0,
+            "decay_s": 3.8,
+            "damping_pct": 42.0,
+            "wet_db": -6.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-underwater-sonar-ping",
+      "name": "Underwater Sonar Ping",
+      "description": "Focuses tones into a ringing submarine radar ping fading across deep cold ocean water.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "sonar",
+        "underwater",
+        "submarine",
+        "ping"
+      ],
+      "keywords": [
+        "sonar beep",
+        "deep sea",
+        "radar ping",
+        "submerged echo",
+        "abyss"
+      ],
+      "use_cases": [
+        "Submarine thriller scenes",
+        "Deep-ocean sci-fi alerts",
+        "Tension pulses"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Ping Ring"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Ocean Runway"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 750.0,
+              "slope": 36
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1650.0,
+              "gain_db": 6.5,
+              "q": 3.5
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 5.0,
+            "attack_ms": 1.0,
+            "release_ms": 150.0,
+            "knee_db": 2.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 3.0,
+            "extra_s": 5.4,
+            "room_size_pct": 90.0,
+            "decay_s": 4.6,
+            "damping_pct": 60.0,
+            "wet_db": -5.0,
+            "seam_ms": 90.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.5,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-dystopian-megaphone",
+      "name": "Dystopian City Megaphone",
+      "description": "Blasts curfew announcements through a harsh street horn echoing across towering concrete canyons.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "megaphone",
+        "dystopian",
+        "pa",
+        "voice"
+      ],
+      "keywords": [
+        "curfew",
+        "cyberpunk city",
+        "loudspeaker",
+        "bullhorn",
+        "siren voice"
+      ],
+      "use_cases": [
+        "Dystopian loudspeaker warnings",
+        "Cyberpunk worldbuilding",
+        "Post-apocalyptic"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Horn Grit"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "City Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 520.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1950.0,
+              "gain_db": 8.0,
+              "q": 1.7
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3900.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 80.0,
+            "reduction_db": 5.0,
+            "knee": 0.15,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 2.6,
+            "extra_s": 5.0,
+            "room_size_pct": 94.0,
+            "decay_s": 4.2,
+            "damping_pct": 50.0,
+            "wet_db": -8.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.8,
+            "release_ms": 75.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-time-freeze-drop",
+      "name": "Time Freeze Drop",
+      "description": "Crashes any sound ten semitones downward into a thick low-pass vacuum halt for bullet-time moments.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "time-stop",
+        "slowdown",
+        "drop",
+        "impact"
+      ],
+      "keywords": [
+        "time freeze",
+        "bullet time",
+        "power down",
+        "bass dive",
+        "slow motion"
+      ],
+      "use_cases": [
+        "Slow-motion action freezes",
+        "Power-down hits",
+        "Sci-fi time stops"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Drop Depth"
+        },
+        {
+          "module_index": 1,
+          "param": "lp.freq_hz",
+          "label": "Vacuum Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -10.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 28.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 110.0,
+              "gain_db": 6.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 900.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 20.0,
+            "fade_out_ms": 0.0,
+            "curve": "linear"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.2,
+            "extra_s": 4.2,
+            "room_size_pct": 88.0,
+            "decay_s": 3.4,
+            "damping_pct": 70.0,
+            "wet_db": -6.0,
+            "seam_ms": 110.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -0.5,
+            "attack_ms": 0.8,
+            "release_ms": 110.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-possessed-low-voice",
+      "name": "Possessed Low Voice",
+      "description": "Plunges speech into a guttural demonic register with aggressive compression and dark chamber space.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "demon",
+        "possessed",
+        "deep-voice",
+        "monster"
+      ],
+      "keywords": [
+        "evil voice",
+        "exorcism",
+        "monster pitch",
+        "deep horror",
+        "devil voice"
+      ],
+      "use_cases": [
+        "Demonic possession scenes",
+        "Villain monster narration",
+        "Halloween clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Demon Pitch"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Growl Grit"
+        },
+        {
+          "module_index": 4,
+          "param": "wet_db",
+          "label": "Chamber"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -7.0,
+            "cents": -15.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 55.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": 5.5,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 950.0,
+              "gain_db": 3.0,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 3.5,
+            "knee": 0.25,
+            "oversample": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 6.0,
+            "attack_ms": 3.0,
+            "release_ms": 110.0,
+            "knee_db": 4.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 3.4,
+            "room_size_pct": 84.0,
+            "decay_s": 2.8,
+            "damping_pct": 55.0,
+            "wet_db": -9.0,
+            "seam_ms": 130.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.8,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-abandoned-asylum-hall",
+      "name": "Abandoned Asylum Hall",
+      "description": "Places footsteps or voices inside a bleak, empty concrete corridor with a cold five-second decay.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "reverb",
+        "hallway",
+        "asylum",
+        "spooky"
+      ],
+      "keywords": [
+        "empty corridor",
+        "haunted building",
+        "abandoned hospital",
+        "cold room",
+        "long echo"
+      ],
+      "use_cases": [
+        "Abandoned building dialogue",
+        "Footsteps down empty corridors",
+        "Urbex videos"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Hall Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Echo Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 120.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": -2.5,
+              "q": 1.3
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4500.0,
+              "gain_db": -3.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 3.2,
+            "extra_s": 5.6,
+            "room_size_pct": 93.0,
+            "decay_s": 4.8,
+            "damping_pct": 38.0,
+            "wet_db": -5.0,
+            "seam_ms": 180.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-laser-plasma-zap",
+      "name": "Laser Plasma Zap",
+      "description": "Snaps transients into bright, sizzling blaster bolts with tight clipped high-energy punch.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "laser",
+        "plasma",
+        "weapon",
+        "sfx"
+      ],
+      "keywords": [
+        "blaster",
+        "raygun",
+        "sci-fi gun",
+        "energy zap",
+        "pew"
+      ],
+      "use_cases": [
+        "Sci-fi blaster foley",
+        "Shooter weapon hits",
+        "Arcade lasers"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.freq_hz",
+          "label": "Zap Tone"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Sizzle"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "gain_db": 5.5,
+              "q": 2.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 4.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 85.0,
+            "reduction_db": 6.0,
+            "knee": 0.1,
+            "oversample": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 7.0,
+            "attack_ms": 0.5,
+            "release_ms": 40.0,
+            "knee_db": 1.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 0.45,
+            "extra_s": 1.0,
+            "room_size_pct": 38.0,
+            "decay_s": 0.5,
+            "damping_pct": 30.0,
+            "wet_db": -13.0,
+            "seam_ms": 35.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -0.5,
+            "attack_ms": 0.3,
+            "release_ms": 40.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-hologram-transmission",
+      "name": "Hologram Transmission",
+      "description": "Floats voices in a glossy, wide futuristic bandpass bubble with subtle metallic shimmer.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "hologram",
+        "transmission",
+        "voice",
+        "futuristic"
+      ],
+      "keywords": [
+        "holo message",
+        "projected voice",
+        "spaceship call",
+        "beam voice",
+        "star wars"
+      ],
+      "use_cases": [
+        "Holographic message scenes",
+        "Futuristic UI voiceovers",
+        "Sci-fi calls"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "width_pct",
+          "label": "Holo Width"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Shimmer"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 380.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": 4.5,
+              "q": 1.8
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 6400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 0.0,
+            "cents": 16.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 145.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.0,
+            "room_size_pct": 42.0,
+            "decay_s": 1.2,
+            "damping_pct": 20.0,
+            "wet_db": -9.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-nightmare-reversed-swell",
+      "name": "Nightmare Reversed Swell",
+      "description": "Reverses audio into a rising dread swell with dark reverb pulled backward straight into the hit.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "reverse",
+        "swell",
+        "riser",
+        "nightmare"
+      ],
+      "keywords": [
+        "backwards audio",
+        "ghost swell",
+        "reverse scare",
+        "tension build",
+        "creepy"
+      ],
+      "use_cases": [
+        "Horror jump-scare build-ups",
+        "Dream sequence transitions",
+        "Creepy reveals"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Dread Pull"
+        },
+        {
+          "module_index": 4,
+          "param": "fade_in_ms",
+          "label": "Fade Rise"
+        }
+      ],
+      "steps": [
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 3.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6000.0,
+              "gain_db": 3.0,
+              "q": 0.8,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.8,
+            "extra_s": 3.4,
+            "room_size_pct": 86.0,
+            "decay_s": 2.7,
+            "damping_pct": 45.0,
+            "wet_db": -6.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "reverse",
+          "params": {}
+        },
+        {
+          "type": "fades",
+          "params": {
+            "fade_in_ms": 350.0,
+            "fade_out_ms": 20.0,
+            "curve": "equal-power"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 1.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-glitchy-android-cut",
+      "name": "Glitchy Android Cut",
+      "description": "Chops synthetic speech with aggressive gating, hard clipping, and cold treble malfunction bite.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "glitch",
+        "android",
+        "stutter",
+        "voice"
+      ],
+      "keywords": [
+        "broken robot",
+        "malfunction",
+        "digital glitch",
+        "chopped ai",
+        "corrupt"
+      ],
+      "use_cases": [
+        "Malfunctioning robot dialogue",
+        "Cyberpunk error cues",
+        "Glitch transitions"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Chop Gate"
+        },
+        {
+          "module_index": 3,
+          "param": "reduction_db",
+          "label": "Glitch Clip"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 14.0,
+            "range_db": 55.0,
+            "attack_ms": 0.5,
+            "release_ms": 25.0,
+            "knee_db": 1.0
+          }
+        },
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": 1.0,
+            "cents": -25.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 260.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3900.0,
+              "gain_db": 5.0,
+              "q": 3.0
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 12000.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 5.0,
+            "knee": 0.05,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.4,
+            "release_ms": 35.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-subterranean-rumble",
+      "name": "Subterranean Rumble",
+      "description": "Strips away highs to leave a chest-shaking underground tremor for deep suspense and dread.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "sub",
+        "rumble",
+        "bass",
+        "tension"
+      ],
+      "keywords": [
+        "cave rumble",
+        "underground shake",
+        "dread bass",
+        "earthquake",
+        "low boom"
+      ],
+      "use_cases": [
+        "Underground horror tension",
+        "Trailer low-end beds",
+        "Earthquake scenes"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Earthquake"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Rumble Cap"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 24.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 62.0,
+              "gain_db": 8.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 280.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -26.0,
+            "ratio": 4.0,
+            "attack_ms": 20.0,
+            "release_ms": 320.0,
+            "knee_db": 6.0,
+            "makeup_db": 4.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 35.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 160.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-crypt-door-boom",
+      "name": "Crypt Door Boom",
+      "description": "Turns heavy slams into colossal stone thuds ringing across a buried subterranean vault.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "impact",
+        "boom",
+        "door",
+        "crypt"
+      ],
+      "keywords": [
+        "dungeon door",
+        "stone thud",
+        "heavy slam",
+        "tomb",
+        "epic boom"
+      ],
+      "use_cases": [
+        "Heavy dungeon door slams",
+        "Horror reveal hits",
+        "Fantasy tomb doors"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "semitones",
+          "label": "Stone Mass"
+        },
+        {
+          "module_index": 3,
+          "param": "extra_s",
+          "label": "Vault Runway"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Vault Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "pitch",
+          "params": {
+            "semitones": -5.0,
+            "cents": 0.0
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 28.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 80.0,
+              "gain_db": 7.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 2600.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 70.0,
+            "reduction_db": 4.5,
+            "knee": 0.2,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 3.0,
+            "extra_s": 5.5,
+            "room_size_pct": 95.0,
+            "decay_s": 4.8,
+            "damping_pct": 62.0,
+            "wet_db": -5.0,
+            "seam_ms": 130.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -0.5,
+            "attack_ms": 0.8,
+            "release_ms": 120.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-attic-floor-creak",
+      "name": "Attic Floor Creak",
+      "description": "Brings out dry wood friction and tight dusty resonance for suspenseful haunted-house footsteps.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "foley",
+        "creak",
+        "wood",
+        "suspense"
+      ],
+      "keywords": [
+        "floorboard",
+        "attic step",
+        "old house",
+        "creaky door",
+        "wood groan"
+      ],
+      "use_cases": [
+        "Haunted house foley",
+        "Close-up suspense footsteps",
+        "Thriller interiors"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Wood Scrape"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Dusty Room"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 220.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1600.0,
+              "gain_db": 5.0,
+              "q": 2.4
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 5500.0,
+              "gain_db": 2.5,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 90.0,
+            "threshold_db": -24.0,
+            "ratio": 3.5,
+            "attack_ms": 12.0,
+            "release_ms": 120.0,
+            "knee_db": 5.0,
+            "makeup_db": 3.0,
+            "auto_makeup": false,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 2.0,
+            "room_size_pct": 48.0,
+            "decay_s": 1.3,
+            "damping_pct": 58.0,
+            "wet_db": -10.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "normalize",
+          "params": {
+            "peak_dbfs": -2.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-cryo-chamber-hiss",
+      "name": "Cryo Chamber Hiss",
+      "description": "Polishes air vents and steam bursts into icy, wide-stereo pressurized airlock hiss.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "cryo",
+        "steam",
+        "hiss",
+        "airlock"
+      ],
+      "keywords": [
+        "airlock hiss",
+        "freeze vent",
+        "sci-fi steam",
+        "frost burst",
+        "pressure"
+      ],
+      "use_cases": [
+        "Airlock and pod openings",
+        "Cold lab steam foley",
+        "Spaceship doors"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "high.gain_db",
+          "label": "Frost Air"
+        },
+        {
+          "module_index": 3,
+          "param": "extra_s",
+          "label": "Hiss Runway"
+        },
+        {
+          "module_index": 3,
+          "param": "wet_db",
+          "label": "Chamber Tail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "slope": 24
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9000.0,
+              "gain_db": 4.5,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 65.0,
+            "intensity_pct": 35.0,
+            "max_reduction_db": 5.0,
+            "frequency_hz": 6200.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 155.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "end_tail",
+            "tail_s": 2.0,
+            "extra_s": 3.8,
+            "room_size_pct": 76.0,
+            "decay_s": 3.0,
+            "damping_pct": 20.0,
+            "wet_db": -7.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 1.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-force-field-pulse",
+      "name": "Force Field Pulse",
+      "description": "Wraps synth tones in resonant midrange hum and soft-clipped warmth like an active energy shield.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "shield",
+        "energy",
+        "pulse",
+        "hum"
+      ],
+      "keywords": [
+        "force field",
+        "energy barrier",
+        "plasma shield",
+        "sci-fi hum",
+        "reactor"
+      ],
+      "use_cases": [
+        "Sci-fi shield activations",
+        "Reactor core ambiences",
+        "Cyberpunk UI"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.freq_hz",
+          "label": "Shield Tone"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Energy Hum"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 70.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": 4.0,
+              "q": 1.2,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 860.0,
+              "gain_db": 5.5,
+              "q": 4.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5500.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 60.0,
+            "reduction_db": 3.5,
+            "knee": 0.35,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 160.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.4,
+            "extra_s": 2.8,
+            "room_size_pct": 68.0,
+            "decay_s": 2.1,
+            "damping_pct": 35.0,
+            "wet_db": -8.0,
+            "seam_ms": 100.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 0.8,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "horror-whispering-shadow",
+      "name": "Whispering Shadow Voices",
+      "description": "Widens quiet whispers to 190% stereo with hollow room echo so voices feel like they surround your head.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "horror",
+        "whisper",
+        "wide",
+        "surround",
+        "creepy"
+      ],
+      "keywords": [
+        "voices in head",
+        "binaural feel",
+        "surround whisper",
+        "haunting",
+        "thriller"
+      ],
+      "use_cases": [
+        "Psychological horror scenes",
+        "Headphone scare moments",
+        "Inner-voice whispers"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "width_pct",
+          "label": "Surround Width"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Shadow Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 320.0,
+              "slope": 24
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 6500.0,
+              "gain_db": 3.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 190.0
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.4,
+            "extra_s": 3.2,
+            "room_size_pct": 76.0,
+            "decay_s": 2.5,
+            "damping_pct": 36.0,
+            "wet_db": -8.5,
+            "seam_ms": 120.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 2.0,
+            "release_ms": 90.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "scifi-deep-space-void",
+      "name": "Deep Space Void",
+      "description": "Drenches tones in a ten-second dark vacuum tail with rolled highs for lonely outer-space vistas.",
+      "category": "horror_and_scifi",
+      "tags": [
+        "scifi",
+        "space",
+        "void",
+        "ambient",
+        "10s"
+      ],
+      "keywords": [
+        "outer space",
+        "nebula",
+        "lonely",
+        "cosmic",
+        "vast",
+        "interstellar"
+      ],
+      "use_cases": [
+        "Space documentary shots",
+        "Sci-fi title cards",
+        "Cosmic ambience"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Void Darkness"
+        },
+        {
+          "module_index": 1,
+          "param": "extra_s",
+          "label": "Void Runway"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Void Depth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 45.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 3.0,
+            "extra_s": 10.5,
+            "room_size_pct": 100.0,
+            "decay_s": 9.2,
+            "damping_pct": 72.0,
+            "wet_db": -6.0,
+            "seam_ms": 350.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true,
+            "width_pct": 170.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 3.0,
+            "release_ms": 150.0
+          }
+        }
+      ]
+    }
+  ]
+}

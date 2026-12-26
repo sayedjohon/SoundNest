@@ -1,0 +1,6774 @@
+@import "./design-system/styles.css";
+
+:root {
+  --presence: 0.45;
+  --sfx-row-cols: 32px minmax(180px, 1.15fr) minmax(140px, 1.5fr) 74px 52px max-content;
+  /* The one spacing value for layout: gap between panels, and between a panel and
+     the page edge or a bar, on the main page and in Studio alike
+     (DESIGN.md "Readability Rules"). */
+  --sfx-gutter: var(--space-2);
+  /* Horizontal content inset inside full-width bars (header, filters, banners,
+     transport, status). */
+  --sfx-bar-inset: var(--space-5);
+}
+
+/* Readable control floor: 28px small, 32px regular (compact density keeps the kit's sizes). */
+:root:not([data-density="compact"]) {
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+}
+
+/* Number fields are typed into or stepped with the arrow keys; the browser's spinner arrows are
+   a native control that does not belong to the kit. */
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ===== Readability layer =====
+   Words in the body font as written; mono only for values (DESIGN.md "Readability Rules").
+   These restyle the kit's uppercase mono label classes app-wide; panel titles keep
+   the kit's uppercase mono, it marks the section level. */
+.ds-microlabel {
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-secondary);
+}
+
+.ds-menu-header {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Badges carry user data (tags); show it as written. */
+.ds-badge {
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-app);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] { color-scheme: light; }
+
+/* ===== Studio App Shell ===== */
+.sfx-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--surface-app);
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* ===== Top Two-Tier Studio Header ===== */
+/* Bars frame the page: full width, raised surface, hairlines between them. */
+.sfx-toolbar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 20;
+  background: var(--surface-panel);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+}
+
+/* Tier 1: Brand + Transport Readout + Workspace Utilities */
+.sfx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--sfx-bar-inset);
+}
+
+.sfx-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.sfx-brand-mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition:
+    box-shadow var(--duration-base) var(--ease-out),
+    transform 180ms var(--ease-spring);
+}
+
+.sfx-brand-logo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  display: block;
+  object-fit: cover;
+}
+
+/* Soft animated blue glow & radiating wave aura while any sound plays (no hard border). */
+.sfx-brand-mark.is-live {
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.55),
+    0 0 24px rgba(37, 99, 235, 0.38);
+  animation: sfx-live-breathe 2.2s ease-in-out infinite;
+}
+
+.sfx-brand-mark.is-live::before,
+.sfx-brand-mark.is-live::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 9px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.42) 0%,
+    rgba(37, 99, 235, 0.22) 55%,
+    rgba(37, 99, 235, 0) 78%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: sfx-live-wave-ripple 2.4s ease-out infinite;
+}
+
+.sfx-brand-mark.is-live::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes sfx-live-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(56, 189, 248, 0.45),
+      0 0 22px rgba(37, 99, 235, 0.32);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 16px rgba(125, 211, 252, 0.72),
+      0 0 32px rgba(37, 99, 235, 0.5);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sfx-live-wave-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfx-brand-mark.is-live,
+  .sfx-brand-mark.is-live::before,
+  .sfx-brand-mark.is-live::after {
+    animation: none;
+  }
+  .sfx-brand-mark.is-live::before,
+  .sfx-brand-mark.is-live::after {
+    opacity: 0;
+  }
+}
+
+.sfx-brand-title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.sfx-brand-count {
+  font-size: var(--font-size-sm);
+  font-feature-settings: var(--tnum);
+  color: var(--text-tertiary);
+}
+
+.sfx-transport-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  margin-left: var(--space-4);
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Items keep their shape; the strip clips from the end (meter first) when narrow. */
+.sfx-transport-strip > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sfx-readout-val {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-feature-settings: var(--tnum);
+  line-height: 1.25;
+  width: 112px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sfx-readout-val.warm {
+  color: var(--text-secondary);
+}
+
+/* Tier 2: Full-Width Hero Search Command Bar */
+.sfx-command-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--sfx-bar-inset);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-search-box-wrap {
+  position: relative;
+  flex: 1 1 320px;
+  min-width: 220px;
+}
+
+.sfx-search-hero-box {
+  height: var(--control-height-lg);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  border: var(--border-width) solid var(--border-strong);
+  box-shadow: var(--inset-rail);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-search-hero-box.disabled {
+  opacity: 0.55;
+  border-color: var(--border-subtle);
+  box-shadow: var(--inset-rail);
+}
+
+.sfx-search-hero-box:not(.disabled):hover {
+  border-color: var(--primary-400);
+}
+
+.sfx-search-hero-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring), var(--inset-rail);
+}
+
+.sfx-search-hero-icon {
+  color: var(--primary-400);
+  flex-shrink: 0;
+}
+
+.sfx-search-hero-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: var(--font-size-md);
+  font-family: var(--font-body);
+  font-weight: 500;
+  width: 100%;
+  min-width: 0;
+}
+
+.sfx-command-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.sfx-btn-lg {
+  height: var(--control-height-lg);
+}
+
+.sfx-divider-v {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  margin: 0 var(--space-1);
+}
+
+/* Collapsible Filter Drawer */
+.sfx-filter-drawer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--sfx-bar-inset);
+  border-top: var(--border-width) solid var(--border-subtle);
+  animation: sfx-drawer-in 260ms var(--ease-out) both;
+}
+
+.sfx-filter-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+}
+
+.sfx-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* Live Background Indexing Banner */
+.sfx-index-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  /* A bar under the search row, not a box in the gutter. */
+  padding: var(--space-2) var(--sfx-bar-inset);
+  background: var(--surface-panel);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  flex-shrink: 0;
+  animation: sfx-drawer-in var(--duration-base) var(--ease-out) both;
+}
+
+.sfx-warning-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--sfx-bar-inset);
+  background: var(--warning-muted-bg);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  color: var(--warning-500);
+  font-size: var(--font-size-sm);
+  flex-shrink: 0;
+  animation: sfx-drawer-in var(--duration-base) var(--ease-out) both;
+}
+
+/* ===== Main Workspace ===== */
+.sfx-workspace {
+  display: flex;
+  flex: 1;
+  gap: var(--sfx-gutter);
+  min-height: 0;
+  padding: var(--sfx-gutter);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Every pane is a panel on the app background. */
+.sfx-main,
+.sfx-folder-pane,
+.sfx-inspector,
+.sfx-pane-tab {
+  background: var(--surface-panel);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sfx-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  container-name: main-list;
+}
+
+/* ===== Panel Dividers & Collapsed Tabs ===== */
+.sfx-pane-divider {
+  /* Fills the gutter between two panels (cancels the flex gap on both sides). */
+  width: var(--sfx-gutter);
+  margin: 0 calc(-1 * var(--sfx-gutter));
+  flex-shrink: 0;
+  position: relative;
+  z-index: 6;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sfx-pane-divider::before {
+  /* invisible hit zone, wider than the hairline */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.sfx-pane-divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-pane-divider:hover::after,
+.sfx-pane-divider.dragging::after {
+  opacity: 0.9;
+}
+
+body.sfx-resizing-x {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.sfx-pane-tab {
+  width: 28px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-pane-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.sfx-pane-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-pane-tab-label {
+  writing-mode: vertical-rl;
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Proper-size panel collapse button (matches ds-btn-sm height, visible border) */
+.sfx-panel-btn {
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-panel-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.sfx-panel-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ===== Folder Browser Pane ===== */
+.sfx-folder-pane {
+  width: 236px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sfx-folder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sfx-folder-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sfx-folder-search {
+  margin: var(--space-2) var(--space-3);
+  height: var(--control-height-sm, 28px);
+  flex-shrink: 0;
+}
+
+.sfx-ft-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sfx-folder-foot {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-folder-foot .ds-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.sfx-ft-empty {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+}
+
+.sfx-ft-tree {
+  padding: var(--space-1) 0 var(--space-4);
+}
+
+.sfx-ft-node {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px var(--space-3) 4px var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+[data-density="compact"] .sfx-ft-node {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.sfx-ft-node:hover {
+  background: var(--surface-hover);
+}
+
+.sfx-ft-node.selected {
+  background: var(--primary-muted-bg);
+}
+
+.sfx-ft-node.selected,
+.sfx-ft-node.selected .sfx-ft-label {
+  color: var(--text-primary);
+}
+
+.sfx-ft-chevron {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.sfx-ft-chevron:hover {
+  color: var(--text-primary);
+}
+
+.sfx-ft-chevron-spacer {
+  width: 15px;
+  flex-shrink: 0;
+}
+
+.sfx-ft-check {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.sfx-ft-check:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.sfx-ft-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sfx-ft-count {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.sfx-results-list {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Result Row Grid */
+.sfx-row {
+  display: grid;
+  grid-template-columns: var(--sfx-row-cols);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  min-height: 58px;
+  border-bottom: 1px solid oklch(100% 0 0 / 0.045);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard);
+  position: relative;
+  animation: sfx-row-in 240ms var(--ease-out) both;
+  animation-delay: calc(var(--row-idx, 0) * 14ms);
+}
+
+[data-density="compact"] .sfx-row {
+  min-height: 46px;
+  padding: var(--space-2) var(--space-6);
+}
+
+.sfx-row:hover {
+  background: rgba(255, 255, 255, 0.028);
+}
+
+[data-theme="light"] .sfx-row:hover {
+  background: rgba(0, 0, 0, 0.025);
+}
+
+.sfx-row.selected {
+  background:
+    radial-gradient(ellipse 34% 115% at 0% 50%, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 55%, transparent 82%),
+    rgba(255, 255, 255, 0.032);
+}
+
+[data-theme="light"] .sfx-row.selected {
+  background:
+    radial-gradient(ellipse 34% 115% at 0% 50%, rgba(0, 122, 255, 0.09), rgba(0, 122, 255, 0.02) 55%, transparent 82%),
+    rgba(0, 0, 0, 0.03);
+}
+
+.sfx-row:hover .sfx-row-folder,
+.sfx-row.selected .sfx-row-folder,
+.sfx-row.selected .sfx-row-subspec {
+  color: var(--text-secondary);
+}
+
+.sfx-row.selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 10px 1px rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="light"] .sfx-row.selected::before {
+  background: rgba(0, 122, 255, 0.45);
+  box-shadow: 0 0 8px 1px rgba(0, 122, 255, 0.16);
+}
+
+/* Artlist-inspired ambient inner light glow for the actively playing track (zero hard borders) */
+.sfx-row.is-playing,
+.sfx-row.is-playing:hover,
+.sfx-row.is-playing.selected {
+  background:
+    radial-gradient(ellipse 46% 140% at 0% 50%, rgba(255, 255, 255, 0.17), rgba(120, 185, 255, 0.08) 42%, transparent 78%),
+    radial-gradient(ellipse 70% 80% at 32% 100%, rgba(10, 132, 255, 0.09), transparent 72%),
+    rgba(255, 255, 255, 0.045);
+  box-shadow: none;
+}
+
+[data-theme="light"] .sfx-row.is-playing,
+[data-theme="light"] .sfx-row.is-playing:hover,
+[data-theme="light"] .sfx-row.is-playing.selected {
+  background:
+    radial-gradient(ellipse 46% 140% at 0% 50%, rgba(0, 122, 255, 0.16), rgba(0, 122, 255, 0.05) 45%, transparent 78%),
+    radial-gradient(ellipse 70% 80% at 32% 100%, rgba(0, 122, 255, 0.07), transparent 72%),
+    rgba(0, 122, 255, 0.03);
+  box-shadow: none;
+}
+
+.sfx-row.is-playing::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 2.5px;
+  border-radius: 0 3px 3px 0;
+  background: #ffffff;
+  box-shadow:
+    0 0 12px 2px rgba(255, 255, 255, 0.55),
+    0 0 28px 6px rgba(90, 180, 255, 0.30);
+}
+
+[data-theme="light"] .sfx-row.is-playing::before {
+  background: #007aff;
+  box-shadow:
+    0 0 12px 2px rgba(0, 122, 255, 0.42),
+    0 0 24px 4px rgba(0, 122, 255, 0.22);
+}
+
+.sfx-row.is-playing .sfx-row-filename {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="light"] .sfx-row.is-playing .sfx-row-filename {
+  color: #0055cc;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.sfx-row.is-playing .sfx-row-dur {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+[data-theme="light"] .sfx-row.is-playing .sfx-row-dur {
+  color: #007aff;
+  font-weight: 600;
+}
+
+.ds-switch-track.on {
+  background: #0a84ff !important;
+  border-color: #0a84ff !important;
+}
+
+[data-theme="light"] .ds-switch-track.on {
+  background: #007aff !important;
+  border-color: #007aff !important;
+}
+
+.sfx-play-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border-strong);
+  background: linear-gradient(
+    180deg,
+    oklch(from var(--surface-raised) calc(l + 0.025 * var(--presence)) c h),
+    oklch(from var(--surface-raised) calc(l - 0.02 * var(--presence)) c h)
+  );
+  box-shadow: var(--inset-highlight), var(--shadow-sm);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-play-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+.sfx-play-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-play-btn:active {
+  transform: translateY(1px);
+}
+
+.sfx-play-btn.playing {
+  background: linear-gradient(180deg, #2a9bff 0%, #0071e3 100%);
+  border-color: #0a84ff;
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(10, 132, 255, 0.24);
+}
+
+.sfx-row-info {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sfx-row-title-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sfx-row-filename {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sfx-row-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sfx-row-tag {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--primary-muted-bg);
+  color: var(--primary);
+  border: 1px solid oklch(from var(--primary) l c h / 0.22);
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 118px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-row-tag-more {
+  background: var(--surface-sunken);
+  color: var(--text-tertiary);
+  border-color: var(--border-subtle);
+}
+
+.sfx-row-folder {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  margin-left: 2px;
+}
+
+.sfx-row-wave {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sfx-row-specs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-feature-settings: var(--tnum);
+}
+
+.sfx-row-dur {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--tnum);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.sfx-row.no-score {
+  grid-template-columns: 32px minmax(180px, 1.15fr) minmax(140px, 1.5fr) 74px max-content;
+}
+
+.sfx-row.no-score .sfx-row-score {
+  display: none;
+}
+
+.sfx-row-score {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--tnum);
+  color: var(--accent-3-400);
+}
+
+.sfx-row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+  padding-left: 10px;
+  border-left: 1px solid oklch(100% 0 0 / 0.06);
+}
+
+[data-theme="light"] .sfx-row-actions {
+  border-left-color: rgba(0, 0, 0, 0.08);
+}
+
+.sfx-row-actions .sfx-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform 100ms ease;
+}
+
+.sfx-row-actions .sfx-icon-btn:not(.fav-active) {
+  opacity: 0.68;
+  color: var(--text-secondary);
+}
+
+.sfx-row-actions .sfx-icon-btn:hover {
+  opacity: 1 !important;
+  color: var(--text-primary);
+  background: oklch(100% 0 0 / 0.09);
+}
+
+.sfx-row-actions .sfx-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.sfx-row:hover .sfx-row-actions .sfx-icon-btn,
+.sfx-row.selected .sfx-row-actions .sfx-icon-btn,
+.sfx-row:focus-within .sfx-row-actions .sfx-icon-btn {
+  opacity: 1;
+}
+
+/* Bottom Footer Status Bar */
+.sfx-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 36px;
+  padding: 6px var(--sfx-bar-inset);
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 6px));
+  border-top: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-panel);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.sfx-statusbar > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The status message always wins; hints fill what is left. */
+.sfx-statusbar > span:first-child {
+  flex-shrink: 0;
+  max-width: 60%;
+}
+
+.sfx-statusbar-shortcuts {
+  /* Hints that don't fit wrap onto a hidden second line, so they drop whole,
+     from the end of the list, instead of being cut mid-word. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--space-4);
+  flex: 1 1 0;
+  height: 20px;
+  overflow: hidden;
+}
+
+.sfx-key-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* "Similar to <file>" context chip inside the search box */
+.sfx-similar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 55%;
+  height: 26px;
+  padding: 0 2px 0 var(--space-3);
+  border-radius: 999px;
+  background: var(--primary-muted-bg);
+  color: var(--primary);
+  border: 1px solid oklch(from var(--primary) l c h / 0.22);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.sfx-similar-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sfx-similar-chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sfx-similar-chip-x:hover {
+  background: oklch(from var(--primary) l c h / 0.18);
+}
+
+.sfx-similar-chip-x:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* First-run setup (SetupPanel): extra parts inside the shared empty-tab look (EmptyState). */
+.sfx-setup-progress {
+  width: 360px;
+  max-width: 100%;
+  margin-top: var(--space-2);
+}
+
+.sfx-setup-error {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.sfx-empty-danger {
+  color: var(--danger-400);
+}
+
+.sfx-setup-details {
+  width: 100%;
+  text-align: left;
+}
+
+.sfx-setup-details summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.sfx-setup-details pre {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-3);
+  max-height: 220px;
+  overflow: auto;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sfx-setup-folders {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.sfx-setup-folder-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sfx-setup-folder {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* The add-folder control sits in the centred action row; its path field opens below. */
+.sfx-empty-actions .sfx-add-folder {
+  align-items: center;
+}
+
+/* First run: the setup fills the tab like the empty Studio: the same surface, and the frame
+   at the same inset (the main area already has it, so the frame adds none). */
+.sfx-tabpanel:has(.sfx-main-setup) {
+  background: var(--surface-panel);
+}
+
+.sfx-main.sfx-main-setup .sfx-empty-frame {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* No scrollbar room while it fits (a scrollbar still appears if the window is too short). */
+.sfx-main.sfx-main-setup .sfx-results-list {
+  scrollbar-gutter: auto;
+}
+
+.sfx-main.sfx-main-setup {
+  background: transparent;
+  border: 0;
+}
+
+.sfx-path {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.sfx-status-err {
+  color: var(--danger-400);
+}
+
+.sfx-kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 6px;
+  text-align: center;
+  line-height: 16px;
+  border-radius: var(--radius-xs);
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-raised);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--text-secondary);
+}
+
+/* ===== Right Inspector Panel ===== */
+.sfx-inspector-backdrop {
+  display: none;
+}
+
+.sfx-inspector {
+  width: var(--sfx-inspector-w, 410px);
+  max-width: 100%;
+  flex-shrink: 0;
+  container-type: inline-size;
+  container-name: inspector;
+  background: linear-gradient(
+    170deg,
+    var(--surface-raised) 0%,
+    var(--surface-panel) 65%,
+    var(--panel-tint) 180%
+  );
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: sfx-inspector-in var(--duration-slow) var(--ease-out) both;
+}
+
+.sfx-inspector-head {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sfx-inspector-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sfx-inspector-head-lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sfx-inspector-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sfx-inspector-file {
+  min-width: 0;
+}
+
+.sfx-inspector-filename {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-inspector-filepath {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+  margin-top: 2px;
+}
+
+.sfx-inspector-section {
+  padding: var(--space-5) var(--space-6);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+@container inspector (max-width: 340px) {
+  .sfx-inspector-section {
+    padding: var(--space-4);
+  }
+}
+
+.sfx-audition-bay {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-audition-transport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.sfx-audition-time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  font-feature-settings: var(--tnum);
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.sfx-similar-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.sfx-similar-actions .ds-btn {
+  min-width: 0;
+}
+
+.sfx-btn-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 6-cell Studio Parameter Readout Grid */
+.sfx-param-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+  gap: var(--space-4) var(--space-5);
+}
+
+.sfx-param-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sfx-param-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.sfx-param-val {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--tnum);
+}
+
+.sfx-kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 5px 0;
+  font-size: var(--font-size-sm);
+}
+
+.sfx-kv-row + .sfx-kv-row {
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-kv-key {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.sfx-kv-val {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  font-feature-settings: var(--tnum);
+  text-align: right;
+  word-break: break-word;
+}
+
+.sfx-icon-btn {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border-radius: var(--radius-xs);
+  border: var(--border-width) solid transparent;
+  background: transparent;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.sfx-icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.sfx-icon-btn:active {
+  transform: translateY(1px);
+}
+
+.sfx-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-icon-btn.fav-active {
+  color: var(--star-color);
+  animation: sfx-fav-pop 240ms var(--ease-out);
+}
+
+.sfx-reveal-btn:hover {
+  color: var(--primary-300);
+  transform: translateY(-1px);
+}
+
+/* ===== Purposeful Motion Keyframes (Operate Mode) ===== */
+@keyframes sfx-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sfx-inspector-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes sfx-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sfx-fav-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== Container-Aware & Viewport Adaptations (Adapt Pass) ===== */
+@container main-list (max-width: 920px) {
+  .sfx-row,
+  .sfx-row.no-score {
+    --sfx-row-cols: 32px minmax(140px, 1.15fr) minmax(100px, 1.3fr) 70px max-content;
+    grid-template-columns: var(--sfx-row-cols);
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .sfx-row-score {
+    display: none;
+  }
+  .sfx-row-specs {
+    display: flex;
+  }
+}
+
+@container main-list (max-width: 720px) {
+  .sfx-row,
+  .sfx-row.no-score {
+    --sfx-row-cols: 30px minmax(120px, 1fr) minmax(76px, 0.95fr) 66px max-content;
+    grid-template-columns: var(--sfx-row-cols);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .sfx-row-score {
+    display: none;
+  }
+  .sfx-row-specs {
+    display: flex;
+  }
+  .sfx-row-tag:nth-child(n+3) {
+    display: none;
+  }
+  .sfx-row-folder {
+    display: none;
+  }
+  .sfx-row-actions {
+    padding-left: 8px;
+    gap: 2px;
+  }
+}
+
+@container main-list (max-width: 540px) {
+  .sfx-row,
+  .sfx-row.no-score {
+    --sfx-row-cols: 28px minmax(105px, 1fr) minmax(56px, 0.7fr) 62px max-content;
+    grid-template-columns: var(--sfx-row-cols);
+    gap: 6px;
+    padding: 7px 8px;
+  }
+  .sfx-row-wave {
+    display: block;
+  }
+  .sfx-row-specs {
+    display: flex;
+  }
+  .sfx-row-tag:nth-child(n+2) {
+    display: none;
+  }
+  .sfx-row-actions {
+    padding-left: 6px;
+    gap: 1px;
+  }
+  .sfx-row-actions .sfx-icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .sfx-pane-divider {
+    display: none;
+  }
+
+  .sfx-inspector-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--scrim);
+    z-index: 25;
+  }
+
+  .sfx-inspector {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    width: min(410px, 92vw);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sfx-statusbar-shortcuts {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .sfx-command-row {
+    flex-wrap: wrap;
+  }
+
+  .sfx-search-box-wrap {
+    flex: 1 1 100%;
+  }
+
+  .sfx-command-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* The crossfade readout yields before the marker readouts get clipped. */
+@media (max-width: 820px) {
+  .sfx-hud-pill.fade {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  :root {
+    --sfx-bar-inset: var(--space-3);
+  }
+
+  .sfx-topbar,
+  .sfx-command-row {
+    padding-block: var(--space-2);
+  }
+
+  .sfx-transport-strip {
+    display: none;
+  }
+}
+
+/* Coarse pointer / touch ergonomics */
+@media (pointer: coarse) {
+  .sfx-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sfx-play-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sfx-row {
+    min-height: 60px;
+  }
+
+  .sfx-tp-icon-btn,
+  .sfx-var-mini-btn,
+  .sfx-hud-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sfx-var-stop-corner-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ds-segmented-item,
+  .sfx-candidate-chip {
+    min-height: 36px;
+  }
+}
+
+/* ==========================================================================
+   SFX Studio Editor & Seamless Loop Workstation
+   ========================================================================== */
+
+.sfx-editor-shell {
+  /* No entry animation: its transform would trap the fixed dialog scrim
+     inside the Studio, and re-showing the tab would replay it. */
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: var(--surface-app);
+  overflow: hidden;
+}
+
+.sfx-editor-header {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-panel);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sfx-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--sfx-bar-inset);
+}
+
+.sfx-editor-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sfx-editor-file-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 320px;
+}
+
+/* Edit page: the file name gives way (down to a few characters) before the source actions wrap
+   under it, and the output buttons stay on the same row as long as the source actions fit. */
+.sfx-editor-toolbar-main {
+  flex: 1 1 360px;
+  flex-wrap: nowrap;
+}
+
+.sfx-editor-toolbar-main .sfx-editor-file-meta {
+  flex: 0 1 auto;
+  min-width: 96px;
+}
+
+.sfx-editor-toolbar-main > .ds-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .sfx-editor-toolbar-main {
+    flex-wrap: wrap;
+  }
+}
+
+/* Loop / Variations / Split header: the "From <file>, as edited" line takes the free width and
+   is set in the body font (it is words; the file name inside it is data, shown as-is). */
+.sfx-sheet-head-left {
+  /* A small basis, so a long "From <file>" line ellipsizes before the output buttons wrap. */
+  flex: 1 1 240px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.sfx-sheet-meta {
+  flex: 1 1 auto;
+  max-width: none;
+}
+
+.sfx-editor-filespecs.sfx-sheet-subtitle {
+  font-family: var(--font-body);
+}
+
+.sfx-editor-filename {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-editor-filespecs {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-editor-module-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 3px;
+  background: var(--surface-sunken);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--inset-rail);
+}
+
+.sfx-module-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-module-tab:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.sfx-module-tab.active {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.sfx-module-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-module-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gray-600);
+}
+
+.sfx-module-dot.on {
+  background: var(--success-500);
+  box-shadow: 0 0 6px var(--success-500);
+}
+
+/* Waveform Stage */
+.sfx-editor-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Takes what the panel below leaves, down to the minimum; the panel shrinks past that. */
+  flex: 1 1 0;
+  min-height: 180px;
+  margin: var(--sfx-gutter);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: radial-gradient(
+      70% 55% at 50% 0%,
+      var(--primary-muted-bg),
+      transparent 75%
+    ),
+    var(--surface-app);
+  overflow: hidden;
+}
+
+.sfx-editor-wave-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.sfx-editor-wave-canvas-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sfx-editor-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Premiere Pro / Adobe Audition style top timeline scroll & zoom bar */
+.sfx-timeline-scroll {
+  position: relative;
+  height: 16px;
+  flex-shrink: 0;
+  background: var(--surface-panel);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.sfx-timeline-region {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: oklch(from var(--accent-2-400) l c h / 0.16);
+  pointer-events: none;
+}
+
+.sfx-timeline-tick {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 2px;
+  pointer-events: none;
+  transform: translateX(-1px);
+  z-index: 2;
+}
+
+.sfx-timeline-tick.in {
+  background: var(--success-500);
+}
+
+.sfx-timeline-tick.out {
+  background: var(--danger-400);
+}
+
+.sfx-timeline-tick.playhead {
+  background: var(--text-primary);
+  z-index: 3;
+}
+
+.sfx-timeline-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 999px;
+  background: oklch(from var(--text-primary) l c h / 0.16);
+  border: 1px solid oklch(from var(--text-primary) l c h / 0.28);
+  cursor: grab;
+  box-sizing: border-box;
+  z-index: 1;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.sfx-timeline-thumb:hover {
+  background: oklch(from var(--text-primary) l c h / 0.24);
+  border-color: oklch(from var(--text-primary) l c h / 0.45);
+}
+
+.sfx-timeline-thumb:active {
+  cursor: grabbing;
+}
+
+.sfx-timeline-thumb[data-full="true"] {
+  background: oklch(from var(--text-primary) l c h / 0.08);
+  border-color: oklch(from var(--text-primary) l c h / 0.18);
+}
+
+.sfx-timeline-thumb-bars {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-top: 1px solid oklch(from var(--text-primary) l c h / 0.35);
+  border-bottom: 1px solid oklch(from var(--text-primary) l c h / 0.35);
+  pointer-events: none;
+}
+
+.sfx-timeline-grip {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 10px;
+  cursor: ew-resize;
+  z-index: 2;
+}
+
+.sfx-timeline-grip.left {
+  left: -2px;
+}
+
+.sfx-timeline-grip.right {
+  right: -2px;
+}
+
+.sfx-timeline-grip::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: oklch(from var(--text-primary) l c h / 0.55);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.sfx-timeline-grip.left::after {
+  left: 4px;
+}
+
+.sfx-timeline-grip.right::after {
+  right: 4px;
+}
+
+.sfx-timeline-thumb:hover .sfx-timeline-grip::after,
+.sfx-timeline-grip:hover::after {
+  opacity: 1;
+}
+
+.sfx-editor-stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: oklch(from var(--surface-app) l c h / 0.78);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.sfx-editor-stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-height: 40px;
+  /* In a narrow window the view and zoom controls wrap to a second row rather than cover the
+     marker readouts. */
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface-panel);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sfx-editor-stage-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* A render on the backend is pending. Shown only once it takes a moment, so fast renders
+   don't flicker it. Processing accent: the edit is being applied. */
+.sfx-render-badge {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: oklch(from var(--surface-app) l c h / 0.85);
+  color: var(--accent-1-400);
+  font-size: var(--font-size-xs);
+  pointer-events: none;
+  opacity: 0;
+  animation: sfx-render-badge-in 0.15s ease-out 0.3s forwards;
+}
+
+.sfx-render-badge .ds-spinner {
+  width: 12px;
+  height: 12px;
+  border-top-color: var(--accent-1-400);
+}
+
+@keyframes sfx-render-badge-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.sfx-editor-stage-hud-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.sfx-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: oklch(from var(--surface-panel) l c h / 0.86);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--font-size-xs);
+  font-feature-settings: var(--tnum);
+  color: var(--text-secondary);
+}
+
+.sfx-hud-pill b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sfx-hud-pill-piece {
+  min-width: 0;
+}
+
+.sfx-hud-pill-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-hud-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* Apple UI style rounded IN / OUT & stage pills */
+.sfx-editor-stage-bar .sfx-hud-pill {
+  box-sizing: border-box;
+  min-height: 28px;
+  border-radius: 999px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  padding-inline: 10px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.sfx-editor-stage-bar .sfx-hud-pill.start {
+  background: rgba(48, 209, 88, 0.12);
+  border-color: rgba(48, 209, 88, 0.34);
+  color: #30d158;
+}
+
+.sfx-editor-stage-bar .sfx-hud-pill.start .dot {
+  background: #30d158;
+}
+
+.sfx-editor-stage-bar .sfx-hud-pill.end {
+  background: rgba(255, 69, 58, 0.12);
+  border-color: rgba(255, 69, 58, 0.34);
+  color: #ff453a;
+}
+
+.sfx-editor-stage-bar .sfx-hud-pill.end .dot {
+  background: #ff453a;
+}
+
+:root[data-theme="light"] .sfx-editor-stage-bar .sfx-hud-pill.start {
+  background: rgba(40, 205, 65, 0.12);
+  border-color: rgba(40, 205, 65, 0.36);
+  color: #1f8e34;
+}
+
+:root[data-theme="light"] .sfx-editor-stage-bar .sfx-hud-pill.start .dot {
+  background: #28cd41;
+}
+
+:root[data-theme="light"] .sfx-editor-stage-bar .sfx-hud-pill.end {
+  background: rgba(255, 59, 48, 0.10);
+  border-color: rgba(255, 59, 48, 0.34);
+  color: #d70015;
+}
+
+:root[data-theme="light"] .sfx-editor-stage-bar .sfx-hud-pill.end .dot {
+  background: #ff3b30;
+}
+
+/* Templates column inside the "+ Add module" picker */
+.sfx-picker-templates {
+  padding-right: 12px;
+  border-right: var(--border-width) solid var(--border-subtle);
+  margin-right: 4px;
+}
+
+.sfx-picker-templates-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #007aff;
+}
+
+.sfx-picker-template-item svg {
+  color: #007aff;
+}
+
+.sfx-picker-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.sfx-picker-save-btn:hover {
+  color: #007aff;
+  border-color: #007aff;
+  background: rgba(0, 122, 255, 0.08);
+}
+
+.sfx-picker-save-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+/* Friendly playhead-driven Reverb Tail card — fits cleanly with zero clipping */
+.sfx-reverb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  min-width: 500px;
+}
+
+.sfx-reverb-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: oklch(from var(--text-primary) l c h / 0.04);
+  border: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-reverb-status {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sfx-reverb-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sfx-reverb-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.sfx-reverb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sfx-reverb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-app);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.sfx-reverb-btn:hover {
+  background: oklch(from var(--text-primary) l c h / 0.08);
+  border-color: var(--border-strong);
+}
+
+.sfx-reverb-btn.primary {
+  background: #007aff;
+  border-color: #007aff;
+  color: #ffffff;
+}
+
+.sfx-reverb-btn.primary:hover {
+  background: #0066d6;
+  border-color: #0066d6;
+}
+
+.sfx-reverb-btn.preview {
+  background: rgba(48, 209, 88, 0.14);
+  border-color: rgba(48, 209, 88, 0.36);
+  color: #30d158;
+}
+
+:root[data-theme="light"] .sfx-reverb-btn.preview {
+  color: #1f8e34;
+}
+
+.sfx-reverb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 8px 14px;
+}
+
+.sfx-reverb-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.sfx-reverb-ctrl span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sfx-reverb-ctrl b {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfx-reverb-ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #007aff;
+  cursor: pointer;
+}
+
+.sfx-reverb-seg {
+  display: inline-flex;
+  border-radius: 8px;
+  padding: 2px;
+  background: oklch(from var(--text-primary) l c h / 0.07);
+  gap: 2px;
+}
+
+.sfx-reverb-seg button {
+  flex: 1;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sfx-reverb-seg button.active {
+  background: var(--surface-app);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.sfx-template-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: var(--text-secondary);
+  padding: 2px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.sfx-template-del:hover {
+  color: #ff453a;
+}
+
+.sfx-template-save-input {
+  flex: 1;
+  min-width: 90px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #007aff;
+  background: var(--surface-app);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+}
+
+.sfx-template-chip.active {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: #007aff;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Auto-tags inside Save to Library dialog */
+.sfx-save-tags-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sfx-save-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-app);
+}
+
+.sfx-save-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, 0.14);
+  color: #3b9cff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .sfx-save-tag {
+  color: #0066d6;
+}
+
+.sfx-save-tag button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sfx-save-tag button:hover {
+  opacity: 1;
+}
+
+.sfx-save-tag-input {
+  flex: 1;
+  min-width: 72px;
+  height: 22px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+/* Dedicated Templates tab browser */
+.sfx-templates-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.sfx-tpl-browser {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+
+.sfx-tpl-cats {
+  width: 190px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 10px;
+  border-right: var(--border-width) solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+.sfx-tpl-cat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.sfx-tpl-cat-btn:hover {
+  background: oklch(from var(--text-primary) l c h / 0.06);
+  color: var(--text-primary);
+}
+
+.sfx-tpl-cat-btn.active {
+  background: rgba(0, 122, 255, 0.14);
+  color: #3b9cff;
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .sfx-tpl-cat-btn.active {
+  color: #0066d6;
+}
+
+.sfx-tpl-count {
+  font-size: 11px;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfx-tpl-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sfx-tpl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sfx-tpl-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 180px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-app);
+  color: var(--text-secondary);
+}
+
+.sfx-tpl-search:focus-within {
+  border-color: #007aff;
+}
+
+.sfx-tpl-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+
+.sfx-tpl-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.sfx-tpl-save-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfx-tpl-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  align-content: start;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sfx-tpl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: var(--border-width) solid var(--border-subtle);
+  background: var(--surface-app);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.sfx-tpl-card:hover {
+  border-color: rgba(0, 122, 255, 0.5);
+  background: oklch(from var(--text-primary) l c h / 0.03);
+}
+
+.sfx-tpl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sfx-tpl-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sfx-tpl-icon {
+  color: #007aff;
+  flex-shrink: 0;
+}
+
+.sfx-tpl-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sfx-tpl-cat-pill {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: oklch(from var(--text-primary) l c h / 0.06);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.sfx-tpl-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.sfx-tpl-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sfx-tpl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sfx-tpl-tag {
+  border: 0;
+  background: oklch(from var(--text-primary) l c h / 0.06);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sfx-tpl-tag:hover {
+  color: #007aff;
+  background: rgba(0, 122, 255, 0.12);
+}
+
+.sfx-tpl-apply-btn {
+  height: 24px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: #007aff;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sfx-tpl-apply-btn:hover {
+  background: #0066d6;
+}
+
+.sfx-tpl-empty {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* An editable marker time (IN / OUT): the pill frames a borderless text field. */
+.sfx-hud-field {
+  cursor: text;
+}
+
+.sfx-hud-field:focus-within {
+  border-color: var(--primary);
+}
+
+.sfx-hud-input {
+  width: 8ch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  outline: none;
+}
+
+.sfx-hud-pill.start .dot {
+  background: var(--success-500);
+}
+
+.sfx-hud-pill.end .dot {
+  background: var(--danger-400);
+}
+
+.sfx-hud-pill.fade {
+  color: var(--accent-1-400);
+  border-color: oklch(from var(--accent-1-400) l c h / 0.35);
+}
+
+.sfx-editor-stage-hud-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.sfx-hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  background: oklch(from var(--surface-panel) l c h / 0.88);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.sfx-hud-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-hud-btn:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.sfx-editor-search-progress {
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 26px;
+  height: 4px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+/* Indeterminate: the search runs as one backend request with no progress to report. */
+.sfx-editor-search-progress-fill {
+  height: 100%;
+  width: 30%;
+  background: var(--accent-3-400);
+  border-radius: inherit;
+  animation: sfx-search-sweep 1.1s ease-in-out infinite;
+}
+
+@keyframes sfx-search-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(333%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfx-editor-search-progress-fill {
+    width: 100%;
+    opacity: 0.6;
+    animation: none;
+  }
+}
+
+/* Studio Transport Bar */
+.sfx-editor-transport-bar {
+  display: grid;
+  /* The pill stays centred while the meters fit beside it; on a narrow window it moves left
+     rather than letting the meters be cut off. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--sfx-bar-inset);
+  flex-shrink: 0;
+  background: var(--surface-panel);
+  border-top: var(--border-width) solid var(--border-subtle);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-editor-transport-left,
+.sfx-editor-transport-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.sfx-editor-transport-left .ds-segmented {
+  flex-wrap: nowrap;
+}
+
+/* A group that doesn't fit beside its label moves under it as one row,
+   instead of wrapping inside its box. */
+.sfx-rack-row:has(> .ds-segmented) {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+}
+
+/* Rack cards are narrow: slightly tighter pills keep five on one row. */
+.sfx-rack-row .ds-segmented-item {
+  padding: 0 8px;
+}
+
+/* The dialog body is a fieldset so one flag locks every control. */
+.sfx-dialog-fieldset {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+/* Native controls inside take the kit's disabled state; the role=checkbox labels do not. */
+.sfx-dialog-fieldset:disabled .ds-check {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Busy spinner inside a small button, in the button's text color. */
+.ds-btn .sfx-btn-spinner,
+.sfx-var-mini-btn .sfx-btn-spinner {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  border-color: color-mix(in oklch, currentColor 30%, transparent);
+  border-top-color: currentColor;
+}
+
+/* Busy buttons stay focusable (aria-disabled) but look and act disabled. */
+.ds-btn[aria-disabled="true"] {
+  background: var(--surface-raised);
+  color: var(--text-disabled);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Reserved so the level readouts don't move when the meter appears. */
+.sfx-meter-slot {
+  display: flex;
+  align-items: center;
+  width: 92px;
+  flex-shrink: 0;
+}
+
+/* A short window scales the transport down (the play button and icon buttons keep the 28px
+   control floor) so the waveform and the rack keep their room. */
+@media (max-height: 832px) and (pointer: fine) {
+  .sfx-editor-transport-bar {
+    padding-block: var(--space-1);
+  }
+
+  .sfx-tp-pill {
+    padding: 2px 10px;
+  }
+
+  .sfx-tp-play-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .sfx-tp-play-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sfx-tp-icon-btn {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sfx-meter-slot,
+  .sfx-signal-meters .rms,
+  .sfx-editor-transport-left .sfx-rack-hint {
+    display: none;
+  }
+
+  /* Inactive module tabs fall back to icons (they keep aria-label and title). */
+  .sfx-module-tab:not(.active) > span:not(.sfx-module-dot) {
+    display: none;
+  }
+}
+
+.sfx-editor-transport-right {
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Too narrow for three columns: the groups flow and wrap instead of the pill covering the
+   piece button or the delta pill beside it. */
+@media (max-width: 720px) {
+  .sfx-editor-transport-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: var(--space-2);
+  }
+
+  .sfx-editor-transport-left:empty {
+    display: none;
+  }
+
+  .sfx-editor-transport-right {
+    margin-left: auto;
+  }
+}
+
+.sfx-find-loops-btn:not(:disabled) {
+  border-color: oklch(from var(--accent-3-400) l c h / 0.5);
+}
+
+.sfx-cand-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+}
+
+.sfx-cand-readout {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  min-width: 78px;
+  text-align: center;
+}
+
+.sfx-tp-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+}
+
+.sfx-tp-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sfx-tp-icon-btn.active {
+  color: var(--primary-400);
+  background: var(--primary-muted-bg);
+  border-color: var(--primary-400);
+}
+
+.sfx-tp-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-tp-icon-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.sfx-tp-icon-btn:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.sfx-tp-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  background: linear-gradient(
+    180deg,
+    oklch(from var(--primary-400) calc(l + 0.04 * var(--presence)) c h),
+    oklch(from var(--primary-600) calc(l - 0.04 * var(--presence)) c h)
+  );
+  color: var(--text-on-accent);
+  box-shadow: var(--inset-highlight), 0 0 0 3px var(--primary-muted-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--duration-fast);
+}
+
+.sfx-tp-play-btn:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.sfx-tp-play-btn:disabled {
+  background: var(--surface-sunken);
+  border-color: var(--border-subtle);
+  color: var(--text-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.sfx-tp-time {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  margin: 0 var(--space-2);
+}
+
+.sfx-tp-time .sep,
+.sfx-tp-time .tot {
+  color: var(--text-tertiary);
+}
+
+.sfx-signal-meters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.sfx-signal-meters strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Lower Module Rack */
+.sfx-editor-rack {
+  padding: var(--sfx-gutter);
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+/* The Edit / Create panel keeps one height whatever is in it, so the waveform above does not
+   jump. --sfx-card-height is the height of a card with three rows of knobs (the Compressor's),
+   the most any card may stack (ADR 0019); every other card fits inside it. The panel adds its
+   padding and the chain's scrollbar, which is always there (.sfx-chain-cards). On a window too
+   short for it and the waveform's minimum, the panel shrinks down to --sfx-rack-min and its cards
+   scroll inside themselves, so the footer never leaves the screen. */
+.sfx-editor-rack.sfx-studio-panel {
+  --sfx-card-height: 336px;
+  --sfx-rack-height: calc(
+    var(--sfx-card-height) + 2 * var(--sfx-gutter) + var(--space-1) + var(--scrollbar-size)
+  );
+  --sfx-rack-min: 200px;
+  flex: 0 1 var(--sfx-rack-height);
+  min-height: var(--sfx-rack-min);
+  max-height: none;
+  box-sizing: border-box;
+}
+
+.sfx-rack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--sfx-gutter);
+}
+
+.sfx-rack-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--inset-highlight);
+}
+
+/* Title first, then an optional count or hint beside it; the card's actions sit together at the
+   right edge, in a fixed order, so nothing moves when one of them comes or goes. */
+.sfx-rack-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  min-height: 28px;
+}
+
+.sfx-rack-card-head > * {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.sfx-rack-card-head .ds-btn {
+  white-space: nowrap;
+}
+
+.sfx-rack-card-actions,
+.sfx-rack-card-head > .ds-btn,
+.sfx-rack-card-head > .ds-segmented {
+  margin-left: auto;
+}
+
+.sfx-rack-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sfx-rack-hint {
+  font-size: var(--font-size-sm);
+  font-feature-settings: var(--tnum);
+  color: var(--text-tertiary);
+}
+
+.sfx-rack-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sfx-rack-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 32px;
+}
+
+.sfx-rack-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.sfx-rack-control-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* SoundNest UI slider host (DsRange): real ds-slider-track/fill/knob markup;
+   this class only carries rack layout + disabled state. */
+.sfx-range-input {
+  flex: 1;
+  max-width: 160px;
+  align-self: center;
+}
+
+.sfx-range-input:has(input:disabled) {
+  opacity: 0.5;
+}
+
+.sfx-range-input input:disabled {
+  cursor: not-allowed;
+}
+
+.sfx-num-input {
+  width: 72px;
+  height: 28px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+.sfx-num-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The Fade row lines up with the slider rows: the switch where a slider starts, the length
+   field and its unit in the readout column. */
+.sfx-fade-switch {
+  flex: 1;
+  max-width: 160px;
+  display: flex;
+  align-items: center;
+}
+
+.sfx-fade-field {
+  min-width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.sfx-fade-field .sfx-num-input {
+  width: 44px;
+  padding: 0 var(--space-1);
+  text-align: right;
+}
+
+.sfx-fade-unit {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.sfx-num-input:disabled + .sfx-fade-unit {
+  opacity: 0.5;
+}
+
+.sfx-num-input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-val-readout {
+  min-width: 64px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.sfx-candidate-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.sfx-candidate-empty {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  line-height: 1.45;
+  padding: 6px 0;
+}
+
+.sfx-candidate-none {
+  color: var(--text-secondary);
+}
+
+.sfx-candidate-none strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.sfx-candidate-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition: background var(--duration-fast), border-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.sfx-candidate-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.sfx-candidate-chip.active {
+  background: var(--primary-muted-bg);
+  border-color: var(--primary);
+  color: var(--text-primary);
+}
+
+.sfx-candidate-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-candidate-chip .rank {
+  color: var(--accent-3-400);
+}
+
+.sfx-candidate-chip .score {
+  font-weight: 600;
+  color: var(--success-500);
+}
+
+.sfx-candidate-chip .dur {
+  color: var(--text-secondary);
+}
+
+/* Parametric EQ card: the band strip, then the graph filling the rest of the card body. Each
+   band's settings open in a popover by its node (.sfx-eq-pop). */
+.sfx-eq-module {
+  display: flex;
+  gap: var(--space-2);
+  height: 100%;
+  /* The strip's five rows: the graph never gets shorter than them. */
+  min-height: calc(5 * 28px + 4 * var(--space-1));
+}
+
+.sfx-eq-module .sfx-eq-graph {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+}
+
+/* In the card header, between the title and the switch. */
+.sfx-eq-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: var(--space-2);
+}
+
+.sfx-eq-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfx-eq-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  border-top: 2px solid var(--accent-2-600);
+}
+
+.sfx-eq-legend i.out {
+  margin-left: 6px;
+  border-top-color: var(--accent-2-400);
+}
+
+/* A card's Presets menu (chain/ModulePresets.tsx), in the header before the switch. */
+.sfx-preset-menu-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+/* Shows the matching preset's name; a long one is cut, its full name is in the tooltip. */
+.sfx-preset-trigger {
+  max-width: 180px;
+}
+
+.sfx-preset-trigger-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Placed by ModulePresets from the trigger's position (fixed: the card row clips overflow). */
+.sfx-preset-menu {
+  position: fixed;
+  z-index: 40;
+  min-width: 170px;
+}
+
+.sfx-preset-current {
+  color: var(--primary-400);
+}
+
+.sfx-eq-graph {
+  position: relative;
+  height: 220px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  touch-action: none;
+}
+
+.sfx-eq-graph-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sfx-eq-plot {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sfx-eq-node {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--accent-1-400);
+  background: var(--accent-1-600);
+  color: var(--gray-950, #0b0d12);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow var(--duration-fast), border-color var(--duration-fast);
+}
+
+.sfx-eq-node:active {
+  cursor: grabbing;
+}
+
+.sfx-eq-node.off {
+  background: var(--surface-sunken);
+  border-color: var(--text-disabled);
+  color: var(--text-tertiary);
+}
+
+.sfx-eq-node.selected {
+  border-color: var(--primary-400);
+  box-shadow: 0 0 0 3px var(--primary-muted-bg);
+  z-index: 1;
+}
+
+.sfx-eq-node:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-eq-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.sfx-eq-band {
+  display: flex;
+  align-items: stretch;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+
+.sfx-eq-band:hover {
+  border-color: var(--border-strong);
+}
+
+.sfx-eq-band.active {
+  border-color: var(--primary-400);
+  background: var(--primary-muted-bg);
+}
+
+.sfx-eq-band-name {
+  width: 30px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sfx-eq-band.off .sfx-eq-band-name {
+  /* Off, not disabled: the name still opens the band, so it keeps readable contrast. */
+  color: var(--text-tertiary);
+}
+
+.sfx-eq-power {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  flex-shrink: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-left: 1px solid var(--border-subtle);
+  color: var(--text-disabled);
+  cursor: pointer;
+}
+
+.sfx-eq-power[aria-checked="true"] {
+  color: var(--primary-400);
+}
+
+.sfx-eq-power:hover {
+  color: var(--text-primary);
+}
+
+.sfx-eq-band-name:focus-visible,
+.sfx-eq-power:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+/* A band's settings, by its node: compact, drawn in the page body above everything. */
+.sfx-eq-pop {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1) 6px 6px;
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg), var(--inset-highlight);
+}
+
+.sfx-eq-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+
+.sfx-eq-pop-name {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sfx-eq-pop.off .sfx-eq-pop-name {
+  color: var(--text-disabled);
+}
+
+.sfx-eq-pop-seg {
+  align-items: center;
+  gap: 2px;
+}
+
+.sfx-eq-pop-seg .ds-segmented-item {
+  height: 22px;
+  padding: 0 6px;
+  font-size: var(--font-size-xs);
+}
+
+.sfx-eq-pop-unit {
+  margin-left: 2px;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.sfx-eq-pop-power {
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border: 0;
+  border-radius: var(--radius-xs);
+}
+
+/* Knobs in one row, each with its label and value beside the dial. */
+.sfx-eq-pop-knobs {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.sfx-eq-pop .ds-knob {
+  display: grid;
+  grid-template-columns: 30px auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-1);
+  row-gap: 0;
+  align-items: center;
+  justify-items: start;
+}
+
+.sfx-eq-pop .ds-knob-dial {
+  grid-row: 1 / span 2;
+  width: 30px;
+  height: 30px;
+}
+
+.sfx-eq-pop .ds-knob-label-row {
+  align-self: end;
+}
+
+.sfx-eq-pop .ds-knob-label {
+  text-align: left;
+}
+
+.sfx-eq-pop .ds-knob-value-text,
+.sfx-eq-pop .ds-knob-input {
+  align-self: start;
+  width: 8ch;
+  padding: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sfx-seam-scope-canvas {
+  width: 100%;
+  height: 88px;
+  display: block;
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+}
+
+.sfx-seam-caption {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+/* Variations page: round-robin takes */
+/* The takes panel takes the page's spare height, and its rows grow into it. */
+.sfx-takes-panel {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sfx-var-takes-grid {
+  /* Three wide columns: the takes are the point of the page. Rows share the
+     panel's spare height, at least --sfx-take-h each; a card stops growing at
+     --sfx-take-max-h. Past what fits, the page scrolls. */
+  --sfx-take-h: 128px;
+  --sfx-take-max-h: 280px;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(max(260px, calc((100% - 2 * var(--space-3)) / 3)), 1fr)
+  );
+  grid-auto-rows: minmax(var(--sfx-take-h), 1fr);
+  gap: var(--space-3);
+}
+
+.sfx-var-takes-grid > .sfx-var-take-card {
+  align-self: start;
+  height: 100%;
+  max-height: var(--sfx-take-max-h);
+}
+
+.sfx-var-take-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--duration-fast), background var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.sfx-var-take-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.sfx-var-take-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary-muted-bg);
+}
+
+.sfx-var-take-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Left out of Save and Download: dimmed, still playable. */
+.sfx-var-take-card:not(.selected) .sfx-var-wave-wrap,
+.sfx-var-take-card:not(.selected) .sfx-var-take-meta {
+  opacity: 0.45;
+}
+
+.sfx-var-take-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sfx-var-take-title {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sfx-var-take-meta {
+  display: flex;
+  justify-content: space-between;
+  line-height: 16px;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.sfx-var-take-pitch {
+  color: var(--accent-1-400);
+}
+
+.sfx-var-take-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.sfx-var-mini-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-tertiary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sfx-var-mini-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-var-mini-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border-color: var(--border-subtle);
+}
+
+.sfx-var-wave-wrap {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 72px;
+}
+
+/* Absolute, so the canvas's backing-store size never props the card open. */
+.sfx-var-wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: var(--radius-xs);
+}
+
+.sfx-var-stop-corner-btn {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  border: 1px solid oklch(from var(--accent-2-400) l c h / 0.45);
+  background: oklch(from var(--gray-950) l c h / 0.88);
+  color: var(--accent-2-400);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.sfx-var-stop-corner-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-var-stop-corner-btn:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+/* Hover Tooltip Bubbles for Variations & DSP Controls */
+.sfx-label-with-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sfx-tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary);
+  cursor: help;
+  outline: none;
+}
+
+.sfx-tip-wrap:hover,
+.sfx-tip-wrap:focus-visible {
+  color: var(--primary-400);
+}
+
+.sfx-tip-bubble {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 0;
+  z-index: 60;
+  width: 240px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--gray-950);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-tip-wrap:hover .sfx-tip-bubble,
+.sfx-tip-wrap:focus-visible .sfx-tip-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* Tip: the same bubble, drawn in the page body at a fixed position (escapes clipping). */
+.sfx-tip-bubble.sfx-tip-floating {
+  position: fixed;
+  bottom: auto;
+  opacity: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Keyboard focus for the button-based Favorites-only checkbox. */
+button.ds-check:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+/* Library folders: plain list + picker-first add control */
+.sfx-folder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.sfx-folder-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+}
+
+.sfx-folder-item + .sfx-folder-item {
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-folder-item-icon {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+}
+
+.sfx-folder-item-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.sfx-folders-empty {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.sfx-folders-summary {
+  margin-right: auto;
+  align-self: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.sfx-add-folder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sfx-add-folder-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sfx-add-folder-manual {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.sfx-text-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-tertiary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.sfx-text-btn:hover {
+  color: var(--text-primary);
+}
+
+.sfx-text-btn:focus-visible {
+  outline: none;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--focus-ring);
+}
+
+/* Drop targets shown while a file is dragged over the library */
+.sfx-drop-zones {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.sfx-drop-zone {
+  width: 240px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border: var(--border-width) dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  transition: border-color 120ms, color 120ms, background 120ms;
+}
+
+.sfx-drop-zone.over {
+  border-color: var(--primary-400);
+  border-style: solid;
+  color: var(--text-primary);
+  background: var(--surface-raised);
+}
+
+.sfx-drop-zone-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   App bar: Library and Studio tabs
+   ========================================================================== */
+
+.sfx-appbar {
+  /* The bar recedes (app background). Only the active tab has a shape: it is
+     cut from the panel below (same surface, hairline sides, no line under
+     it). Brand and tab labels share one band, so they sit on one line. */
+  --sfx-tab-h: 36px;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  flex-shrink: 0;
+  height: calc(var(--sfx-tab-h) + var(--space-2));
+  padding: 0 var(--sfx-bar-inset);
+  background: var(--surface-app);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+}
+
+.sfx-appbar .sfx-brand {
+  height: var(--sfx-tab-h);
+}
+
+/* Identity | navigation: a short hairline, centred on the tab labels. */
+.sfx-appbar .sfx-brand::after {
+  content: "";
+  width: var(--border-width);
+  height: 16px;
+  margin-left: var(--space-2);
+  background: var(--border-strong);
+}
+
+.sfx-apptabs {
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.sfx-apptabs .ds-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--sfx-tab-h);
+  margin: 0 0 calc(-1 * var(--border-width));
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  /* A long file name in the Studio tab gives way before the tab leaves a narrow window. */
+  min-width: 0;
+  background: transparent;
+  color: var(--text-tertiary);
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+/* The kit's underline is replaced by the tab shape. */
+.sfx-apptabs .ds-tab::after {
+  display: none;
+}
+
+.sfx-apptabs .ds-tab:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.sfx-apptabs .ds-tab.active {
+  position: relative;
+  z-index: 1;
+  /* Covers the bar's hairline: the tab and the panel are one surface. */
+  height: calc(var(--sfx-tab-h) + var(--border-width));
+  border-color: var(--border-subtle);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  /* Selection is user intent: a primary edge on top. */
+  box-shadow: inset 0 2px 0 var(--primary);
+}
+
+.sfx-apptabs .ds-tab:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* An empty Studio has no header bar for its tab to join: the panel itself does. */
+.sfx-tabpanel:has(> .sfx-studio-empty) {
+  background: var(--surface-panel);
+}
+
+.sfx-appbar-spacer {
+  flex: 1 1 auto;
+}
+
+.sfx-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: center;
+  height: 28px;
+  padding: 0 11px;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    transform 160ms var(--ease-spring);
+}
+
+.sfx-theme-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.sfx-theme-btn:active {
+  transform: scale(0.96);
+}
+
+.sfx-theme-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-apptab-file {
+  min-width: 0;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+/* Studio holds edits (status colour: amber). */
+.sfx-apptab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--warning-500);
+  flex-shrink: 0;
+}
+
+/* Chrome-style multi-Studio tab strip */
+.sfx-chrome-tabs {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sfx-tab-pinned {
+  flex-shrink: 0;
+}
+
+.sfx-studio-tabs-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.sfx-studio-tabs-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.sfx-chrome-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 210px;
+  min-width: 100px;
+  flex: 0 1 180px;
+  padding: 0 8px 0 12px !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sfx-chrome-tab .sfx-apptab-file {
+  flex: 1;
+  min-width: 0;
+  max-width: none;
+  color: inherit;
+}
+
+.sfx-chrome-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.45;
+  transition: opacity 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.sfx-chrome-tab:hover .sfx-chrome-tab-close,
+.sfx-chrome-tab.active .sfx-chrome-tab-close {
+  opacity: 0.9;
+}
+
+.sfx-chrome-tab-close:hover {
+  opacity: 1;
+  background: oklch(from var(--text-primary) l c h / 0.14);
+  color: var(--text-primary);
+}
+
+.sfx-chrome-tab-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 0 5px 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.sfx-chrome-tab-add:hover {
+  background: oklch(from var(--text-primary) l c h / 0.10);
+  color: var(--text-primary);
+}
+
+.sfx-tabpanel,
+.sfx-studio-slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* The class sets display, so [hidden] needs restating. */
+.sfx-tabpanel[hidden],
+.sfx-studio-slot[hidden] {
+  display: none;
+}
+
+/* Library results bar: playback options above the results (not column headers). */
+.sfx-results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sfx-results-bar .sfx-transport-strip {
+  margin-left: 0;
+}
+
+/* Undo toast after Studio work was replaced */
+.sfx-toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  z-index: 120;
+  pointer-events: none;
+}
+
+/* Errors: the kit's toast with a danger dot, in the toast spot above the status bar; it
+   stays until dismissed or replaced. */
+
+.sfx-error-toast {
+  width: min(380px, calc(100vw - 2 * var(--space-4)));
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.sfx-error-toast .ds-toast-msg {
+  overflow-wrap: anywhere;
+}
+
+/* The kit's close glyph box is 14 px; a button's own padding squeezed the icon out of it. */
+.sfx-error-toast .ds-toast-close {
+  width: 20px;
+  height: 20px;
+  margin-top: 0;
+  padding: 0;
+  border-radius: var(--radius-xs);
+}
+
+.sfx-error-toast .ds-toast-close svg {
+  flex-shrink: 0;
+}
+
+.sfx-undo-toast {
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  pointer-events: auto;
+  max-width: min(640px, calc(100vw - 32px));
+}
+
+/* ==========================================================================
+   Studio: empty state, header, module row, pages
+   ========================================================================== */
+
+/* A tab with nothing in it yet (EmptyState): the Library's first run and startup, and the
+   empty Studio share one look. The Studio's frame is dashed: a file can be dropped there. */
+.sfx-empty-frame {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(100% - 2 * var(--sfx-gutter));
+  margin: var(--sfx-gutter);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast), background var(--duration-fast);
+}
+
+.sfx-empty-frame.drop {
+  border: 1px dashed var(--border-strong);
+}
+
+.sfx-empty-frame.drop.over {
+  border-color: var(--primary);
+  background: var(--primary-muted-bg);
+}
+
+/* A file held over the Studio: the arrow rises to meet it. */
+.sfx-empty-frame.drop .sfx-empty-icon {
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out);
+}
+
+.sfx-empty-frame.drop.over .sfx-empty-icon {
+  color: var(--primary-400);
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfx-empty-frame.drop.over .sfx-empty-icon {
+    transform: none;
+  }
+}
+
+.sfx-empty-body {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+}
+
+.sfx-empty-body .ds-empty-title {
+  margin: 0;
+}
+
+.sfx-empty-body .ds-empty-desc {
+  max-width: 420px;
+  margin: 0;
+}
+
+.sfx-empty-icon {
+  display: flex;
+  color: var(--text-tertiary);
+}
+
+.sfx-empty-icon.danger {
+  color: var(--danger-400);
+}
+
+.sfx-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+/* Save to Library just landed: the button confirms in the status colour, its check drawn in. */
+.ds-btn.sfx-just-saved {
+  color: var(--success-500);
+  border-color: var(--success-500);
+}
+
+.ds-btn.sfx-just-saved svg {
+  animation: sfx-saved-check var(--duration-slow) var(--ease-out);
+}
+
+@keyframes sfx-saved-check {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn.sfx-just-saved svg {
+    animation: none;
+  }
+}
+
+.sfx-no-results {
+  margin-top: var(--space-10);
+}
+
+/* The query as typed (UX rule 7), cut with an ellipsis only when it is too long for the row;
+   the title attribute holds the whole of it. */
+.sfx-no-results-query {
+  display: inline-block;
+  max-width: min(56ch, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+  color: var(--text-primary);
+}
+
+.sfx-empty-hint {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.sfx-editor-toolbar .ds-btn .sfx-kbd {
+  margin-left: 2px;
+}
+
+/* Edit modules and Create (Loop, Variations) share one row: what you can do with the sound. */
+.sfx-editor-module-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--sfx-gutter) var(--sfx-gutter) 0;
+  flex-shrink: 0;
+}
+
+.sfx-module-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sfx-module-section > .ds-microlabel {
+  margin-right: var(--space-1);
+}
+
+.sfx-editor-module-row > .sfx-divider-v {
+  align-self: stretch;
+  height: auto;
+  margin: var(--space-1) 0;
+}
+
+.sfx-module-tab .sfx-kbd {
+  margin-right: 2px;
+}
+
+/* Create tab: one large button per page made from the edit. */
+.sfx-create-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sfx-gutter);
+  height: 100%;
+}
+
+.sfx-create-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-create-card:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+.sfx-create-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-create-card:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.sfx-create-card-icon {
+  color: var(--primary);
+}
+
+.sfx-create-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+.sfx-create-card-desc {
+  max-width: 36ch;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .sfx-create-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Loop and Variations open as a sheet over the edit page, which stays in
+   view (dimmed, inert) above and beside it: they are made from that edit. */
+.sfx-studio-layers,
+.sfx-studio-base {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.sfx-studio-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--scrim);
+  animation: sfx-sheet-scrim-in var(--duration-base) var(--ease-out);
+}
+
+.sfx-studio-sheet {
+  position: absolute;
+  inset: calc(var(--sfx-sheet-top, 0px) + var(--space-2)) var(--space-6) 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface-app);
+  border: var(--border-width) solid var(--border-strong);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  /* The animation's transform ends with it, so the output dialog's fixed
+     scrim (a sibling anyway) is never trapped. */
+  animation: sfx-sheet-in var(--duration-slow) var(--ease-out);
+}
+
+.sfx-studio-sheet > .sfx-editor-rack.sfx-variations-page {
+  overflow-y: auto;
+}
+
+@keyframes sfx-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-6));
+  }
+}
+
+@keyframes sfx-sheet-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfx-studio-sheet,
+  .sfx-studio-sheet-scrim {
+    animation: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sfx-studio-sheet {
+    inset: calc(var(--sfx-sheet-top, 0px) + var(--space-2)) var(--space-2) 0;
+  }
+}
+
+/* Variations page: no main stage; the rack is the page. */
+.sfx-editor-rack.sfx-variations-page {
+  flex: 1;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sfx-gutter);
+}
+
+.sfx-var-top {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.1fr) minmax(280px, 1fr) minmax(280px, 1fr);
+  gap: var(--sfx-gutter);
+}
+
+@media (max-width: 1120px) {
+  .sfx-var-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Full width but short: the waveform sits beside its transport, so the takes and Generate
+     stay on screen at 1024x768. */
+  .sfx-var-source {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-5);
+  }
+
+  .sfx-var-source > .sfx-rack-card-head {
+    grid-column: 1 / -1;
+  }
+
+  .sfx-var-source > .sfx-var-source-wave {
+    grid-column: 2;
+    grid-row: 2;
+    height: 88px;
+  }
+
+  .sfx-var-source > .sfx-var-source-transport {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+/* Readouts as wide as the longest ("±1200 cents"), so every slider in a card lines up. */
+.sfx-var-card .sfx-val-readout {
+  min-width: 11ch;
+}
+
+/* What the two lines over each take mean, in the colours the take canvas draws them in. */
+.sfx-var-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.sfx-var-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sfx-var-legend-swatch {
+  width: 14px;
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.sfx-var-legend-swatch.pitch {
+  background: var(--accent-1-400);
+}
+
+.sfx-var-legend-swatch.level {
+  background: var(--accent-2-400);
+}
+
+/* A switch row reads like the slider rows' labels around it. */
+.sfx-var-card .ds-check-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.sfx-var-source-wave {
+  position: relative;
+  height: 120px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.sfx-var-source-wave > * {
+  height: 100%;
+}
+
+.sfx-var-source-transport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sfx-takes-stale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--warning-muted-bg);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.sfx-var-take-top .ds-check {
+  gap: var(--space-2);
+}
+
+.sfx-var-take-top .sfx-var-take-meta {
+  margin-left: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-var-take-top,
+.sfx-var-take-top .sfx-var-take-meta,
+.sfx-var-take-top .sfx-var-take-title,
+.sfx-replace-btn {
+  white-space: nowrap;
+}
+
+/* Narrow windows: a take's Edit button keeps its icon and tooltip. */
+@media (max-width: 1180px) {
+  .sfx-replace-btn .sfx-replace-label {
+    display: none;
+  }
+}
+
+.sfx-replace-btn {
+  margin-left: var(--space-1);
+}
+
+/* ==========================================================================
+   Output dialog: included list, files, library folder
+   ========================================================================== */
+
+.sfx-included-list,
+.sfx-output-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}
+
+.sfx-included-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sfx-included-list li svg {
+  color: var(--success-500);
+  flex-shrink: 0;
+}
+
+.sfx-output-files {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.sfx-folder-choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sfx-folder-choice-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-primary);
+}
+
+.sfx-folder-choice-path.empty {
+  direction: ltr;
+  color: var(--text-tertiary);
+}
+
+.sfx-folder-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sfx-folder-picker-tree {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1);
+}
+
+/* ----- Studio: Split page ----- */
+.sfx-split-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.6fr);
+  gap: var(--sfx-gutter);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .sfx-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sfx-split-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sfx-split-row {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) 5em 4.5em 7.5em;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.sfx-split-row:hover {
+  background: var(--surface-hover);
+}
+
+/* The piece in focus is machine-proposed, like its band on the waveform. */
+.sfx-split-row.active {
+  border-color: var(--accent-3-500);
+  background: var(--accent-3-muted-bg);
+}
+
+.sfx-split-name-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sfx-split-name-input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  font-size: var(--font-size-xs);
+}
+
+/* A piece left out of Download and Save: still listed (and playable), dimmed. */
+.sfx-split-row.left-out .sfx-split-name,
+.sfx-split-row.left-out .sfx-split-time {
+  opacity: 0.45;
+}
+
+.sfx-split-row.left-out .sfx-split-name {
+  text-decoration: line-through;
+}
+
+.sfx-split-include {
+  padding: 0;
+}
+
+.sfx-split-row .sfx-icon-btn.playing {
+  color: var(--accent-2-400);
+}
+
+.sfx-split-name {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sfx-split-time {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  min-width: 4.5em;
+  text-align: right;
+}
+
+/* Four cards (Trim & Gain): a row of four, else two by two, never 3 + 1. */
+.sfx-rack-grid.sfx-rack-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1300px) {
+  .sfx-rack-grid.sfx-rack-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sfx-rack-grid.sfx-rack-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/*
+ * Disabled state for the app's own buttons and pills, which have no kit
+ * counterpart (kit components bring their own): the kit's disabled text color
+ * and cursor, no hover or press.
+ * Kept last so it wins over each control's :hover rule.
+ */
+:is(
+    .sfx-icon-btn,
+    .sfx-hud-btn,
+    .sfx-panel-btn,
+    .sfx-text-btn,
+    .sfx-var-mini-btn,
+    .sfx-reveal-btn,
+    .sfx-replace-btn,
+    .sfx-play-btn,
+    .sfx-var-stop-corner-btn
+  ):disabled {
+  color: var(--text-disabled);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ===== Studio chain (ADR 0011, FX4a) ===== */
+
+/* Edit / Create: the kit's underline tabs, a level below the Library / Studio folder tabs. */
+.sfx-panel-tabs {
+  flex: 1;
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-panel-tabs .ds-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-5);
+}
+
+.sfx-panel-tabs .ds-tab.active::after {
+  opacity: 1;
+}
+
+.sfx-panel-tabs .ds-tab .sfx-module-dot {
+  position: static;
+}
+
+.sfx-panel-tabs .ds-tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-editor-rack.sfx-chain-panel {
+  display: flex;
+  overflow: hidden;
+}
+
+.sfx-chain {
+  display: flex;
+  gap: var(--sfx-gutter);
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Left: the module list, "Add module" on top, the pinned Output row at the bottom. */
+.sfx-chain-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 0 0 200px;
+  min-height: 0;
+}
+
+.sfx-chain-add {
+  width: 100%;
+  justify-content: center;
+}
+
+/* The module picker (Add module): the kit's command palette (ds-cmd) in place of the cards,
+   which stay mounted but hidden. It stretches to the bottom edge of the list and the Output
+   strip and sits flat like a panel (no overlay shadow). Category columns are at least
+   --sfx-picker-col wide and wrap to more rows in a narrow window; the list then scrolls. */
+.sfx-chain-cards[hidden] {
+  display: none;
+}
+
+.sfx-picker {
+  --sfx-picker-col: 160px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.sfx-picker .ds-cmd-hint {
+  white-space: nowrap;
+}
+
+.sfx-picker-search-icon {
+  color: var(--text-tertiary);
+}
+
+.sfx-picker-columns {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.sfx-picker-columns > .ds-cmd-group {
+  flex: 1 1 0;
+  min-width: 112px;
+}
+
+/* The keyboard highlight stays visible under the mouse's hover. */
+.sfx-picker .ds-cmd-item.active:not(.disabled):hover {
+  background: var(--primary-muted-bg);
+}
+
+.sfx-picker .ds-cmd-item.active svg:first-child {
+  color: var(--primary-400);
+}
+
+/* The kit sizes every icon in a row at 14px; the help icon keeps the app's Tip size. */
+.sfx-picker .ds-cmd-item .sfx-tip-icon {
+  width: 11px;
+  height: 11px;
+}
+
+.sfx-picker-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-6) var(--space-3);
+  text-align: center;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.sfx-chain-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.sfx-chain-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+}
+
+.sfx-chain-row.selected,
+.sfx-chain-output-row.selected {
+  border-color: var(--primary);
+  background: var(--surface-raised);
+}
+
+.sfx-chain-row.bypassed .sfx-chain-row-name {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.sfx-chain-row.drop-before {
+  box-shadow: inset 0 2px 0 var(--primary);
+}
+
+.sfx-chain-row.drop-after {
+  box-shadow: inset 0 -2px 0 var(--primary);
+}
+
+.sfx-chain-grip {
+  flex-shrink: 0;
+  color: var(--text-tertiary);
+  cursor: grab;
+}
+
+.sfx-chain-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sfx-chain-row-name:focus-visible,
+.sfx-chain-row-remove:focus-visible,
+.sfx-chain-output-row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* A 28px hit area (DESIGN.md readable floor) around the small cross. */
+.sfx-chain-row-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+
+.sfx-chain-row-remove:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.sfx-chain-output-row {
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sfx-chain-switch {
+  flex-shrink: 0;
+}
+
+/* The chain's own switch, under Add module: its track lines up with the rows' switches (row
+   padding and border, the grip, the gap). */
+.sfx-chain-list .sfx-chain-bypass {
+  min-height: 28px;
+  padding: 0 0 0 calc(7px + 14px + var(--space-2));
+  cursor: pointer;
+}
+
+.sfx-chain-bypass .ds-switch-label {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* With the chain bypassed every module reads as bypassed, but each keeps its own switch (and
+   its strike-through when it is off by itself). */
+/* The rows grey out whole (switch, icon, name, ×), as the cards' bodies fade; they still work.
+   A focused control comes back to full strength so its focus ring stays readable. */
+.sfx-chain.chain-bypassed .sfx-chain-row > * {
+  opacity: 0.45;
+}
+
+.sfx-chain.chain-bypassed .sfx-chain-row > :focus-visible {
+  opacity: 1;
+}
+
+.sfx-chain.chain-bypassed .sfx-module-card-body {
+  opacity: 0.5;
+}
+
+/* Middle: the cards, side by side, scrolling sideways. The scrollbar along the bottom is always
+   there, with an empty track while the cards fit, so the cards' height does not depend on how
+   many there are. It is the kit's styled scrollbar (the webkit layer, which a non-auto
+   scrollbar-width would switch off), so it is --scrollbar-size tall, the room the panel's height
+   budgets for it. */
+.sfx-chain-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sfx-chain-main[hidden] {
+  display: none;
+}
+
+.sfx-chain-cards {
+  display: flex;
+  gap: var(--sfx-gutter);
+  flex: 1;
+  min-width: 0;
+  padding-bottom: var(--space-1);
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* The track is a faint rail the thumb's width, so the bar reads as a scrollbar with nothing to
+   scroll while the cards fit. */
+.sfx-chain-cards::-webkit-scrollbar-track {
+  border: var(--scrollbar-inset) solid transparent;
+  border-radius: var(--scrollbar-radius);
+  background: var(--surface-hover);
+  background-clip: content-box;
+}
+
+/* Browsers without the webkit layer get the standard thin scrollbar, no taller than the kit's. */
+@supports not selector(::-webkit-scrollbar) {
+  .sfx-chain-cards {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--surface-hover);
+  }
+}
+
+.sfx-chain-cards-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.sfx-module-card,
+.sfx-output-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  min-height: 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+}
+
+/* Cards are as wide as their columns of controls; the EQ card has its own width. */
+.sfx-module-card {
+  width: max-content;
+  min-width: 150px;
+}
+
+/* The EQ's graph keeps its own width; the edge strip adds to the card's. */
+.sfx-module-card[data-type="eq"] {
+  width: max-content;
+}
+
+.sfx-module-card[data-type="eq"] .sfx-module-card-main {
+  flex: none;
+  width: 582px;
+}
+
+.sfx-module-card.selected,
+.sfx-output-card.selected {
+  border-color: var(--primary);
+}
+
+.sfx-module-card.bypassed .sfx-module-card-body {
+  opacity: 0.5;
+}
+
+.sfx-module-card.collapsed {
+  width: auto;
+  min-width: 0;
+}
+
+.sfx-module-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-module-card-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A collapsed card: the library's edge tab (icon and vertical name), the switch below. */
+.sfx-module-card-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  padding-bottom: var(--space-2);
+}
+
+/* The collapse button leads the header, where a collapsed card's tab has its icon. */
+.sfx-module-card-collapse {
+  width: 28px;
+  height: 28px;
+  margin-left: calc(-1 * var(--space-1));
+}
+
+.sfx-module-card-tab {
+  flex: 1;
+  width: 36px;
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+}
+
+
+.sfx-module-card-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.sfx-module-card[data-type="eq"] .sfx-module-card-body {
+  padding: var(--space-2);
+}
+
+.sfx-module-card-empty {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+/* Groups side by side: knob columns, a column of switches, one column per choice. */
+.sfx-module-controls {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Knobs fill columns of up to three, top to bottom, then add a column to the right. */
+.sfx-module-knob-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-columns: max-content;
+  justify-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.sfx-module-switches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sfx-module-cell {
+  min-width: 80px;
+}
+
+/* Two rows of quick values keep a knob's column narrow. */
+.sfx-module-quick-values {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+}
+
+/* Choices stack vertically, keeping the card narrow. */
+.sfx-module-options {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sfx-module-switch {
+  justify-content: flex-start;
+}
+
+.sfx-module-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sfx-module-choice-label {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* Right: the Output strip, always in view: a master fader channel. Tunables: card width here,
+   the fader's side padding on .sfx-output-body, bar width on .sfx-output-meter-bar. */
+.sfx-output-card {
+  width: 96px;
+}
+
+/* Peak box: the highest live peak (the rendered peak until something plays); red from a clip,
+   until clicked. */
+.sfx-output-peak {
+  flex: none;
+  height: 24px;
+  margin: var(--space-3) var(--space-2) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.sfx-output-peak.clip {
+  background: var(--danger-500);
+  color: var(--text-on-accent);
+}
+
+/* Scale, fader and meter in one row, centered on its visible edges: the scale column is only as
+   wide as its labels, so the margins left of the labels and right of the bars match. */
+.sfx-output-body {
+  display: grid;
+  grid-template-columns: auto 22px auto;
+  justify-content: center;
+  column-gap: var(--space-1);
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-5) var(--space-2) var(--space-4);
+}
+
+.sfx-output-scale {
+  position: relative;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+/* The widest label sizes the column; the rest are placed by their dB on the shared taper. */
+.sfx-output-scale::before {
+  content: "-30";
+  visibility: hidden;
+}
+
+.sfx-output-scale span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+}
+
+/* A vertical fader: the kit's slider turned upright inside a box of its height (the box is a size
+   container, so the track is exactly as long as the scale beside it). */
+.sfx-output-fader {
+  position: relative;
+  container-type: size;
+}
+
+.sfx-output-fader .ds-slider-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  max-width: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.sfx-output-tick {
+  position: absolute;
+  left: 0;
+  width: 5px;
+  height: 1px;
+  background: var(--border-strong, var(--text-tertiary));
+  opacity: 0.7;
+}
+
+.sfx-output-tick.unity {
+  width: 8px;
+  background: var(--text-secondary);
+  opacity: 1;
+}
+
+.sfx-output-meter {
+  display: flex;
+  margin-left: var(--space-2);
+}
+
+.sfx-output-meter-bars {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.sfx-output-meter-bar {
+  position: relative;
+  width: 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+/* Live signal: --accent-2. Peak faint, RMS solid, a hold line. */
+.sfx-output-meter-peak,
+.sfx-output-meter-rms {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: var(--accent-2-500);
+}
+
+.sfx-output-meter-peak {
+  opacity: 0.45;
+}
+
+.sfx-output-meter-hold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-2-400);
+  opacity: 0;
+}
+
+/* The rendered output's peak, faint, so a stopped meter still says how loud the result is. */
+.sfx-output-meter-rendered {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--text-tertiary);
+}
+
+.sfx-output-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2) var(--space-3);
+}
+
+.sfx-output-value {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-2) 0;
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+/* A key under its value, like a knob's label. */
+.sfx-output-caption {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* DsKnob: a rotary control built from kit tokens. */
+.ds-knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ds-knob-dial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.ds-knob-dial:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ds-knob.disabled {
+  opacity: 0.5;
+}
+
+.ds-knob.disabled .ds-knob-dial {
+  cursor: default;
+}
+
+.ds-knob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-knob-track,
+.ds-knob-value {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ds-knob-track {
+  stroke: var(--border-strong);
+}
+
+.ds-knob-value {
+  stroke: var(--primary);
+}
+
+.ds-knob-cap {
+  fill: var(--surface-raised);
+  stroke: var(--border-subtle);
+}
+
+.ds-knob-pointer {
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ds-knob-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+}
+
+.ds-knob-label {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* One fixed width for the value and its type-in field, so a card keeps its size as values
+   and units change ("-120.0 dB", "20.0 kHz", "10000 ms" fit). */
+.ds-knob-value-text,
+.ds-knob-input {
+  box-sizing: border-box;
+  width: calc(9ch + 10px);
+  max-width: 100%;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  cursor: text;
+}
+
+.ds-knob-value-text:hover {
+  border-color: var(--border-subtle);
+}
+
+.ds-knob-input {
+  border-color: var(--primary);
+  background: var(--surface-sunken);
+  outline: none;
+}
+
+/* Chain switches: just the kit's track, no button chrome. */
+.sfx-chain-switch,
+.sfx-module-switch {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  text-align: left;
+}
+
+.sfx-chain-switch:focus-visible,
+.sfx-module-switch:focus-visible {
+  outline: none;
+}
+
+.sfx-chain-switch:focus-visible .ds-switch-track,
+.sfx-module-switch:focus-visible .ds-switch-track {
+  box-shadow: var(--focus-ring);
+}
+
+/* Knob labels may take two lines rather than being cut. */
+.ds-knob-label {
+  white-space: normal;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.sfx-module-card.custom .sfx-rack-card {
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+/* ===== Hand-built module cards (FX4c) ===== */
+.sfx-card-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sfx-card-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.sfx-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* A group inside a module card: the section-title style (ds-panel-title), one step quieter. */
+.sfx-card-section {
+  align-self: flex-start;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.sfx-card-note {
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.sfx-card-text {
+  align-items: flex-start;
+  max-width: 220px;
+}
+
+.sfx-card-text p,
+.sfx-card-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.sfx-card-hint {
+  max-width: 200px;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.sfx-param-switch-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+}
+
+.sfx-module-switch:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sfx-module-choice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* A card's edge strip (MixStrip, ADR 0031): Mix at the top, the level change at the bottom,
+   behind a hairline on the card body's right edge. The same on every card that has one. */
+.sfx-module-card-body.with-strip {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.sfx-module-card-body.with-strip > .sfx-module-card-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sfx-mix-strip {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* A whole-pixel width, the same on every card: the knob with its value, and "−120.0 dB". */
+  width: 88px;
+  padding-left: var(--space-3);
+  border-left: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-mix-strip > .ds-knob {
+  align-self: center;
+}
+
+.sfx-mix-strip-level {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.sfx-mix-strip-key {
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+.sfx-mix-strip-value {
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.sfx-mix-strip-value:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Fixed width: the card must not change size as the level changes ("−120.0" fits). */
+.sfx-mix-strip-num {
+  display: inline-block;
+  width: 6ch;
+  text-align: right;
+}
+
+.sfx-mix-strip-unit {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+/* Small graphs: processing curves in --accent-1, on a sunken frame. */
+.sfx-clip-curve {
+  width: 112px;
+  height: 112px;
+}
+
+.sfx-graph-frame {
+  fill: var(--surface-sunken);
+  stroke: var(--border-subtle);
+}
+
+.sfx-graph-identity {
+  stroke: var(--border-strong);
+  stroke-dasharray: 3 3;
+}
+
+.sfx-graph-threshold {
+  stroke: var(--accent-1-400);
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+
+.sfx-graph-knee {
+  stroke: var(--border-strong);
+  opacity: 0.6;
+}
+
+.sfx-graph-curve {
+  fill: none;
+  stroke: var(--accent-1-400);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The dynamics cards (Compressor, Gate): transfer curve, the sound's level on it, and its gain
+   reduction. */
+.sfx-dyn-curve {
+  width: 144px;
+  height: 144px;
+}
+
+/* The De-esser's card: the sound's spectrum (live signal), the band above the split and the
+   sound after it (processing). */
+.sfx-deess-graph {
+  width: 256px;
+  height: 144px;
+}
+
+.sfx-deess-band {
+  fill: var(--accent-1-muted-bg);
+  opacity: 0.35;
+}
+
+.sfx-deess-grid {
+  stroke: var(--border-subtle);
+}
+
+.sfx-deess-axis {
+  fill: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.sfx-deess-input {
+  fill: var(--accent-2-muted-bg);
+  stroke: var(--accent-2-400);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.sfx-deess-removed {
+  fill: var(--accent-1-400);
+  opacity: 0.45;
+}
+
+.sfx-deess-meter .sfx-dyn-meter,
+.sfx-deess-meter .sfx-dyn-hint {
+  width: 256px;
+}
+
+.sfx-deess-max {
+  fill: none;
+  stroke: var(--accent-1-400);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+.sfx-graph-knee-zone {
+  fill: var(--accent-1-muted-bg);
+  opacity: 0.5;
+}
+
+/* The sound's level is live signal: hollow at its loudest moment, filled while playing. */
+.sfx-graph-level-dot {
+  fill: var(--surface-sunken);
+  stroke: var(--accent-2-400);
+  stroke-width: 2;
+}
+
+.sfx-graph-level-dot.now {
+  fill: var(--accent-2-400);
+}
+
+.sfx-dyn-meter {
+  width: 144px;
+}
+
+.sfx-dyn-meter .ds-progress-label {
+  white-space: nowrap;
+}
+
+.sfx-dyn-meter-value {
+  /* Fixed width: the card keeps its size as the value changes. */
+  display: inline-block;
+  width: 8ch;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* The kit's progress bar; reduction is processing, so it takes the processing accent. */
+.sfx-dyn-meter-fill {
+  background: var(--accent-1-400);
+}
+
+.sfx-dyn-side {
+  align-items: flex-start;
+}
+
+/* The meter's slot also holds the hint that stands in for it: two lines of hint text, so the card
+   keeps its height whichever is shown. */
+.sfx-dyn-readout {
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+  min-height: 2lh;
+}
+
+.sfx-dyn-hint {
+  width: 144px;
+}
+
+.sfx-comp-makeup {
+  min-height: 24px;
+}
+
+.sfx-curve-icon {
+  width: 20px;
+  height: 15px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.sfx-curve-icon polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.sfx-module-options .ds-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.sfx-fade-envelope {
+  margin: 0;
+}
+
+.sfx-fade-envelope svg {
+  display: block;
+  width: 176px;
+  height: 40px;
+}
+
+.sfx-fade-envelope figcaption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* Correlation -1..+1: the signal's own measure, so --accent-2; going in faint, out solid. */
+.sfx-correlation {
+  width: 150px;
+}
+
+.sfx-correlation-bar {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+}
+
+.sfx-correlation-zero {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.sfx-correlation-mark {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 1px;
+  background: var(--accent-2-500);
+}
+
+.sfx-correlation-mark.in {
+  opacity: 0.35;
+}
+
+.sfx-correlation-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-tertiary);
+  font-size: var(--font-size-xs);
+}
+
+/* With a module selected: whether the waveform shows its output or the final output. */
+.sfx-view-pill {
+  gap: var(--space-2);
+}
+
+.sfx-view-pill .ds-segmented-item {
+  height: 24px;
+  padding: 0 var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+/* The view switch: the selected module's name, its Output / Delta, then Final output. Fixed
+   buttons (a choice that does not apply is disabled, not hidden), anchored right, so only the
+   name grows to the left when the selection changes. */
+.sfx-view-module-name {
+  color: var(--text-tertiary);
+}
+
+.sfx-view-module-name.active {
+  color: var(--text-primary);
+}
+
+.sfx-view-sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 2px 0;
+  background: var(--border-subtle);
+}
+
+/* While a module's delta plays instead of the result: a status, so the warning dot. */
+.sfx-delta-pill {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-right: 0;
+  color: var(--text-primary);
+}
+
+.sfx-delta-pill .dot {
+  background: var(--warning-500);
+}
+
+.sfx-delta-pill-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.sfx-delta-pill-close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.sfx-delta-pill-close:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Save and Download: one fixed width whatever the content (format, quality row, file list),
+   so the dialog does not jump while choices change; only its height follows the content. */
+.sfx-output-dialog {
+  width: 460px;
+  max-width: calc(100vw - 2 * var(--space-4));
+  box-sizing: border-box;
+  /* Never taller than the window: the body scrolls, the title and the buttons stay in view. */
+  max-height: calc(100dvh - 2 * var(--space-4));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.sfx-output-dialog > .ds-dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sfx-output-dialog > .ds-dialog-body > * {
+  flex-shrink: 0;
+}
+
+/* ----- Disclosure rows (components/Disclosure.tsx) ----- */
+.sfx-disclosure-group {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-disclosure {
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+.sfx-disclosure-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-1);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sfx-disclosure-head:hover {
+  color: var(--text-primary);
+}
+
+.sfx-disclosure-head:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sfx-disclosure-head:disabled {
+  cursor: default;
+  color: var(--text-disabled);
+}
+
+.sfx-disclosure-label {
+  flex: 0 0 auto;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.sfx-disclosure-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sfx-disclosure-chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--text-tertiary);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-disclosure.open .sfx-disclosure-chevron {
+  transform: rotate(90deg);
+}
+
+.sfx-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-1) var(--space-4);
+}
+
+
+/* A module's icon beside its name in the chain list and the card header: neutral, never an accent. */
+.sfx-module-icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.sfx-chain-row.bypassed .sfx-module-icon,
+.sfx-module-card.bypassed .sfx-module-icon,
+.sfx-chain.chain-bypassed .sfx-module-icon {
+  color: var(--text-tertiary);
+}
+
+/* Search waiting on the model: the banner says so, the earlier results stay, dimmed. */
+.sfx-banner-text {
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+}
+
+.sfx-results-list.is-waiting {
+  opacity: 0.5;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+/* "(same as source)" / "(source: …)" after an output value: a note, not part of the value. */
+.sfx-source-note {
+  font-weight: 400;
+}
+
+.sfx-strength {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.sfx-strength-bar {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--border-strong);
+}
+.sfx-strength-bar:nth-child(1) { height: 5px; }
+.sfx-strength-bar:nth-child(2) { height: 8px; }
+.sfx-strength-bar:nth-child(3) { height: 11px; }
+.sfx-strength-bar:nth-child(4) { height: 14px; }
+.sfx-strength-bar.on {
+  background: var(--accent-3-400);
+}
+
+.sfx-match-notice {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Musical analysis (Key, Camelot, BPM, Harmonic vs Percussive balance) */
+.sfx-musical-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.sfx-musical-reanalyze {
+  gap: 5px;
+  color: var(--text-tertiary);
+}
+
+.sfx-musical-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sfx-musical-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sfx-musical-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: 1;
+}
+
+.sfx-musical-pill strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sfx-musical-pill.is-tonal {
+  background: var(--primary-muted-bg);
+  border-color: color-mix(in srgb, var(--primary-400) 28%, transparent);
+  color: var(--primary-400);
+}
+
+.sfx-musical-pill.is-tonal strong {
+  color: var(--text-primary);
+}
+
+.sfx-musical-pill.is-rhythmic {
+  background: var(--accent-2-muted-bg);
+  border-color: color-mix(in srgb, var(--accent-2-400) 28%, transparent);
+  color: var(--accent-2-400);
+}
+
+.sfx-musical-pill.is-rhythmic strong {
+  color: var(--text-primary);
+}
+
+.sfx-musical-pill.is-muted {
+  color: var(--text-tertiary);
+}
+
+.sfx-musical-camelot {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--surface-raised);
+  color: var(--primary-400);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sfx-musical-pct {
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+
+.sfx-musical-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.sfx-musical-sub span {
+  color: var(--text-secondary);
+}
+
+.sfx-musical-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.sfx-harmonic-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.sfx-harmonic-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.sfx-harmonic-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent-1-muted-bg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+
+.sfx-harmonic-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary-400);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.sfx-musical-analyze-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sfx-spin {
+  animation: sfx-spin-kf 0.9s linear infinite;
+}
+
+@keyframes sfx-spin-kf {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Search result row musical badges */
+.sfx-row-musical {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 0;
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+
+.sfx-row-musical-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-secondary);
+}
+
+.sfx-row-musical-badge.is-tonal {
+  background: var(--primary-muted-bg);
+  color: var(--primary-400);
+  border-color: transparent;
+}
+
+.sfx-row-musical-badge.is-rhythmic {
+  background: var(--accent-2-muted-bg);
+  color: var(--accent-2-400);
+  border-color: transparent;
+}
+
+/* Studio header musical pills */
+.sfx-editor-musical {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.sfx-editor-musical-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sfx-editor-musical-pill.is-tonal {
+  background: var(--primary-muted-bg);
+  color: var(--primary-400);
+}
+
+.sfx-editor-musical-pill.is-rhythmic {
+  background: var(--accent-2-muted-bg);
+  color: var(--accent-2-400);
+}
+
+/* v2 musical details: Open Key, tuning cents, half/double BPM, pitch-shift helper & compatible button */
+.sfx-musical-openkey {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sfx-musical-cents {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sfx-musical-bpm-alt {
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sfx-musical-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sfx-musical-compat-btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
+}
+
+.sfx-musical-compat-btn:hover {
+  color: var(--primary-400);
+  border-color: color-mix(in srgb, var(--primary-400) 40%, transparent);
+  background: var(--primary-muted-bg);
+}
+
+.sfx-musical-shift {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+}
+
+.sfx-musical-shift-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sfx-musical-select {
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-family: inherit;
+  min-width: 116px;
+  cursor: pointer;
+}
+
+.sfx-musical-select:focus-visible {
+  outline: none;
+  border-color: var(--primary-400);
+}
+
+.sfx-musical-shift-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.sfx-musical-shift-val {
+  color: var(--primary-400);
+  font-weight: 600;
+}
+
+.sfx-musical-shift-bpm {
+  color: var(--text-tertiary);
+}
+
+.sfx-musical-shift-err {
+  color: var(--danger-400, #f87171);
+  font-size: 11px;
+}
+
+/* Manual musical override editor */
+.sfx-musical-head-title,
+.sfx-musical-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sfx-musical-edited {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+  color: var(--text-tertiary);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.sfx-musical-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-sunken);
+}
+
+.sfx-musical-edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sfx-musical-input {
+  width: 116px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-size: var(--font-size-xs);
+  font-family: inherit;
+}
+
+.sfx-musical-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.sfx-musical-input:focus-visible {
+  outline: none;
+  border-color: var(--primary-400);
+}
+
+.sfx-musical-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}

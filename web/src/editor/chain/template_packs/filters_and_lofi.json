@@ -1,0 +1,1480 @@
+{
+  "schema_version": 1,
+  "category": "filters_and_lofi",
+  "display_name": "Filters & Lo-Fi",
+  "description": "Phone calls, walkie-talkies, underwater, muffled walls, and vintage speaker effects.",
+  "templates": [
+    {
+      "id": "lofi-phone-call",
+      "name": "Phone Call Classic",
+      "description": "Sounds like someone speaking over a mobile phone with narrow crisp mids and rolled-off bass and highs.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "phone",
+        "call",
+        "filter",
+        "voice"
+      ],
+      "keywords": [
+        "telephone",
+        "cellphone",
+        "mobile",
+        "bandpass",
+        "tinny",
+        "voicemail"
+      ],
+      "use_cases": [
+        "Phone call scenes",
+        "Voicemail storytelling",
+        "Flashback dialogue"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Low Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "High Cut"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Squash"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 380.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1650.0,
+              "gain_db": 4.0,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3300.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 5.0,
+            "attack_ms": 5.0,
+            "release_ms": 80.0,
+            "knee_db": 4.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-walkie-talkie",
+      "name": "Walkie-Talkie Radio",
+      "description": "Gritty, overdriven two-way radio voice with sharp midrange bite and tight clipping crunch.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "walkie-talkie",
+        "radio",
+        "comms",
+        "grit"
+      ],
+      "keywords": [
+        "two way",
+        "police radio",
+        "tactical",
+        "military",
+        "cb radio",
+        "dispatch"
+      ],
+      "use_cases": [
+        "Action movie comms",
+        "Gaming squad callouts",
+        "Sci-fi cockpit radio"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Radio Bite"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 500.0,
+              "slope": 36
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1900.0,
+              "gain_db": 6.0,
+              "q": 1.3
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 2900.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 100.0,
+            "reduction_db": 4.5,
+            "knee": 0.25,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 1.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 2.0,
+            "release_ms": 50.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-underwater-muffled",
+      "name": "Underwater Muffled",
+      "description": "Deep, submerged sound with highs heavily filtered away and a dark, floating underwater wash.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "underwater",
+        "muffled",
+        "filter",
+        "deep"
+      ],
+      "keywords": [
+        "swimming",
+        "submerged",
+        "pool",
+        "ocean",
+        "drowning",
+        "dark"
+      ],
+      "use_cases": [
+        "Underwater camera shots",
+        "Dreamy dizzy flashback",
+        "Intro beat drop buildup"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Depth Cut"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Water Wash"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 120.0,
+              "gain_db": 3.0,
+              "q": 0.8,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 380.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.8,
+            "extra_s": 2.2,
+            "room_size_pct": 65.0,
+            "decay_s": 1.8,
+            "damping_pct": 85.0,
+            "wet_db": -10.0,
+            "seam_ms": 140.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-muffled-next-room",
+      "name": "Muffled Next Room",
+      "description": "Makes music or voices sound like they are playing through a drywall partition in the next room.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "muffled",
+        "wall",
+        "room",
+        "filter"
+      ],
+      "keywords": [
+        "through wall",
+        "next room",
+        "apartment",
+        "neighbor",
+        "muffled music",
+        "muffled voice"
+      ],
+      "use_cases": [
+        "Eavesdropping scenes",
+        "Party in another room",
+        "Transition into main scene"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Wall Thickness"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Room Bleed"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 65.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 150.0,
+              "gain_db": 2.5,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 620.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.6,
+            "extra_s": 1.4,
+            "room_size_pct": 38.0,
+            "decay_s": 0.9,
+            "damping_pct": 80.0,
+            "wet_db": -14.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 55.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-through-closed-door",
+      "name": "Through Closed Door",
+      "description": "Slightly clearer than a solid wall so muffled voices behind a wooden door remain faintly understandable.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "door",
+        "muffled",
+        "dialogue",
+        "filter"
+      ],
+      "keywords": [
+        "behind door",
+        "hallway listen",
+        "outside room",
+        "muffled speech",
+        "muffled"
+      ],
+      "use_cases": [
+        "Dialogue behind a door",
+        "Suspense hallway scene",
+        "Club hallway transition"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Door Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Thump"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 80.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 180.0,
+              "gain_db": 2.0,
+              "q": 0.9,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 1150.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 65.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-am-radio-vintage",
+      "name": "AM Radio Vintage",
+      "description": "Warm, boxy 1950s AM tabletop radio tone with rolled-off extremes and gentle tube-style compression.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "am",
+        "radio",
+        "vintage",
+        "retro"
+      ],
+      "keywords": [
+        "old radio",
+        "1950s",
+        "vintage broadcast",
+        "nostalgic",
+        "retro",
+        "transistor"
+      ],
+      "use_cases": [
+        "Historical flashbacks",
+        "Retro documentary clips",
+        "Nostalgic intro"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Radio Tone"
+        },
+        {
+          "module_index": 2,
+          "param": "reduction_db",
+          "label": "Vintage Warmth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 320.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1400.0,
+              "gain_db": 3.5,
+              "q": 1.1
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3800.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 4.0,
+            "attack_ms": 10.0,
+            "release_ms": 120.0,
+            "knee_db": 6.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 60.0,
+            "reduction_db": 2.0,
+            "knee": 0.7,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-megaphone-bullhorn",
+      "name": "Megaphone Bullhorn",
+      "description": "Loud, honky handheld bullhorn voice with aggressive midrange projection, overdrive, and outdoor slap.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "megaphone",
+        "bullhorn",
+        "loud",
+        "street"
+      ],
+      "keywords": [
+        "loudspeaker",
+        "protest",
+        "crowd",
+        "honky",
+        "distorted voice",
+        "pa"
+      ],
+      "use_cases": [
+        "Street crowd scenes",
+        "Hype intros",
+        "Comedy announcements"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Horn Honk"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Overdrive"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Street Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 620.0,
+              "slope": 36
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2100.0,
+              "gain_db": 7.5,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 100.0,
+            "reduction_db": 6.0,
+            "knee": 0.2,
+            "oversample": true
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.7,
+            "extra_s": 2.0,
+            "room_size_pct": 68.0,
+            "decay_s": 1.4,
+            "damping_pct": 35.0,
+            "wet_db": -12.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.5,
+            "attack_ms": 2.0,
+            "release_ms": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-airport-pa-intercom",
+      "name": "Airport PA Intercom",
+      "description": "Echoing terminal or train-station loudspeaker with nasal PA clarity and a wide concourse tail.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "intercom",
+        "pa",
+        "airport",
+        "announcement"
+      ],
+      "keywords": [
+        "train station",
+        "school pa",
+        "mall speaker",
+        "loudspeaker",
+        "terminal",
+        "subway"
+      ],
+      "use_cases": [
+        "Airport travel vlogs",
+        "School intercom skits",
+        "Sci-fi station alerts"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Speaker Cut"
+        },
+        {
+          "module_index": 2,
+          "param": "extra_s",
+          "label": "Tail Length"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Hall Level"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 450.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1800.0,
+              "gain_db": 4.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 4200.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 5.0,
+            "attack_ms": 4.0,
+            "release_ms": 90.0,
+            "knee_db": 4.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 1.0,
+            "extra_s": 3.4,
+            "room_size_pct": 82.0,
+            "decay_s": 2.6,
+            "damping_pct": 30.0,
+            "wet_db": -9.5,
+            "seam_ms": 110.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-vinyl-gramophone",
+      "name": "Old Vinyl Gramophone",
+      "description": "Antique horn-speaker warmth that turns modern songs or narration into a 1920s record player.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "vinyl",
+        "gramophone",
+        "antique",
+        "retro"
+      ],
+      "keywords": [
+        "1920s",
+        "phonograph",
+        "old record",
+        "vintage music",
+        "sepia",
+        "classic"
+      ],
+      "use_cases": [
+        "Period drama music",
+        "Historical montage",
+        "Vintage title cards"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Horn Tone"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Record Grit"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 480.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1350.0,
+              "gain_db": 5.0,
+              "q": 1.4
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3100.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 75.0,
+            "reduction_db": 3.0,
+            "knee": 0.5,
+            "oversample": true
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-cassette-tape",
+      "name": "Cassette Tape Warmth",
+      "description": "Soft, nostalgic 90s tape sound with gently rounded highs, warm low-mids, and subtle analog compression.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "cassette",
+        "tape",
+        "warm",
+        "nostalgic"
+      ],
+      "keywords": [
+        "vhs",
+        "90s",
+        "analog",
+        "lofi beats",
+        "chill",
+        "retro tape"
+      ],
+      "use_cases": [
+        "Lo-fi study videos",
+        "Nostalgic travel vlogs",
+        "VHS aesthetic edits"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Tape Roll-Off"
+        },
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Tape Warmth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 12
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 220.0,
+              "gain_db": 2.5,
+              "q": 0.8,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7800.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 55.0,
+            "reduction_db": 2.0,
+            "knee": 0.85,
+            "oversample": true
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 2.5,
+            "attack_ms": 18.0,
+            "release_ms": 160.0,
+            "knee_db": 10.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-club-bathroom",
+      "name": "Club Bathroom Muffled",
+      "description": "Heavy bass thump with muffled highs and tiled room echo—just like stepping into a nightclub restroom.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "club",
+        "muffled",
+        "bass",
+        "party"
+      ],
+      "keywords": [
+        "outside club",
+        "party bathroom",
+        "muffled bass",
+        "nightclub",
+        "tiktok trend"
+      ],
+      "use_cases": [
+        "Party scene transitions",
+        "TikTok POV edits",
+        "Nightclub storytelling"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Bass Thump"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Muffle"
+        },
+        {
+          "module_index": 1,
+          "param": "wet_db",
+          "label": "Tile Echo"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "low": {
+              "on": true,
+              "freq_hz": 95.0,
+              "gain_db": 5.0,
+              "q": 0.9,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 480.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.7,
+            "extra_s": 1.6,
+            "room_size_pct": 30.0,
+            "decay_s": 1.1,
+            "damping_pct": 45.0,
+            "wet_db": -12.0,
+            "seam_ms": 80.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-car-stereo-outside",
+      "name": "Car Stereo Outside",
+      "description": "Deep sub-bass throb with vocals nearly muted, mimicking a loud car stereo heard from the sidewalk.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "car",
+        "bass",
+        "muffled",
+        "exterior"
+      ],
+      "keywords": [
+        "drive by",
+        "car bass",
+        "outside car",
+        "muffled beat",
+        "street",
+        "sub"
+      ],
+      "use_cases": [
+        "Parking lot scenes",
+        "Car arrival shots",
+        "Street vlog transitions"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Sub Throb"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Window Seal"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 38.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 75.0,
+              "gain_db": 6.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 320.0,
+              "slope": 36
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 40.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 4.0,
+            "release_ms": 100.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-vintage-crt-tv",
+      "name": "Vintage CRT TV",
+      "description": "Small boxed television speaker sound from the 1980s and 90s with crisp upper-mid focus and zero sub-bass.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "tv",
+        "retro",
+        "speaker",
+        "80s"
+      ],
+      "keywords": [
+        "old tv",
+        "television",
+        "broadcast",
+        "90s tv",
+        "small speaker",
+        "news clip"
+      ],
+      "use_cases": [
+        "Archival news footage",
+        "TV-playing-in-room scenes",
+        "Retro gaming intros"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Boxy Low Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "TV High Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 240.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": 3.0,
+              "q": 1.1
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 5800.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -20.0,
+            "ratio": 3.5,
+            "attack_ms": 8.0,
+            "release_ms": 100.0,
+            "knee_db": 5.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 25.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-broken-radio",
+      "name": "Broken Static Radio",
+      "description": "Harsh, heavily squashed and overdriven transmission that sounds like a dying emergency radio.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "broken",
+        "radio",
+        "distorted",
+        "horror"
+      ],
+      "keywords": [
+        "dying signal",
+        "emergency",
+        "distorted",
+        "harsh",
+        "post-apocalyptic",
+        "glitch"
+      ],
+      "use_cases": [
+        "Post-apocalyptic scenes",
+        "Horror radio warnings",
+        "Sci-fi distress calls"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "reduction_db",
+          "label": "Crunch"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Harshness"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 700.0,
+              "slope": 48
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "gain_db": 8.0,
+              "q": 1.8
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3200.0,
+              "slope": 48
+            }
+          }
+        },
+        {
+          "type": "clipper",
+          "params": {
+            "mix_pct": 100.0,
+            "reduction_db": 8.5,
+            "knee": 0.1,
+            "oversample": true
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 2.0,
+            "ceiling_db": -2.0,
+            "attack_ms": 1.0,
+            "release_ms": 40.0
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 0.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-tinny-laptop-speaker",
+      "name": "Tinny Laptop Speaker",
+      "description": "Simulates playback through tiny phone or laptop speakers so you can check mixes or create screen-in-screen realism.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "laptop",
+        "phone",
+        "speaker",
+        "check"
+      ],
+      "keywords": [
+        "small speaker",
+        "iphone speaker",
+        "mix check",
+        "tinny",
+        "screen recording",
+        "facetime"
+      ],
+      "use_cases": [
+        "FaceTime call realism",
+        "Video-inside-video audio",
+        "Small-speaker mix check"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Bass Roll-Off"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Tinny Peak"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 420.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 2800.0,
+              "gain_db": 3.5,
+              "q": 1.2
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 7200.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "type": "utility",
+          "params": {
+            "width_pct": 30.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "lofi-spacesuit-helmet",
+      "name": "Spacesuit Helmet Comms",
+      "description": "Close, slightly boxy astronaut headset voice with crisp comms filtering and tiny metallic helmet reflection.",
+      "category": "filters_and_lofi",
+      "tags": [
+        "lofi",
+        "scifi",
+        "astronaut",
+        "helmet",
+        "comms"
+      ],
+      "keywords": [
+        "space",
+        "nasa",
+        "pilot",
+        "cockpit",
+        "headset",
+        "mission control"
+      ],
+      "use_cases": [
+        "Sci-fi short films",
+        "Pilot cockpit dialogue",
+        "Space gaming content"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Comms Clarity"
+        },
+        {
+          "module_index": 2,
+          "param": "wet_db",
+          "label": "Helmet Ring"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 340.0,
+              "slope": 24
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1250.0,
+              "gain_db": 3.5,
+              "q": 1.6
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3600.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -22.0,
+            "ratio": 4.5,
+            "attack_ms": 4.0,
+            "release_ms": 75.0,
+            "knee_db": 4.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "type": "reverb_tail",
+          "params": {
+            "mode": "full_clip",
+            "tail_s": 0.3,
+            "extra_s": 0.6,
+            "room_size_pct": 16.0,
+            "decay_s": 0.35,
+            "damping_pct": 30.0,
+            "wet_db": -15.0,
+            "seam_ms": 40.0
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    }
+  ]
+}

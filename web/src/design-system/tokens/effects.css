@@ -1,0 +1,39 @@
+:root {
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+  /* Window/panel frame radius — Apple iOS floating-sheet aesthetic. */
+  --radius-win: 24px;
+
+  --border-width: 1px;
+  --blur-panel: 28px;
+
+  /* ============================================================
+     PRESENCE SCALE (0.0 = Flat, 0.5 = Tactile, 1.0 = Lush Depth)
+     ============================================================ */
+  --presence: 0.5;
+}
+
+:root,
+[data-theme="dark"] {
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.50);
+
+  --inset-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+  --inset-rail: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  --focus-ring: 0 0 0 1px var(--surface-app), 0 0 0 3px #64A8FF, 0 0 0 5px rgba(100, 168, 255, 0.22);
+}
+
+[data-theme="light"] {
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.20);
+
+  --inset-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.90);
+  --inset-rail: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  --focus-ring: 0 0 0 1px var(--surface-app), 0 0 0 3px #007AFF, 0 0 0 5px rgba(0, 122, 255, 0.18);
+}

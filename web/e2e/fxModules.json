@@ -1,0 +1,1328 @@
+{
+  "categories": [
+    "Level",
+    "Dynamics",
+    "Tone",
+    "Shape",
+    "Cleanup",
+    "Creative"
+  ],
+  "modules": [
+    {
+      "type": "gain",
+      "version": 1,
+      "label": "Gain",
+      "description": "Raise or lower the level.",
+      "category": "Level",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "gain_db": {
+            "default": 0.0,
+            "description": "Raises or lowers the level by this many dB. Past 0 dBFS the result clips when it is saved; the Output meter shows it.",
+            "maximum": 24.0,
+            "minimum": -24.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Gain",
+            "type": "number",
+            "unit": "dB"
+          }
+        },
+        "title": "GainParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "normalize",
+      "version": 1,
+      "label": "Normalize",
+      "description": "Scale so the highest peak lands on a target level.",
+      "category": "Level",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "peak_dbfs": {
+            "default": -1.0,
+            "description": "Scales the sound so its loudest peak lands exactly here. Around -1 dBFS leaves room for MP3 and Ogg encoding, which can push peaks up a little.",
+            "maximum": 0.0,
+            "minimum": -24.0,
+            "quick_values": [
+              0.0,
+              -0.1,
+              -0.3,
+              -1.0,
+              -3.0,
+              -6.0
+            ],
+            "scale": "linear",
+            "step": 0.1,
+            "title": "Peak",
+            "type": "number",
+            "unit": "dBFS"
+          }
+        },
+        "title": "NormalizeParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "clipper",
+      "version": 2,
+      "label": "Clipper",
+      "description": "Clip peaks relative to the sound's own peak; the knee sets how soft (0 is hard).",
+      "category": "Dynamics",
+      "changes_length": false,
+      "delta": true,
+      "trace": true,
+      "tables": {},
+      "mix": true,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "reduction_db": {
+            "default": 3.0,
+            "description": "Shaves this much off the loudest peaks of the sound reaching the Clipper, so a few stray peaks no longer hold a Normalize after it down. More than a few dB on sustained sound starts to distort.",
+            "maximum": 12.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Peak reduction",
+            "type": "number",
+            "unit": "dB"
+          },
+          "knee": {
+            "default": 0.5,
+            "description": "0 is a hard clip at the threshold; higher values start bending earlier (up to 8 dB below it) for a rounder, less audible clip.",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.05,
+            "title": "Knee",
+            "type": "number",
+            "unit": ""
+          },
+          "oversample": {
+            "default": true,
+            "description": "Clips at four times the sample rate so its harmonics don't fold back as aliasing (audible on hard clips of bright sounds). Off is a fast draft for long files; the save dialog says so while it is off.",
+            "title": "4x oversampling",
+            "type": "boolean"
+          }
+        },
+        "title": "ClipperParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "fades",
+      "version": 1,
+      "label": "Fades",
+      "description": "Fade in at the start, out at the end.",
+      "category": "Shape",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "fade_in_ms": {
+            "default": 0.0,
+            "description": "Ramps the level up from silence over this long at the start of the sound reaching this module.",
+            "maximum": 60000.0,
+            "minimum": 0.0,
+            "scale": "quad",
+            "step": 5,
+            "title": "Fade in",
+            "type": "number",
+            "unit": "ms"
+          },
+          "fade_out_ms": {
+            "default": 0.0,
+            "description": "Ramps the level down to silence over this long at the end of the sound reaching this module.",
+            "maximum": 60000.0,
+            "minimum": 0.0,
+            "scale": "quad",
+            "step": 5,
+            "title": "Fade out",
+            "type": "number",
+            "unit": "ms"
+          },
+          "curve": {
+            "default": "cosine",
+            "description": "S-curve starts and ends gently; Fast attack rises quickly and holds the level up (equal power); Linear is a straight ramp.",
+            "enum": [
+              "cosine",
+              "equal-power",
+              "linear"
+            ],
+            "labels": {
+              "cosine": "S-curve",
+              "equal-power": "Fast attack",
+              "linear": "Linear"
+            },
+            "title": "Curve",
+            "type": "string"
+          }
+        },
+        "title": "FadesParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "reverse",
+      "version": 1,
+      "label": "Reverse",
+      "description": "Play the sound backwards.",
+      "category": "Shape",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {},
+        "title": "NoParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "utility",
+      "version": 1,
+      "label": "Utility",
+      "description": "DC offset, polarity, channel swap and stereo width (0% is mono).",
+      "category": "Shape",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "dc_remove": {
+            "default": false,
+            "description": "Centers the waveform on zero by removing a constant offset: avoids clicks at cuts and loop seams, and frees headroom.",
+            "title": "Remove DC offset",
+            "type": "boolean"
+          },
+          "invert_left": {
+            "default": false,
+            "description": "Flips the left channel's polarity (on a mono file: the channel). Inverting one side of a stereo pair cancels what both sides share when summed to mono.",
+            "title": "Invert left",
+            "type": "boolean"
+          },
+          "invert_right": {
+            "default": false,
+            "description": "Flips the right channel's polarity. Both inverted sounds the same as none.",
+            "title": "Invert right",
+            "type": "boolean"
+          },
+          "swap": {
+            "default": false,
+            "description": "Mirrors the stereo image.",
+            "title": "Swap left and right",
+            "type": "boolean"
+          },
+          "width_pct": {
+            "default": 100.0,
+            "description": "Stereo width: 100% leaves it as is, 0% folds it to mono, 200% doubles the difference between left and right. Stereo files only.",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 5,
+            "title": "Width",
+            "type": "number",
+            "unit": "%"
+          }
+        },
+        "title": "UtilityParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "eq",
+      "version": 1,
+      "label": "EQ",
+      "description": "Five-band equalizer: cuts, shelves and bells.",
+      "category": "Tone",
+      "changes_length": false,
+      "delta": true,
+      "trace": false,
+      "tables": {},
+      "mix": true,
+      "params": {
+        "$defs": {
+          "BellBand": {
+            "additionalProperties": false,
+            "properties": {
+              "on": {
+                "default": true,
+                "title": "On",
+                "type": "boolean"
+              },
+              "freq_hz": {
+                "default": 1200.0,
+                "maximum": 20000.0,
+                "minimum": 20.0,
+                "scale": "log",
+                "title": "Frequency",
+                "type": "number",
+                "unit": "Hz"
+              },
+              "gain_db": {
+                "default": 0.0,
+                "maximum": 18.0,
+                "minimum": -18.0,
+                "scale": "linear",
+                "step": 0.5,
+                "title": "Gain",
+                "type": "number",
+                "unit": "dB"
+              },
+              "q": {
+                "default": 1.0,
+                "maximum": 10.0,
+                "minimum": 0.3,
+                "scale": "log",
+                "title": "Q",
+                "type": "number",
+                "unit": ""
+              }
+            },
+            "title": "BellBand",
+            "type": "object"
+          },
+          "CutBand": {
+            "additionalProperties": false,
+            "properties": {
+              "on": {
+                "default": false,
+                "title": "On",
+                "type": "boolean"
+              },
+              "freq_hz": {
+                "default": 80.0,
+                "maximum": 20000.0,
+                "minimum": 20.0,
+                "scale": "log",
+                "title": "Frequency",
+                "type": "number",
+                "unit": "Hz"
+              },
+              "slope": {
+                "default": 24,
+                "enum": [
+                  12,
+                  24,
+                  36,
+                  48
+                ],
+                "title": "Slope (dB/oct)",
+                "type": "integer"
+              }
+            },
+            "title": "CutBand",
+            "type": "object"
+          },
+          "ToneBand": {
+            "additionalProperties": false,
+            "description": "Low or high band: a shelf or a bell. Off by default: only the Mid band starts on.",
+            "properties": {
+              "on": {
+                "default": false,
+                "title": "On",
+                "type": "boolean"
+              },
+              "freq_hz": {
+                "default": 1200.0,
+                "maximum": 20000.0,
+                "minimum": 20.0,
+                "scale": "log",
+                "title": "Frequency",
+                "type": "number",
+                "unit": "Hz"
+              },
+              "gain_db": {
+                "default": 0.0,
+                "maximum": 18.0,
+                "minimum": -18.0,
+                "scale": "linear",
+                "step": 0.5,
+                "title": "Gain",
+                "type": "number",
+                "unit": "dB"
+              },
+              "q": {
+                "default": 1.0,
+                "maximum": 10.0,
+                "minimum": 0.3,
+                "scale": "log",
+                "title": "Q",
+                "type": "number",
+                "unit": ""
+              },
+              "type": {
+                "default": "shelf",
+                "enum": [
+                  "shelf",
+                  "bell"
+                ],
+                "title": "Type",
+                "type": "string"
+              }
+            },
+            "title": "ToneBand",
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Five bands in series: HP, low, mid, high, LP.",
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "hp": {
+            "$ref": "#/$defs/CutBand",
+            "default": {
+              "on": false,
+              "freq_hz": 80.0,
+              "slope": 24
+            }
+          },
+          "low": {
+            "$ref": "#/$defs/ToneBand",
+            "default": {
+              "on": false,
+              "freq_hz": 120.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            }
+          },
+          "mid": {
+            "$ref": "#/$defs/BellBand",
+            "default": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            }
+          },
+          "high": {
+            "$ref": "#/$defs/ToneBand",
+            "default": {
+              "on": false,
+              "freq_hz": 4500.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            }
+          },
+          "lp": {
+            "$ref": "#/$defs/CutBand",
+            "default": {
+              "on": false,
+              "freq_hz": 16000.0,
+              "slope": 24
+            }
+          }
+        },
+        "title": "EqParams",
+        "type": "object"
+      },
+      "presets": [
+        {
+          "name": "De-Rumble",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 110.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 120.0,
+              "gain_db": -3.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": false,
+              "freq_hz": 4500.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": false,
+              "freq_hz": 16000.0,
+              "slope": 24
+            }
+          }
+        },
+        {
+          "name": "Warm Ambience",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 60.0,
+              "slope": 12
+            },
+            "low": {
+              "on": false,
+              "freq_hz": 120.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1200.0,
+              "gain_db": 0.0,
+              "q": 1.0
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 4500.0,
+              "gain_db": -6.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 2400.0,
+              "slope": 12
+            }
+          }
+        },
+        {
+          "name": "Radio Comms",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 420.0,
+              "slope": 24
+            },
+            "low": {
+              "on": false,
+              "freq_hz": 120.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 1400.0,
+              "gain_db": 6.0,
+              "q": 1.8
+            },
+            "high": {
+              "on": false,
+              "freq_hz": 4500.0,
+              "gain_db": 0.0,
+              "q": 0.7071067811865476,
+              "type": "shelf"
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "slope": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "pitch",
+      "version": 1,
+      "label": "Pitch",
+      "description": "Shift the pitch without changing the length.",
+      "category": "Creative",
+      "changes_length": false,
+      "delta": false,
+      "trace": false,
+      "tables": {},
+      "mix": false,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "semitones": {
+            "default": 0.0,
+            "description": "Shifts the pitch by this many semitones (12 is an octave) without changing the length.",
+            "maximum": 24.0,
+            "minimum": -24.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Semitones",
+            "type": "number",
+            "unit": "st"
+          },
+          "cents": {
+            "default": 0.0,
+            "description": "Fine pitch in cents (100 cents is a semitone), added to the semitones.",
+            "maximum": 100.0,
+            "minimum": -100.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Fine",
+            "type": "number",
+            "unit": "ct"
+          }
+        },
+        "title": "PitchParams",
+        "type": "object"
+      },
+      "presets": []
+    },
+    {
+      "type": "compressor",
+      "version": 1,
+      "label": "Compressor",
+      "description": "Turn loud parts down to even out the dynamics; makeup gain brings the level back up.",
+      "category": "Dynamics",
+      "changes_length": false,
+      "delta": true,
+      "trace": true,
+      "tables": {},
+      "mix": true,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "threshold_db": {
+            "default": -18.0,
+            "description": "The level above which the sound is turned down. Lower values compress more of the sound.",
+            "maximum": 0.0,
+            "minimum": -60.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Threshold",
+            "type": "number",
+            "unit": "dB"
+          },
+          "ratio": {
+            "default": 4.0,
+            "description": "How strongly levels above the threshold are reduced: at 4:1, a level 8 dB over the threshold comes out 2 dB over it. 1:1 does nothing; 20:1 is close to limiting.",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "scale": "log",
+            "step": 0.1,
+            "title": "Ratio",
+            "type": "number",
+            "unit": ":1"
+          },
+          "attack_ms": {
+            "default": 10.0,
+            "description": "How quickly the gain comes down once the level goes over the threshold. Short attacks catch transients; longer ones let the start of each hit through.",
+            "maximum": 300.0,
+            "minimum": 0.1,
+            "scale": "log",
+            "step": 0.1,
+            "title": "Attack",
+            "type": "number",
+            "unit": "ms"
+          },
+          "release_ms": {
+            "default": 100.0,
+            "description": "How quickly the gain recovers once the level drops back under the threshold. Short releases can pump on sustained sound; long ones smooth it out.",
+            "maximum": 3000.0,
+            "minimum": 5.0,
+            "scale": "log",
+            "step": 1,
+            "title": "Release",
+            "type": "number",
+            "unit": "ms"
+          },
+          "knee_db": {
+            "default": 6.0,
+            "description": "How gradually compression sets in around the threshold: 0 dB starts it abruptly at the threshold, wider knees ease into it over this many dB.",
+            "maximum": 18.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Knee",
+            "type": "number",
+            "unit": "dB"
+          },
+          "makeup_db": {
+            "default": 0.0,
+            "description": "Raises the compressed sound by this much to win back the level the compression took away.",
+            "maximum": 36.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "shown_when": {
+              "auto_makeup": false
+            },
+            "step": 0.5,
+            "title": "Makeup",
+            "type": "number",
+            "unit": "dB"
+          },
+          "auto_makeup": {
+            "default": true,
+            "description": "Raises the compressed sound by an amount worked out from the threshold, ratio and knee, so it stays about as loud as before. Turn it off to set Makeup by hand.",
+            "title": "Auto makeup",
+            "type": "boolean"
+          },
+          "detection": {
+            "default": "rms",
+            "description": "How the level is measured. RMS follows the average loudness for smooth, even compression; Peak reacts to every peak for tighter control.",
+            "enum": [
+              "rms",
+              "peak"
+            ],
+            "labels": {
+              "peak": "Peak",
+              "rms": "RMS"
+            },
+            "title": "Detection",
+            "type": "string"
+          }
+        },
+        "title": "CompressorParams",
+        "type": "object"
+      },
+      "presets": [
+        {
+          "name": "Vocal smooth",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 3.0,
+            "attack_ms": 25.0,
+            "release_ms": 300.0,
+            "knee_db": 9.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "rms"
+          }
+        },
+        {
+          "name": "Vocal fast",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -18.0,
+            "ratio": 4.0,
+            "attack_ms": 1.0,
+            "release_ms": 60.0,
+            "knee_db": 3.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "name": "Punch",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -24.0,
+            "ratio": 4.0,
+            "attack_ms": 30.0,
+            "release_ms": 120.0,
+            "knee_db": 3.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "name": "Sustain",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -40.0,
+            "ratio": 6.0,
+            "attack_ms": 0.5,
+            "release_ms": 80.0,
+            "knee_db": 6.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "name": "Pumping",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -30.0,
+            "ratio": 10.0,
+            "attack_ms": 5.0,
+            "release_ms": 180.0,
+            "knee_db": 0.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        },
+        {
+          "name": "Parallel",
+          "params": {
+            "mix_pct": 40.0,
+            "threshold_db": -36.0,
+            "ratio": 10.0,
+            "attack_ms": 1.0,
+            "release_ms": 100.0,
+            "knee_db": 0.0,
+            "makeup_db": 0.0,
+            "auto_makeup": true,
+            "detection": "peak"
+          }
+        }
+      ]
+    },
+    {
+      "type": "de_esser",
+      "version": 1,
+      "label": "De-esser",
+      "description": "Tame harsh, hissing high frequencies (sibilance) when they get loud.",
+      "category": "Cleanup",
+      "changes_length": false,
+      "delta": true,
+      "trace": true,
+      "tables": {
+        "ref_rate": 44100,
+        "frequency_table": [
+          [
+            0.2,
+            141.0
+          ],
+          [
+            0.24,
+            206.0
+          ],
+          [
+            0.28,
+            283.0
+          ],
+          [
+            0.32,
+            370.0
+          ],
+          [
+            0.36,
+            475.0
+          ],
+          [
+            0.4,
+            603.0
+          ],
+          [
+            0.44,
+            746.0
+          ],
+          [
+            0.48,
+            904.0
+          ],
+          [
+            0.52,
+            1091.0
+          ],
+          [
+            0.56,
+            1296.0
+          ],
+          [
+            0.6,
+            1533.0
+          ],
+          [
+            0.64,
+            1836.0
+          ],
+          [
+            0.68,
+            2175.0
+          ],
+          [
+            0.72,
+            2591.0
+          ],
+          [
+            0.76,
+            3097.0
+          ],
+          [
+            0.8,
+            3752.0
+          ],
+          [
+            0.84,
+            4682.0
+          ],
+          [
+            0.88,
+            6183.0
+          ],
+          [
+            0.9,
+            7296.0
+          ],
+          [
+            0.91,
+            8393.0
+          ]
+        ]
+      },
+      "mix": true,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "intensity_pct": {
+            "default": 50.0,
+            "description": "How readily harsh high frequencies are turned down. Raise it until the sharp sounds are tamed; 0% does nothing.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Intensity",
+            "type": "number",
+            "unit": "%"
+          },
+          "max_reduction_db": {
+            "default": 12.0,
+            "description": "The most the high frequencies can be turned down. Lower values keep more of the sharpness on the loudest moments.",
+            "maximum": 48.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Max reduction",
+            "type": "number",
+            "unit": "dB"
+          },
+          "frequency_hz": {
+            "default": 3000.0,
+            "description": "Where the reduced range starts: sound above this frequency is turned down, sound below it is left alone. At low sample rates the highest settings are out of reach and the highest one possible is used.",
+            "maximum": 8000.0,
+            "minimum": 500.0,
+            "scale": "log",
+            "step": 10,
+            "title": "Frequency",
+            "type": "number",
+            "unit": "Hz"
+          }
+        },
+        "title": "De-esser",
+        "type": "object"
+      },
+      "presets": [
+        {
+          "name": "Gentle",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 30.0,
+            "max_reduction_db": 6.0,
+            "frequency_hz": 5000.0
+          }
+        },
+        {
+          "name": "Lower voice",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 50.0,
+            "max_reduction_db": 10.0,
+            "frequency_hz": 4000.0
+          }
+        },
+        {
+          "name": "Higher voice",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 50.0,
+            "max_reduction_db": 10.0,
+            "frequency_hz": 5500.0
+          }
+        },
+        {
+          "name": "Strong",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 75.0,
+            "max_reduction_db": 18.0,
+            "frequency_hz": 4500.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "gate",
+      "version": 1,
+      "label": "Gate",
+      "description": "Turn quiet parts down or off: noise between sounds, tails, room spill.",
+      "category": "Dynamics",
+      "changes_length": false,
+      "delta": true,
+      "trace": true,
+      "tables": {},
+      "mix": true,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "threshold_db": {
+            "default": -40.0,
+            "description": "The level below which the sound is turned down. Raise it to cut more of the quiet parts.",
+            "maximum": 0.0,
+            "minimum": -80.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Threshold",
+            "type": "number",
+            "unit": "dB"
+          },
+          "ratio": {
+            "default": 10.0,
+            "description": "How steeply levels below the threshold are turned down: at 2:1, a level 5 dB under the threshold comes out 10 dB under it. Low ratios soften quiet parts (expansion), high ratios shut them off (gating). 1:1 does nothing.",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "scale": "log",
+            "step": 0.1,
+            "title": "Ratio",
+            "type": "number",
+            "unit": ":1"
+          },
+          "range_db": {
+            "default": 40.0,
+            "description": "The most the sound is turned down while the gate is closed. Small values only lower the quiet parts; large values silence them.",
+            "maximum": 80.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Range",
+            "type": "number",
+            "unit": "dB"
+          },
+          "attack_ms": {
+            "default": 1.0,
+            "description": "How quickly the gate opens once the level rises over the threshold. Short attacks keep the start of each hit; longer ones fade it in.",
+            "maximum": 300.0,
+            "minimum": 0.1,
+            "scale": "log",
+            "step": 0.1,
+            "title": "Attack",
+            "type": "number",
+            "unit": "ms"
+          },
+          "release_ms": {
+            "default": 100.0,
+            "description": "How quickly the gate closes once the level falls under the threshold. Short releases cut tails off; long ones let them ring out.",
+            "maximum": 3000.0,
+            "minimum": 5.0,
+            "scale": "log",
+            "step": 1,
+            "title": "Release",
+            "type": "number",
+            "unit": "ms"
+          },
+          "knee_db": {
+            "default": 6.0,
+            "description": "How gradually the gate closes around the threshold: 0 dB switches abruptly at the threshold, wider knees ease in over this many dB.",
+            "maximum": 18.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Knee",
+            "type": "number",
+            "unit": "dB"
+          }
+        },
+        "title": "GateParams",
+        "type": "object"
+      },
+      "presets": [
+        {
+          "name": "Gentle expander",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -50.0,
+            "ratio": 2.0,
+            "range_db": 12.0,
+            "attack_ms": 2.0,
+            "release_ms": 200.0,
+            "knee_db": 6.0
+          }
+        },
+        {
+          "name": "Dialogue",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -45.0,
+            "ratio": 4.0,
+            "range_db": 20.0,
+            "attack_ms": 1.0,
+            "release_ms": 150.0,
+            "knee_db": 6.0
+          }
+        },
+        {
+          "name": "Tight hits",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -30.0,
+            "ratio": 20.0,
+            "range_db": 60.0,
+            "attack_ms": 0.1,
+            "release_ms": 50.0,
+            "knee_db": 0.0
+          }
+        },
+        {
+          "name": "Hard gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -40.0,
+            "ratio": 20.0,
+            "range_db": 80.0,
+            "attack_ms": 0.5,
+            "release_ms": 120.0,
+            "knee_db": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "type": "limiter",
+      "version": 1,
+      "label": "Limiter",
+      "description": "Hold every peak under a ceiling; drive pushes the sound into it to make it louder.",
+      "category": "Dynamics",
+      "changes_length": false,
+      "delta": true,
+      "trace": true,
+      "tables": {},
+      "mix": true,
+      "params": {
+        "additionalProperties": false,
+        "properties": {
+          "mix_pct": {
+            "default": 100.0,
+            "description": "How much of the processed sound you hear against the sound going in. 100% is fully processed; lower values blend the unprocessed sound back in.",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 1,
+            "title": "Mix",
+            "type": "number",
+            "unit": "%"
+          },
+          "drive_db": {
+            "default": 0.0,
+            "description": "Raises the sound by this much before it is limited, so more of it is held at the ceiling and it gets louder overall. 0 dB only catches the peaks above the ceiling.",
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "scale": "linear",
+            "step": 0.5,
+            "title": "Drive",
+            "type": "number",
+            "unit": "dB"
+          },
+          "ceiling_db": {
+            "default": -1.0,
+            "description": "The highest peak level that comes out. Peaks that would pass it are turned down to it.",
+            "maximum": 0.0,
+            "minimum": -24.0,
+            "scale": "linear",
+            "step": 0.1,
+            "title": "Ceiling",
+            "type": "number",
+            "unit": "dB"
+          },
+          "attack_ms": {
+            "default": 5.0,
+            "description": "How far ahead the limiter looks for a peak, and how long it takes to turn the sound down before it. Short attacks keep transients sharp but can distort; longer ones are smoother.",
+            "maximum": 80.0,
+            "minimum": 0.1,
+            "scale": "log",
+            "step": 0.1,
+            "title": "Attack",
+            "type": "number",
+            "unit": "ms"
+          },
+          "release_ms": {
+            "default": 50.0,
+            "description": "How quickly the gain recovers after a peak. Short releases keep the sound loud but can distort or pump; long ones are smoother but hold the level down longer.",
+            "maximum": 8000.0,
+            "minimum": 1.0,
+            "scale": "log",
+            "step": 1,
+            "title": "Release",
+            "type": "number",
+            "unit": "ms"
+          }
+        },
+        "title": "LimiterParams",
+        "type": "object"
+      },
+      "presets": [
+        {
+          "name": "Catch peaks",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 50.0
+          }
+        },
+        {
+          "name": "Louder",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 6.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 5.0,
+            "release_ms": 100.0
+          }
+        },
+        {
+          "name": "Loudest",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 12.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 60.0
+          }
+        },
+        {
+          "name": "Smooth",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 3.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 20.0,
+            "release_ms": 400.0
+          }
+        }
+      ]
+    }
+  ],
+  "variation_defaults": {
+    "count": 6,
+    "pitch_style": "natural",
+    "pitch_cents": 100,
+    "snap_to_notes": false,
+    "movement_cents": 0,
+    "level_db": 1.5,
+    "tone_db": 2,
+    "attack_db": 2,
+    "timing_ms": 2,
+    "tail_pct": 50
+  },
+  "split": {
+    "threshold_db": {
+      "default": -45,
+      "min": -80,
+      "max": -20
+    },
+    "min_pause_ms": {
+      "default": 600,
+      "min": 100,
+      "max": 3000
+    },
+    "padding_ms": {
+      "default": 150,
+      "min": 0,
+      "max": 1000
+    },
+    "min_piece_ms": {
+      "default": 400,
+      "min": 0,
+      "max": 5000
+    },
+    "fade": {
+      "default": true
+    },
+    "fade_ms": {
+      "default": 10,
+      "min": 1,
+      "max": 500
+    }
+  },
+  "loop": {
+    "fade_ms": 350,
+    "curve": "equal-power",
+    "placement": "auto"
+  },
+  "output_gain": {
+    "max_db": 6.0,
+    "silent_db": -90.0
+  }
+}

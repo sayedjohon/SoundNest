@@ -1,0 +1,38 @@
+SOUNDNEST — MUSICAL ANALYSIS UPGRADE BRIEF (OPEN-ENDED / R&D + BUILD)
+=========================================================================
+
+WHAT WE HAVE
+------------
+SoundNest is a local, offline sound-effects and music library app:
+- Project root: /Volumes/Transecnd/projects/soundnest
+- Backend: Python 3.12, FastAPI, Typer CLI, LanceDB (~442 MB), PyArrow, NumPy, SciPy, SoundFile, PyTorch, pyloudnorm, imageio-ffmpeg.
+- Frontend: React + TypeScript + Vite (dark iOS/macOS-style design system).
+- Existing live library: 9,683 total files (8,500 OK, ~67.5 hours of audio, ~23 GB on disk).
+- Existing database tables in data/lancedb:
+  - files (file metadata, loudness, peak, loop score, tags_json, search_text, 512-dim CLAP vector)
+  - chunks (chunk-level 512-dim CLAP vectors)
+  - user_data (favorites, hundreds of curated user tags, notes)
+- Embedding model: laion/larger_clap_general (already indexed for all 8,500 files).
+
+BROAD GOAL
+----------
+Right now, SoundNest tracks duration, loudness, peak, and loop score, plus AI/keyword search — but it cannot detect musical properties of clips. To find a clip's key (e.g., E major, E minor, A, B) or tempo, we currently have to upload files to outside websites.
+
+Research, design, and build a complete offline musical analysis system inside SoundNest so that:
+1. Every audio clip can be analyzed locally for useful musical properties — starting with musical key (major/minor), Camelot wheel code, relative key, confidence, tonality/pitchedness (so percussive SFX like door slams don't get fake keys), BPM/tempo + confidence, rhythmic clarity, dominant note/pitch, brightness, harmonic-vs-percussive balance — AND anything else you research that makes working with music & SFX dramatically easier (e.g., chords, tuning/cents offset, time signature/feel, energy/mood hints, key-compatible matching, pitch-shift-to-target-key helpers, etc.).
+2. First-time installs get all of this automatically during library import/indexing, written cleanly into searchable metadata/database storage.
+3. Existing libraries (like our 8,500 already-indexed clips) can be updated with a safe, fast, resumable backfill WITHOUT re-running the slow CLAP embedding model and WITHOUT losing or altering any existing user tags, favorites, or notes.
+4. You can search and filter by these musical properties, inspect them clearly in the UI (details panel, studio header, search rows), and analyze individual clips on demand.
+5. Make it easy to test on a small sample of clips first — do NOT run the backfill across all 8,500 files automatically until we verify accuracy on a handful of clips.
+
+HOW WE WANT YOU TO WORK
+-----------------------
+- You have full creative freedom: research the best offline signal-processing or lightweight ML approaches, decide the cleanest architecture, and add high-value features beyond the basics if they genuinely help.
+- Spawn multiple AI subagents in parallel to handle distinct parts (e.g., analysis engine & accuracy research, database/indexing/backfill, search/API/CLI, frontend UI/UX, and QA/tests).
+- After everything is built, act as a strict senior critic: review accuracy on real/synthetic edge cases (single notes, chords, full songs, ambient drones, speech, drum hits, very short SFX, very long hour-long tracks), check performance, safety, and code clarity, and fix any weaknesses you find.
+- Keep all code modular and clean, and respect the existing visual design language.
+- Back up data/lancedb before any database write or migration test.
+
+DELIVERABLE
+-----------
+Package your completed changes cleanly (plus a short summary of what you built, design choices, new features you invented, accuracy/test results, and any trade-offs or optional next steps) so we can compare your version side-by-side against our own build, critique both, and merge the strongest ideas.

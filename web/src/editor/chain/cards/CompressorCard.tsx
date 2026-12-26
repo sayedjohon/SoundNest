@@ -1,0 +1,65 @@
+/**
+ * The Compressor's card: its knobs, its transfer curve with the sound's level on it, and a
+ * gain-reduction meter. The curve and the Auto makeup follow the knobs at once
+ * (chain/compressor.ts); the level and the reduction are measured by the backend from the
+ * module's render and arrive with it (ADR 0029).
+ */
+
+import React from "react";
+import { compressorSettings, transferDb } from "../compressor";
+import { markedReadout, ReductionReadout, TransferGraph, useMarkedHop, type DynamicsLive } from "./DynamicsParts";
+import {
+  isShown,
+  ParamChoice,
+  ParamKnob,
+  ParamSwitch,
+  paramsWithDefaults,
+  schemaOf,
+  type CardProps,
+} from "./params";
+
+/** The graph's level range (dB): input and output, bottom-left to top-right. */
+const GRAPH_MIN_DB = -60;
+/** The meter's range (dB of reduction). */
+export const METER_RANGE_DB = 24;
+
+export const CompressorCard: React.FC<CardProps & { live: DynamicsLive | null }> = (p) => {
+  const s = compressorSettings({ ...p.module, params: paramsWithDefaults(p) });
+  const trace = p.live?.trace ?? null;
+  const { levelDb, gainDb, now } = markedReadout(trace, useMarkedHop(trace, p.live));
+  const auto = isShown(p, schemaOf(p.def, "makeup_db")) === false;
+  return (
+    <div className="sfx-card-layout sfx-card-row">
+      <div className="sfx-card-col">
+        <ParamKnob p={p} k="threshold_db" />
+        <ParamKnob p={p} k="ratio" />
+        <ParamKnob p={p} k="knee_db" />
+      </div>
+      <div className="sfx-card-col">
+        <ParamKnob p={p} k="attack_ms" />
+        <ParamKnob p={p} k="release_ms" />
+      </div>
+      <div className="sfx-card-col">
+        <TransferGraph
+          transfer={(db) => transferDb(db, s)}
+          thresholdDb={s.thresholdDb}
+          kneeDb={s.kneeDb}
+          minDb={GRAPH_MIN_DB}
+          levelDb={levelDb}
+          now={now}
+          label={`Compressor curve: threshold ${s.thresholdDb.toFixed(1)} dB, ratio ${s.ratio.toFixed(1)}:1, knee ${s.kneeDb.toFixed(1)} dB`}
+        />
+        <ReductionReadout db={gainDb} now={now} rangeDb={METER_RANGE_DB} live={p.live} />
+      </div>
+      <div className="sfx-card-col sfx-dyn-side">
+        <ParamSwitch p={p} k="auto_makeup" />
+        {auto ? (
+          <div className="sfx-card-note ds-tnum sfx-comp-makeup">Makeup +{s.makeupDb.toFixed(1)} dB</div>
+        ) : (
+          <ParamKnob p={p} k="makeup_db" />
+        )}
+        <ParamChoice p={p} k="detection" />
+      </div>
+    </div>
+  );
+};

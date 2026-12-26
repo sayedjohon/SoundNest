@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "category": "cleanup_and_repair",
+  "display_name": "Cleanup & Repair",
+  "description": "Fast fixes for rumble, wind, harsh S sounds, room noise, muddiness, and wild volume spikes.",
+  "templates": [
+    {
+      "id": "repair-remove-rumble",
+      "name": "Remove Low Rumble",
+      "description": "Cuts traffic, air-conditioning hum, mic stand bumps, and sub-bass rumble below normal voice range.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "rumble",
+        "low-cut",
+        "hum",
+        "repair"
+      ],
+      "keywords": [
+        "ac noise",
+        "traffic",
+        "mic bump",
+        "high pass",
+        "thump",
+        "clean bass"
+      ],
+      "use_cases": [
+        "Outdoor vlogs",
+        "Desk mic bumps",
+        "Noisy AC rooms"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "hp.freq_hz",
+          "label": "Rumble Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-wind-noise-cut",
+      "name": "Wind Noise Cut",
+      "description": "Aggressively strips out low-end outdoor wind buffeting while keeping speech intelligible.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "wind",
+        "outdoor",
+        "repair",
+        "filter"
+      ],
+      "keywords": [
+        "buffeting",
+        "blowing",
+        "beach vlog",
+        "camera mic",
+        "street wind",
+        "low cut"
+      ],
+      "use_cases": [
+        "Beach or mountain vlogs",
+        "Street interviews",
+        "Outdoor sports clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "hp.freq_hz",
+          "label": "Wind Cut"
+        },
+        {
+          "module_index": 1,
+          "param": "mid.gain_db",
+          "label": "Voice Rescue"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 160.0,
+              "slope": 36
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 250.0,
+              "gain_db": -3.0,
+              "q": 1.0,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 3000.0,
+              "gain_db": 1.5,
+              "q": 1.0
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-plosive-tamer",
+      "name": "Plosive Pop Tamer",
+      "description": "Tames heavy P and B breath pops with a steep sub-cut and fast peak-catching compressor.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "plosives",
+        "pops",
+        "voice",
+        "repair"
+      ],
+      "keywords": [
+        "p pop",
+        "b pop",
+        "breath hit",
+        "no pop filter",
+        "mic pop",
+        "thump"
+      ],
+      "use_cases": [
+        "Recordings without a pop filter",
+        "Close condenser mics",
+        "Quick vocal fixes"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "hp.freq_hz",
+          "label": "Pop Cut"
+        },
+        {
+          "module_index": 1,
+          "param": "threshold_db",
+          "label": "Pop Catch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 105.0,
+              "slope": 36
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 140.0,
+              "gain_db": -3.0,
+              "q": 1.8,
+              "type": "bell"
+            }
+          }
+        },
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -16.0,
+            "ratio": 6.0,
+            "attack_ms": 0.5,
+            "release_ms": 45.0,
+            "knee_db": 2.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-harsh-s-deess",
+      "name": "Harsh S De-Esser",
+      "description": "Smooths piercing S, SH, and T bursts on bright microphones without dulling normal vowels.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "de-esser",
+        "sibilance",
+        "harsh",
+        "voice"
+      ],
+      "keywords": [
+        "harsh s",
+        "ess",
+        "hiss",
+        "sharp s",
+        "lisp fix",
+        "bright mic"
+      ],
+      "use_cases": [
+        "Bright condenser mics",
+        "Close podcast voices",
+        "Crisp voiceovers"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "intensity_pct",
+          "label": "Strength"
+        },
+        {
+          "module_index": 0,
+          "param": "frequency_hz",
+          "label": "S Pitch"
+        }
+      ],
+      "steps": [
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 60.0,
+            "max_reduction_db": 9.0,
+            "frequency_hz": 6200.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-male-sibilance",
+      "name": "Male Sibilance Tamer",
+      "description": "Targets lower-register male sibilance and sharp SH/CH consonants around 5.2 kHz cleanly.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "de-esser",
+        "male",
+        "sibilance",
+        "voice"
+      ],
+      "keywords": [
+        "sh sound",
+        "ch sound",
+        "male s",
+        "baritone",
+        "sharp consonants"
+      ],
+      "use_cases": [
+        "Male voiceovers",
+        "Baritone podcast mics",
+        "Close dynamic mics"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "intensity_pct",
+          "label": "De-Ess"
+        },
+        {
+          "module_index": 0,
+          "param": "max_reduction_db",
+          "label": "Max Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 55.0,
+            "max_reduction_db": 8.0,
+            "frequency_hz": 5200.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-female-sibilance",
+      "name": "Female Sibilance Tamer",
+      "description": "Targets higher, sharper female S and TS peaks near 7.5 kHz while preserving airy vocal sparkle.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "de-esser",
+        "female",
+        "sibilance",
+        "bright"
+      ],
+      "keywords": [
+        "high s",
+        "sharp s",
+        "female voice",
+        "bright condenser",
+        "smooth highs"
+      ],
+      "use_cases": [
+        "Female vocals",
+        "Bright condenser mics",
+        "Podcast interviews"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "intensity_pct",
+          "label": "De-Ess"
+        },
+        {
+          "module_index": 0,
+          "param": "frequency_hz",
+          "label": "Target Hz"
+        }
+      ],
+      "steps": [
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 60.0,
+            "max_reduction_db": 9.0,
+            "frequency_hz": 7500.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-gentle-room-gate",
+      "name": "Gentle Room Gate",
+      "description": "Softly lowers background room hiss and fan noise between sentences without chopping word beginnings.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "gate",
+        "noise",
+        "room",
+        "gentle"
+      ],
+      "keywords": [
+        "room tone",
+        "fan noise",
+        "quiet gaps",
+        "silence",
+        "background hush",
+        "ac"
+      ],
+      "use_cases": [
+        "Home office podcasts",
+        "Subtle computer fan noise",
+        "Voiceover pauses"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Noise Floor"
+        },
+        {
+          "module_index": 0,
+          "param": "range_db",
+          "label": "Quieten Depth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -45.0,
+            "ratio": 3.5,
+            "range_db": 12.0,
+            "attack_ms": 5.0,
+            "release_ms": 220.0,
+            "knee_db": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-tight-noise-gate",
+      "name": "Tight Noise Gate",
+      "description": "Stronger gap cleanup that clamps down on keyboard clicks, headphone bleed, and loud room noise.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "gate",
+        "tight",
+        "keyboard",
+        "noise"
+      ],
+      "keywords": [
+        "noisy room",
+        "keyboard clicks",
+        "mouse clicks",
+        "bleed",
+        "cut silence"
+      ],
+      "use_cases": [
+        "Gaming streams",
+        "Untreated loud rooms",
+        "Multi-mic bleed reduction"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Threshold"
+        },
+        {
+          "module_index": 0,
+          "param": "release_ms",
+          "label": "Hold Tail"
+        }
+      ],
+      "steps": [
+        {
+          "type": "gate",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -36.0,
+            "ratio": 8.0,
+            "range_db": 24.0,
+            "attack_ms": 3.0,
+            "release_ms": 160.0,
+            "knee_db": 5.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-muddy-boxy-fix",
+      "name": "Muddy Boxy Fix",
+      "description": "Clears thick, cardboard-like small-room resonance around 280–520 Hz so voices sound open and clean.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "muddy",
+        "boxy",
+        "eq",
+        "room"
+      ],
+      "keywords": [
+        "cardboard",
+        "boomy",
+        "bedroom echo",
+        "closet",
+        "hollow",
+        "clear up"
+      ],
+      "use_cases": [
+        "Untreated bedrooms",
+        "Closet booths",
+        "Boomy desk mics"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "low.gain_db",
+          "label": "Mud Cut"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Boxy Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 85.0,
+              "slope": 24
+            },
+            "low": {
+              "on": true,
+              "freq_hz": 280.0,
+              "gain_db": -3.5,
+              "q": 1.1,
+              "type": "bell"
+            },
+            "mid": {
+              "on": true,
+              "freq_hz": 520.0,
+              "gain_db": -2.5,
+              "q": 1.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-nasal-honk-cut",
+      "name": "Nasal Honk Cut",
+      "description": "Carves out honky, congested midrange buildup around 1.15 kHz for smoother, more natural speech.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "nasal",
+        "honk",
+        "eq",
+        "voice"
+      ],
+      "keywords": [
+        "congested",
+        "tinny",
+        "cheap mic",
+        "usb mic",
+        "harsh mid",
+        "telephone fix"
+      ],
+      "use_cases": [
+        "Cheap USB microphones",
+        "Nasal vocal tone",
+        "Phone voice memos"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.freq_hz",
+          "label": "Honk Pitch"
+        },
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Cut Depth"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "mid": {
+              "on": true,
+              "freq_hz": 1150.0,
+              "gain_db": -4.0,
+              "q": 2.5
+            },
+            "high": {
+              "on": true,
+              "freq_hz": 9500.0,
+              "gain_db": 1.0,
+              "q": 0.7,
+              "type": "shelf"
+            }
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 3.0,
+            "release_ms": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-harsh-mid-tamer",
+      "name": "Harsh Upper-Mid Tamer",
+      "description": "Softens brittle, ear-fatiguing sharpness in the 3–4 kHz range from aggressive mics or edits.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "harsh",
+        "brittle",
+        "smooth",
+        "eq"
+      ],
+      "keywords": [
+        "ear fatigue",
+        "piercing",
+        "shrill",
+        "sharp mic",
+        "soften",
+        "ai voice fix"
+      ],
+      "use_cases": [
+        "Harsh lapel mics",
+        "Over-sharpened AI speech",
+        "Loud shouty clips"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "mid.gain_db",
+          "label": "Soften Bite"
+        },
+        {
+          "module_index": 1,
+          "param": "intensity_pct",
+          "label": "Dynamic Tame"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "mid": {
+              "on": true,
+              "freq_hz": 3400.0,
+              "gain_db": -3.5,
+              "q": 1.8
+            }
+          }
+        },
+        {
+          "type": "de_esser",
+          "params": {
+            "mix_pct": 100.0,
+            "intensity_pct": 40.0,
+            "max_reduction_db": 5.0,
+            "frequency_hz": 4200.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-hiss-high-cut",
+      "name": "Hiss High-Cut Soft",
+      "description": "Gently rolls off constant tape hiss, preamp fizz, and high digital static above normal speech range.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "hiss",
+        "static",
+        "fizz",
+        "repair"
+      ],
+      "keywords": [
+        "preamp noise",
+        "white noise",
+        "tape hiss",
+        "camcorder",
+        "high cut",
+        "old clip"
+      ],
+      "use_cases": [
+        "Cheap mic preamps",
+        "Old camcorder tapes",
+        "Hissy archive recordings"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "lp.freq_hz",
+          "label": "Hiss Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 75.0,
+              "slope": 12
+            },
+            "lp": {
+              "on": true,
+              "freq_hz": 10500.0,
+              "slope": 12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-dc-offset-clean",
+      "name": "DC Offset Clean",
+      "description": "Re-centers off-axis waveforms to zero and filters sub-25 Hz drift to prevent edit clicks and regain headroom.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "dc",
+        "offset",
+        "clicks",
+        "utility"
+      ],
+      "keywords": [
+        "waveform center",
+        "click fix",
+        "headroom",
+        "subsonic",
+        "interface bug"
+      ],
+      "use_cases": [
+        "Cheap audio interfaces",
+        "Phone voice memos",
+        "Pre-editing hygiene"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 1,
+          "param": "hp.freq_hz",
+          "label": "Sub Cut"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "dc_remove": true
+          }
+        },
+        {
+          "type": "eq",
+          "params": {
+            "mix_pct": 100.0,
+            "hp": {
+              "on": true,
+              "freq_hz": 25.0,
+              "slope": 24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-tame-wild-peaks",
+      "name": "Tame Wild Peaks",
+      "description": "Transparently catches sudden shouts, laughs, or claps without changing the tone of normal speech.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "peaks",
+        "spikes",
+        "limiter",
+        "safety"
+      ],
+      "keywords": [
+        "loud laugh",
+        "shout",
+        "clap",
+        "volume spike",
+        "clipping fix",
+        "tame"
+      ],
+      "use_cases": [
+        "Unscripted podcasts",
+        "Gaming reactions",
+        "Live event clips"
+      ],
+      "difficulty": "beginner",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "threshold_db",
+          "label": "Catch Level"
+        },
+        {
+          "module_index": 1,
+          "param": "ceiling_db",
+          "label": "Max Peak"
+        }
+      ],
+      "steps": [
+        {
+          "type": "compressor",
+          "params": {
+            "mix_pct": 100.0,
+            "threshold_db": -14.0,
+            "ratio": 6.0,
+            "attack_ms": 1.0,
+            "release_ms": 55.0,
+            "knee_db": 3.0,
+            "makeup_db": 0.0,
+            "auto_makeup": false,
+            "detection": "peak"
+          }
+        },
+        {
+          "type": "limiter",
+          "params": {
+            "mix_pct": 100.0,
+            "drive_db": 0.0,
+            "ceiling_db": -1.0,
+            "attack_ms": 2.0,
+            "release_ms": 45.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "repair-polarity-invert-l",
+      "name": "Fix Inverted Phase",
+      "description": "Flips left-channel polarity to restore missing bass and hollow center vocals on miswired stereo recordings.",
+      "category": "cleanup_and_repair",
+      "tags": [
+        "cleanup",
+        "phase",
+        "polarity",
+        "stereo",
+        "repair"
+      ],
+      "keywords": [
+        "out of phase",
+        "hollow",
+        "invert left",
+        "cable fix",
+        "thin stereo"
+      ],
+      "use_cases": [
+        "Miswired dual-mic rigs",
+        "Out-of-phase field recordings",
+        "Stereo phase rescue"
+      ],
+      "difficulty": "pro",
+      "quick_controls": [
+        {
+          "module_index": 0,
+          "param": "width_pct",
+          "label": "Stereo Width"
+        }
+      ],
+      "steps": [
+        {
+          "type": "utility",
+          "params": {
+            "invert_left": true,
+            "dc_remove": true
+          }
+        }
+      ]
+    }
+  ]
+}
